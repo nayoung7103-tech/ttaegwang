@@ -1972,7 +1972,7 @@ a.mt:hover{border-color:var(--deep)}
   <symbol id="i-passport" viewBox="0 0 48 48"><g fill="none" stroke="#654233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="28" height="38" rx="4"/><path d="M16 36h16"/></g><g fill="none" stroke="#FE4D01" stroke-width="2.2" stroke-linecap="round"><circle cx="24" cy="21" r="8"/><path d="M21 22c-1.2-1.2 1.2-2.4 0-4M24 22c-1.2-1.2 1.2-2.4 0-4M27 22c-1.2-1.2 1.2-2.4 0-4"/></g></symbol>
  </defs>
 </svg>
-<div class="topbar"><b class="tb-beta">BETA</b> 때광 오픈 준비 중 · 광맵 사우나 위치·연락처는 실제 정보, 가격·후기는 예시예요 <button class="tb-link" data-launch="topbar">출시 알림 신청하면 오픈 소식을 가장 먼저 보내 드려요 ›</button></div>
+<div class="topbar"><b class="tb-beta">BETA</b> 때광 오픈 준비 중 · 광맵 사우나 위치·연락처는 공공데이터, 후기는 방문자가 직접 남겨요 <button class="tb-link" data-launch="topbar">출시 알림 신청하면 오픈 소식을 가장 먼저 보내 드려요 ›</button></div>
 
 <header>
   <div class="wrap nav">
@@ -3647,7 +3647,7 @@ function renderHomeReal(){const box=$('#hmList');if(!box||!RL.rows.length)return
   if(RS.drawHome)RS.drawHome(near,RL.ref)}
 /* ===== 시설 아이콘 · 후기 (Netlify Functions /api/reviews) =====
    시설 정보는 공공데이터에 없어서, 다녀온 분들이 후기에 체크한 시설만 켜져요. */
-const FACS=[['hot','온탕','i-thermo'],['cold','냉탕','i-cold'],['dry','건식 사우나','i-dry'],['wet','습식 사우나','i-wet'],['scrub','세신','i-italy'],['snack','매점','i-drink'],['jjim','찜질방','i-jjim'],['sleep','수면실','i-moon'],['egg','맥반석 계란','i-egg'],['park','주차','i-parking']];
+const FACS=[['hot','온탕','i-thermo'],['cold','냉탕','i-cold'],['dry','건식 사우나','i-dry'],['wet','습식 사우나','i-wet'],['scrub','세신','i-italy'],['snack','매점','i-egg'],['jjim','찜질방','i-jjim'],['sleep','수면실','i-moon'],['park','주차','i-parking']];
 const RVS={sum:{},list:{}};
 const rvOf=id=>RVS.sum[id]||{n:0,sum:0,fac:{}};
 const rvAvg=s=>s.n?(s.sum/s.n).toFixed(1):'';
