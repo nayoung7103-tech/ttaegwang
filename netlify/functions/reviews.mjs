@@ -1,7 +1,7 @@
 // 실제 사우나 후기 API — Netlify Functions + Netlify Blobs (무료)
 // GET  /api/reviews            → 사우나별 요약 { id: { n, sum, fac: { hot: 3, ... } } }
 // GET  /api/reviews?id=인허가번호 → 그 사우나 후기 목록 (숨김 처리된 후기 제외)
-// POST /api/reviews  { id, stars, text, fac[], tags[], nick, hp }      → 후기 저장
+// POST /api/reviews  { id, stars, text, fac[], tags[], nick, price, hp } → 후기 저장 (price: 성인 1회 입장료, 선택)
 // POST /api/reviews  { action:'report', id, rid }                      → 신고 (3번 신고되면 자동 숨김)
 // 문제 후기는 Netlify 대시보드 > 프로젝트 > Blobs > reviews 에서 직접 지우거나 hidden:true 로 바꿀 수 있어요.
 import { getStore } from "@netlify/blobs";
@@ -50,8 +50,10 @@ export default async (req) => {
   const fac = [...new Set((Array.isArray(b.fac) ? b.fac : []).filter((f) => FAC.includes(f)))];
   const tags = [...new Set((Array.isArray(b.tags) ? b.tags : []).map((t) => clean(t, 20)).filter(Boolean))].slice(0, 8);
   const nick = clean(b.nick, 12) || "광내러 온 손님";
+  const p = Math.round(Number(String(b.price ?? "").replace(/[^0-9]/g, "")));
+  const price = p >= 1000 && p <= 200000 ? p : null;
   if (list.length >= 2000) return json({ error: "후기가 너무 많아요" }, 429);
-  const r = { rid: crypto.randomUUID().slice(0, 12), stars, text, fac, tags, nick, at: new Date().toISOString(), first: !list.some((x) => !x.hidden) };
+  const r = { rid: crypto.randomUUID().slice(0, 12), stars, text, fac, tags, nick, price, at: new Date().toISOString(), first: !list.some((x) => !x.hidden) };
   list.push(r);
   await store.setJSON(key, list);
   await rebuild(store, id, list);
@@ -66,7 +68,8 @@ async function rebuild(store, id, list) {
   else {
     const fac = {};
     shown.forEach((r) => (r.fac || []).forEach((f) => (fac[f] = (fac[f] || 0) + 1)));
-    sum[id] = { n: shown.length, sum: shown.reduce((a, r) => a + r.stars, 0), fac };
+    const pr = shown.filter((r) => r.price).slice(-20).map((r) => r.price); // 최근 20개 제보 가격
+    sum[id] = { n: shown.length, sum: shown.reduce((a, r) => a + r.stars, 0), fac, pr };
   }
   await store.setJSON("_summary", sum);
 }
