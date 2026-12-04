@@ -2408,6 +2408,22 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 @media (max-width:1080px){.map-wrap{grid-template-columns:minmax(0,1fr)!important}.map-wrap>.map-col,.map-wrap>.map-list{grid-column:1!important}}
 @media (max-width:640px){.sc-bot .sc-fac{flex:0 0 auto}}
 </style>
+<style>
+/* 시범 운영: 아직 작동하지 않는 페이지는 '오픈 예정' 안내만 보여줘요 (원래 화면은 숨김) */
+.page:is([data-page="shop"],[data-page="item"],[data-page="checkout"],[data-page="talk"],[data-page="my"],[data-page="event"],[data-page="download"])>:not(.soon-pg){display:none!important}
+#wishBtn,#cartBtn{display:none!important}
+.soon-pg{padding:56px 0 96px}
+.soon-card{position:relative;max-width:760px;margin:0 auto;border-radius:32px;padding:48px 44px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;border:1px solid var(--line)}
+.soon-ch{height:120px;width:auto;margin-bottom:4px;animation:bob 3.4s ease-in-out infinite}
+.soon-badge{display:inline-block;background:var(--yellow);color:var(--brown);font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px}
+.soon-card h2{font-size:clamp(28px,3.4vw,40px);line-height:1.25;letter-spacing:-.02em}
+.soon-card>p{color:var(--char2);max-width:520px}
+.soon-li{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 10px}
+.soon-li li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.soon-li li::before{content:"✦ ";color:var(--green)}
+.soon-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px}
+@media (max-width:640px){.soon-card{padding:36px 22px 30px}.soon-ch{height:96px}.soon-btns .btn{width:100%}}
+</style>
 </head>
 <body>
 
@@ -2625,6 +2641,14 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 </section>
 </div>
 <div class="page" data-page="shop">
+<section class="soon-pg"><div class="wrap"><div class="soon-card p-bubble">
+  <img class="px soon-ch" src="img/hd/tari.png" alt="">
+  <div class="eyebrow">Gwang Item Shop · 광템샵</div><span class="soon-badge">오픈 예정</span>
+  <h2 class="t">사우나 준비물,<br>여기서 한 번에</h2><p>입광키트 · 양머리 수건 · 이태리타올처럼 사우나 갈 때 챙기면 좋은 물건을 파는 굿즈샵이에요.</p>
+  <ul class="soon-li"><li>입광키트 · 양머리 수건 · 이태리타올 구매</li><li>광패스(제휴 사우나 회수권) 구매</li><li>찜해 두고 장바구니에 담기</li></ul>
+  <div class="soon-btns"><button class="btn btn-deep" data-launch="soon-shop">출시 알림 받기</button><a class="btn btn-line" href="#map">광맵에서 사우나 찾기</a></div>
+  <p class="note">시범 운영 중이라 아직 열리지 않은 메뉴예요. 지금은 광맵 · 광매거진 · 때광 스토리를 이용할 수 있어요.</p>
+</div></div></section>
 <section id="shop" style="background:#fff">
   <div class="wrap">
     <div class="sec-head">
@@ -2650,9 +2674,25 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 <section class="sd-sec"><div class="wrap" id="sd"></div></section>
 </div>
 <div class="page" data-page="checkout">
+<section class="soon-pg"><div class="wrap"><div class="soon-card p-bubble">
+  <img class="px soon-ch" src="img/hd/tari.png" alt="">
+  <div class="eyebrow">Gwang Item Shop · 광템샵</div><span class="soon-badge">오픈 예정</span>
+  <h2 class="t">사우나 준비물,<br>여기서 한 번에</h2><p>입광키트 · 양머리 수건 · 이태리타올처럼 사우나 갈 때 챙기면 좋은 물건을 파는 굿즈샵이에요.</p>
+  <ul class="soon-li"><li>입광키트 · 양머리 수건 · 이태리타올 구매</li><li>광패스(제휴 사우나 회수권) 구매</li><li>찜해 두고 장바구니에 담기</li></ul>
+  <div class="soon-btns"><button class="btn btn-deep" data-launch="soon-checkout">출시 알림 받기</button><a class="btn btn-line" href="#map">광맵에서 사우나 찾기</a></div>
+  <p class="note">시범 운영 중이라 아직 열리지 않은 메뉴예요. 지금은 광맵 · 광매거진 · 때광 스토리를 이용할 수 있어요.</p>
+</div></div></section>
 <section class="co-sec"><div class="wrap" id="co"></div></section>
 </div>
 <div class="page" data-page="item">
+<section class="soon-pg"><div class="wrap"><div class="soon-card p-bubble">
+  <img class="px soon-ch" src="img/hd/tari.png" alt="">
+  <div class="eyebrow">Gwang Item Shop · 광템샵</div><span class="soon-badge">오픈 예정</span>
+  <h2 class="t">사우나 준비물,<br>여기서 한 번에</h2><p>입광키트 · 양머리 수건 · 이태리타올처럼 사우나 갈 때 챙기면 좋은 물건을 파는 굿즈샵이에요.</p>
+  <ul class="soon-li"><li>입광키트 · 양머리 수건 · 이태리타올 구매</li><li>광패스(제휴 사우나 회수권) 구매</li><li>찜해 두고 장바구니에 담기</li></ul>
+  <div class="soon-btns"><button class="btn btn-deep" data-launch="soon-item">출시 알림 받기</button><a class="btn btn-line" href="#map">광맵에서 사우나 찾기</a></div>
+  <p class="note">시범 운영 중이라 아직 열리지 않은 메뉴예요. 지금은 광맵 · 광매거진 · 때광 스토리를 이용할 수 있어요.</p>
+</div></div></section>
 <section class="pd-sec"><div class="wrap" id="pd"></div></section>
 </div>
 <div class="page" data-page="magazine">
@@ -2703,6 +2743,14 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 </section>
 </div>
 <div class="page" data-page="talk">
+<section class="soon-pg"><div class="wrap"><div class="soon-card p-bubble">
+  <img class="px soon-ch" src="img/hd/banau.png" alt="">
+  <div class="eyebrow">Gwang Talk · 광톡</div><span class="soon-badge">오픈 예정</span>
+  <h2 class="t">사우나 이야기,<br>같이 나눠요</h2><p>오늘 다녀온 사우나, 나만 아는 꿀팁, 처음 가 보는 고민을 나누는 커뮤니티예요.</p>
+  <ul class="soon-li"><li>사우나 인증 · 꿀팁 글쓰기</li><li>#퇴근하고광내고 해시태그 모아보기</li><li>이번 주 인기 글 랭킹</li></ul>
+  <div class="soon-btns"><button class="btn btn-deep" data-launch="soon-talk">출시 알림 받기</button><a class="btn btn-line" href="#map">광맵에서 사우나 찾기</a></div>
+  <p class="note">시범 운영 중이라 아직 열리지 않은 메뉴예요. 지금은 광맵 · 광매거진 · 때광 스토리를 이용할 수 있어요.</p>
+</div></div></section>
 <section id="talk" style="background:#fff">
   <div class="wrap">
     <div class="sec-head">
@@ -2735,6 +2783,14 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 </section>
 </div>
 <div class="page" data-page="my">
+<section class="soon-pg"><div class="wrap"><div class="soon-card p-bubble">
+  <img class="px soon-ch" src="img/hd/gwangran.png" alt="">
+  <div class="eyebrow">My Gwang · 마이광</div><span class="soon-badge">오픈 예정</span>
+  <h2 class="t">나만의 광란이를<br>키워요</h2><p>다녀온 사우나만큼 날계란 광란이가 반질반질하게 자라는 나만의 공간이에요.</p>
+  <ul class="soon-li"><li>광란이 키우기 · 등급</li><li>광여권 도장 · 광패스 · 찜한 사우나</li><li>나의 광나는 일기 · 출석체크</li></ul>
+  <div class="soon-btns"><button class="btn btn-deep" data-launch="soon-my">출시 알림 받기</button><a class="btn btn-line" href="#map">광맵에서 사우나 찾기</a></div>
+  <p class="note">시범 운영 중이라 아직 열리지 않은 메뉴예요. 지금은 광맵 · 광매거진 · 때광 스토리를 이용할 수 있어요.</p>
+</div></div></section>
 <section id="friends" class="my-sec">
   <div class="wrap">
     <div class="my-layout">
@@ -2862,6 +2918,14 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 </section>
 </div>
 <div class="page" data-page="event">
+<section class="soon-pg"><div class="wrap"><div class="soon-card p-bubble">
+  <img class="px soon-ch" src="img/hd/ppodeuk.png" alt="">
+  <div class="eyebrow">Event · 이벤트</div><span class="soon-badge">오픈 예정</span>
+  <h2 class="t">광내는 혜택,<br>곧 시작해요</h2><p>출석체크 · 첫 방문 쿠폰 · 시즌 캠페인처럼 사우나에 한 번 더 가고 싶어지는 혜택을 준비하고 있어요.</p>
+  <ul class="soon-li"><li>출석체크 도장 · 보상</li><li>첫 방문 · 단골 쿠폰</li><li>시즌 캠페인 참여</li></ul>
+  <div class="soon-btns"><button class="btn btn-deep" data-launch="soon-event">출시 알림 받기</button><a class="btn btn-line" href="#map">광맵에서 사우나 찾기</a></div>
+  <p class="note">시범 운영 중이라 아직 열리지 않은 메뉴예요. 지금은 광맵 · 광매거진 · 때광 스토리를 이용할 수 있어요.</p>
+</div></div></section>
 <section id="event">
   <div class="wrap">
     <div class="sec-head">
@@ -3077,6 +3141,14 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 </section>
 </div>
 <div class="page" data-page="download">
+<section class="soon-pg"><div class="wrap"><div class="soon-card p-bubble">
+  <img class="px soon-ch" src="img/hd/stage1.png" alt="">
+  <div class="eyebrow">App · 때광 앱</div><span class="soon-badge">오픈 예정</span>
+  <h2 class="t">때광 앱이<br>곧 문을 열어요</h2><p>앱이 열리면 광란이 키우기, 광패스 입장, 방문 인증을 앱에서 바로 할 수 있어요.</p>
+  <ul class="soon-li"><li>광패스 QR로 입장</li><li>방문 인증 · 여권 도장</li><li>가까운 사우나 알림</li></ul>
+  <div class="soon-btns"><button class="btn btn-deep" data-launch="soon-download">출시 알림 받기</button><a class="btn btn-line" href="#map">광맵에서 사우나 찾기</a></div>
+  <p class="note">시범 운영 중이라 아직 열리지 않은 메뉴예요. 지금은 광맵 · 광매거진 · 때광 스토리를 이용할 수 있어요.</p>
+</div></div></section>
 <section id="download" style="padding-top:0">
   <div class="wrap">
     <div class="cta p-stripe">
