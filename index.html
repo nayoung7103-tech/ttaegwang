@@ -1917,6 +1917,493 @@ a.mt:hover{border-color:var(--deep)}
 @media (max-width:640px){.ch-badge .ch-no{font-size:54px}.ch-badge .ch-guide img{height:50px}.ch-badge .ch-guide span{font-size:12px;padding:5px 10px;white-space:normal;max-width:132px}.ch-badge .eyebrow{font-size:13px}}
 </style>
 <style>
+/* ===== 팀원 디자인: 때광 스토리 페이지 ===== */
+
+/* 5차: 로고 조각 이미지 */
+.nm2-list b.lg{height:64px;min-height:0;display:flex;align-items:flex-end;gap:10px}
+.nm2-list b.lg img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.nm2-list b.lg.two img{height:30px}
+
+/* ===== 6차: 캐릭터 소개 ===== */
+/* 광란이 */
+.gr-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px;margin:0 0 40px;padding:36px 0 12px}
+.gr-tags{position:absolute;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:4px;pointer-events:none;z-index:0}
+.gr-tags span{font-family:var(--title);font-size:clamp(30px,4.4vw,60px);line-height:1.15;color:var(--green);opacity:.13;white-space:nowrap}
+.gr-name{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.gr-part{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--deep);background:#fff;border-radius:999px;padding:5px 14px}
+.gr-en{font-family:var(--num);font-weight:600;font-size:clamp(56px,8vw,112px);line-height:.95;letter-spacing:-.02em;color:var(--green)}
+.gr-name strong{font-family:var(--title);font-weight:400;font-size:clamp(28px,3.4vw,40px);color:var(--brown);line-height:1.1}
+.gr-name p{font-size:16px;line-height:1.8;color:var(--char2);max-width:460px}
+.gr-prof{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.gr-prof div{display:flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px}
+.gr-prof dt{font-weight:700;color:var(--green)}.gr-prof dd{margin:0;color:var(--char)}
+.gr-pic{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end}
+.gr-pic::after{content:"";position:absolute;bottom:2px;left:50%;width:62%;height:26px;margin-left:-31%;border-radius:50%;background:rgba(2,97,53,.12);z-index:-1}
+.gr-pic img{height:clamp(200px,24vw,300px);width:auto;animation:bob 3.4s ease-in-out infinite}
+/* 광란이 스토리 편지지 */
+.gr-story{position:relative;max-width:760px;margin:56px auto 110px;padding-bottom:70px}
+.gr-paper{position:relative;background:#fff;border:3px solid var(--char);border-radius:6px;padding:44px 48px 40px;text-align:center;box-shadow:10px 10px 0 rgba(2,97,53,.12)}
+.gr-paper h4{font-family:var(--title);font-weight:400;font-size:30px;color:var(--char);margin-bottom:18px}
+.gr-paper h4 em{font-style:normal;color:var(--green)}
+.gr-paper p{font-size:16px;line-height:2;color:var(--char);margin-bottom:14px}
+.gr-paper mark{background:none;color:var(--orange);font-weight:700}
+.gr-paper b{color:var(--deep)}
+.gr-logo{display:block;width:120px;height:auto;margin:22px 0 0 auto}
+.gr-peek{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:110px;width:auto;z-index:2}
+.gr-story::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:var(--mist);z-index:1}
+.gr-story .gr-peek{z-index:2;bottom:12px}
+/* 친구 카드 */
+.fr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.frd{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:18px;background:var(--fbg);border:2px solid #fff;border-radius:30px;padding:30px 24px 24px 18px;transition:transform .25s,box-shadow .25s}
+.frd:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(2,97,53,.1)}
+.fr-where{position:absolute;left:18px;top:14px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--char2);background:rgba(255,255,255,.8);border-radius:999px;padding:3px 10px}
+.fr-pic{position:relative;display:flex;justify-content:center;align-items:flex-end;height:140px}
+.fr-pic::after{content:"";position:absolute;bottom:4px;left:50%;width:74px;height:14px;margin-left:-37px;border-radius:50%;background:rgba(45,55,49,.12)}
+.fr-pic img{position:relative;z-index:1;height:118px;width:auto}
+.frd:hover .fr-pic img{animation:rjump .7s ease}
+.fr-bub{position:relative;background:#fff;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:7px;box-shadow:0 3px 0 rgba(45,55,49,.06)}
+.fr-bub::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid #fff;border-left:0}
+.fr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fr-name{font-family:var(--title);font-size:20px;line-height:1;color:var(--ft);background:var(--fc);padding:8px 14px 7px;border-radius:12px;position:relative}
+.fr-type{font-size:13px;font-weight:700;color:var(--char);border:1.5px solid var(--line);border-radius:999px;padding:4px 10px}
+.fr-id{font-size:12px;color:var(--char2)}
+.fr-bub p{font-size:14px;line-height:1.7;color:var(--char)}
+.fr-bub q{font-size:13px;font-weight:700;color:var(--deep);quotes:"“" "”"}
+.fr-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.fr-chips span{font-size:12px;color:var(--char2);background:var(--fbg);border-radius:8px;padding:4px 8px}
+.fr-chips b{font-weight:700;color:var(--char);margin-right:5px}
+/* 이름표 모양: 캐릭터 상징 */
+.fr-rocky .fr-name{border-radius:4px 14px 14px 4px;padding-left:24px}
+.fr-rocky .fr-name::before{content:"";position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff}
+.fr-ppodeuk .fr-name{border-radius:999px}
+.fr-ppodeuk .fr-name::after{content:"";position:absolute;right:-6px;top:-6px;width:10px;height:10px;border-radius:50%;border:2px solid var(--fc);background:#fff}
+.fr-tari .fr-name{border-radius:6px;background:repeating-linear-gradient(-45deg,#01B158 0 6px,#16A746 6px 12px)}
+.fr-babal .fr-name{border-radius:4px 4px 16px 16px}
+.fr-banau .fr-name{border-radius:14px 14px 6px 6px}
+.fr-eolbaksa .fr-name{border-radius:999px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+@media (max-width:1080px){.fr-grid{grid-template-columns:1fr}.gr-hero{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.gr-hero{grid-template-columns:1fr;padding-top:10px}.gr-pic{order:-1}.gr-tags{top:0;bottom:auto;height:300px;align-items:center;width:100%}.gr-tags span{font-size:28px}.gr-paper{padding:32px 22px 28px}.gr-paper p{font-size:15px}
+ .frd{grid-template-columns:1fr;gap:12px;padding:16px 14px 16px}.fr-where{left:auto;right:14px}.fr-pic{height:96px;justify-content:flex-start;padding-left:10px}.fr-pic::after{left:58px}.fr-pic img{height:84px}.fr-bub{padding:16px}.fr-bub::before{left:40px;top:-12px;margin-top:0;border:10px solid transparent;border-bottom:14px solid #fff;border-top:0}}
+@media (prefers-reduced-motion:reduce){.gr-pic img{animation:none!important}}
+
+/* ===== 7차: 광란이 소개 정리 ===== */
+.gr-hero{margin-bottom:8px}
+.gr-stage{background:transparent;min-height:0;padding:10px 0 0;z-index:1}
+.gr-stage .duo{height:240px;margin:6px 0 10px}
+.gr-stage h3{font-size:28px}
+.gr-stage p{font-size:14px;max-width:340px;min-height:4.8em}
+.gr-steps{margin:8px 0 18px}
+.gr-steps-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.gr-steps-h b{font-family:var(--title);font-weight:400;font-size:22px;color:var(--char)}
+.gr-steps-h span{font-size:13px;color:var(--char2)}
+.gr-steps .stagebar{margin-top:0}
+.stagebar button.err{position:relative;border:1.5px dashed var(--orange);background:#FFF4EE;margin-left:10px}
+.stagebar button.err::before{content:"";position:absolute;left:-12px;top:12px;bottom:12px;border-left:2px dotted var(--line)}
+.stagebar button.err em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--game);font-size:10px;color:#fff;background:var(--orange);border-radius:5px;padding:2px 6px;letter-spacing:.04em}
+.stagebar button.err.on{border-style:solid;border-color:var(--orange);background:#FFE9DE}
+.stagebar button.err img{filter:saturate(.85)}
+/* 오류 상태 */
+.stage-view.is-err .lvl{background:var(--orange);color:#fff}
+.stage-view.is-err .duo img.main{animation:glitch .9s steps(2) infinite}
+.stage-view.is-err .duo::after{content:"";position:absolute;inset:-10px -16px;border:2px dashed var(--orange);border-radius:18px;pointer-events:none;animation:blink 1s steps(2) infinite}
+.stage-view.is-err .duo{position:relative}
+.stage-view.is-err .stm,.stage-view.is-err .spk{display:none}
+.stage-view.is-err h3{color:var(--orange)}
+@keyframes glitch{0%{transform:translate(0,0);filter:none}25%{transform:translate(-3px,0);filter:drop-shadow(3px 0 0 rgba(254,77,1,.55)) drop-shadow(-3px 0 0 rgba(77,223,164,.55))}50%{transform:translate(2px,1px);filter:none}75%{transform:translate(-1px,-1px);filter:drop-shadow(-2px 0 0 rgba(254,77,1,.5))}100%{transform:none;filter:none}}
+@keyframes blink{50%{opacity:.25}}
+/* 성장 · 자라는 법 */
+.gr-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.gr-info .wd-row{background:#fff;border-radius:20px;padding:18px 20px;border:1.5px solid var(--line)}
+@media (max-width:760px){.gr-info{grid-template-columns:1fr}.gr-stage .duo{height:200px}.stagebar button.err{margin-left:6px}}
+@media (prefers-reduced-motion:reduce){.stage-view.is-err .duo img.main,.stage-view.is-err .duo::after{animation:none!important}}
+
+/* ===== 8차: 때광 월드 배너 + 친구 세로 카드 ===== */
+.wbanner{position:relative;aspect-ratio:1200/420;min-height:260px;border-radius:32px;overflow:hidden;margin:0 0 56px;border:3px solid #fff;box-shadow:0 10px 0 rgba(2,97,53,.08)}
+.wb-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wb-steam{position:absolute;left:65.6%;top:4%;width:60px;height:80px;pointer-events:none}
+.wb-steam i{position:absolute;bottom:0;width:22px;height:22px;border-radius:50%;background:#fff;opacity:0;animation:wbst 3.6s ease-out infinite}
+.wb-steam i:nth-child(1){left:6px}.wb-steam i:nth-child(2){left:22px;animation-delay:1.2s}.wb-steam i:nth-child(3){left:12px;animation-delay:2.4s}
+@keyframes wbst{0%{transform:translateY(20px) scale(.6);opacity:0}20%{opacity:.9}100%{transform:translate(14px,-70px) scale(1.8);opacity:0}}
+.wb-crew{position:absolute;left:4%;right:4%;bottom:7%;height:42%;display:flex;align-items:flex-end;justify-content:space-around}
+.wb-crew>img,.wb-hero img{height:62%;width:auto;filter:drop-shadow(0 6px 0 rgba(45,55,49,.12));animation:bob 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+.wb-hero{position:relative;height:100%;display:flex;align-items:flex-end}
+.wb-hero img{height:86%}
+.wb-flag{position:absolute;left:-34%;bottom:36%;height:78%;width:auto;transform-origin:8% 100%;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-6deg)}}
+.wb-cap{position:absolute;right:16px;bottom:12px;font-size:12px;font-weight:700;color:var(--deep);background:rgba(255,255,255,.85);border-radius:999px;padding:5px 12px}
+/* 친구 카드 */
+.fc-wrap{position:relative;margin:8px 0 4px}
+.fc-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 22px;scrollbar-width:thin}
+.fc{flex:0 0 268px;min-width:0;scroll-snap-align:start;perspective:1000px;height:460px}
+.fc-in{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.2,.5,1);text-align:center;font:inherit;color:inherit}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;border-radius:26px;background:var(--cbg);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;padding:22px 20px 16px;overflow:hidden;box-shadow:0 6px 0 rgba(45,55,49,.07)}
+.fc-b{transform:rotateY(180deg);justify-content:flex-start;gap:12px}
+.fc:not(.flip) .fc-in:hover .fc-f{box-shadow:0 12px 0 rgba(45,55,49,.08)}
+.fc:not(.flip) .fc-in:hover{transform:translateY(-6px)}
+.fc-in:focus-visible{outline:3px solid var(--deep);outline-offset:4px;border-radius:26px}
+.fc-where{font-size:11px;font-weight:700;color:var(--cc);background:rgba(255,255,255,.75);border-radius:999px;padding:3px 10px}
+.fc-en{font-family:var(--num);font-weight:600;font-size:40px;line-height:1.05;color:var(--cc);margin-top:10px;letter-spacing:-.01em}
+.fc-en.sm{font-size:28px;margin-top:0}
+.fc-kn{font-family:var(--title);font-size:19px;color:var(--char);margin-top:2px}
+.fc-kn small{font-family:var(--body,inherit);font-size:12px;color:var(--char2)}
+.fc-type{margin-top:8px;font-size:12px;font-weight:700;color:#fff;background:var(--cc);border-radius:999px;padding:4px 10px}
+.fc-desc{margin-top:10px;font-size:13px;line-height:1.6;color:var(--char)}
+.fc-tag{margin-top:6px;font-size:11px;font-weight:700;color:var(--cc);opacity:.85}
+.fc-pic{flex:1;display:flex;align-items:flex-end;justify-content:center;width:100%;position:relative;min-height:0}
+.fc-pic::after{content:"";position:absolute;bottom:2px;left:50%;width:96px;height:16px;margin-left:-48px;border-radius:50%;background:rgba(45,55,49,.12)}
+.fc-pic img{position:relative;z-index:1;height:118px;width:auto;transition:transform .3s}
+.fc-in:hover .fc-pic img{animation:rjump .7s ease}
+.fc-hint{margin-top:8px;font-size:11px;font-weight:700;color:var(--char2)}
+.fc-b q{font-size:15px;font-weight:700;line-height:1.5;color:var(--deep);background:#fff;border-radius:16px;padding:12px 14px;quotes:"“" "”"}
+.fc-dl{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left}
+.fc-dl>span{background:rgba(255,255,255,.75);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--char)}
+.fc-dl small{display:block;font-size:11px;font-weight:700;color:var(--cc)}
+.fc-mini{height:64px;width:auto;margin-top:auto}
+.fc-b .fc-hint{margin-top:0}
+.fc-nav{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-30px;border-radius:50%;border:2px solid var(--deep);background:#fff;color:var(--deep);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 3px 0 var(--deep)}
+.fc-nav.prev{left:-18px}.fc-nav.next{right:-18px}
+.fc-nav:hover{background:var(--mist)}
+@media (max-width:760px){.wbanner{border-radius:22px;margin-bottom:40px;aspect-ratio:auto;height:260px;min-height:0}.wb-cap{display:none}.wb-crew{left:2%;right:2%;height:34%}.wb-crew>img{height:52%}.wb-hero img{height:80%}.wb-flag{left:-30%}.gr-tags{display:none}.fc{flex-basis:240px;height:440px}.fc-nav{display:none}.fc-en{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.wb-steam i,.wb-crew img,.wb-flag{animation:none!important}.fc-in{transition:none}}
+
+/* ===== 10차: 광란이 정리 · 친구 카드 흐름 ===== */
+.nm2-stage{gap:0;padding:56px 24px}
+.gr-steps-h .gr-grade{font-size:13px;font-weight:700;color:#fff;background:var(--deep);border-radius:999px;padding:3px 10px}
+.stagebar button.err{margin-left:10px}
+.stagebar button.err em{top:6px;right:6px;left:auto;transform:none}
+.gr-tale{position:relative;background:#fff;border-radius:18px;padding:14px 16px 14px 18px;max-width:480px;border-left:4px solid var(--green)}
+.gr-tale span{display:inline-block;font-family:var(--num);font-weight:600;font-size:11px;letter-spacing:.08em;color:var(--green);margin-bottom:4px}
+.gr-tale p{font-size:14px;line-height:1.75;color:var(--char);max-width:none}
+.gr-tale b{color:var(--orange)}
+.gr-steps{margin-bottom:0}
+#story-friends{margin-top:88px}
+/* 친구 카드: 장소 구역 + 자동 흐름 */
+.fc-wrap{overflow:hidden;width:100vw;margin:8px 0 0 calc(50% - 50vw);padding:0 0 6px}
+.fc-track{display:flex;width:max-content;animation:fcflow 46s linear infinite}
+.fc-track:hover,.fc-track.hold{animation-play-state:paused}
+@keyframes fcflow{to{transform:translateX(-50%)}}
+.fz-set{display:flex;gap:16px;padding-right:16px}
+.fz{display:flex;flex-direction:column;gap:12px}
+.fz-h{position:relative;display:flex;justify-content:center;align-items:center;height:30px}
+.fz-h::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:2px dashed #9FD8BB}
+.fz-h::after{content:"";position:absolute;right:2px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid #9FD8BB}
+.fz-h span{position:relative;z-index:1;font-size:13px;font-weight:700;color:var(--deep);background:#fff;border:1.5px solid #9FD8BB;border-radius:999px;padding:4px 14px}
+.fz-cards{display:flex;gap:16px}
+.fc-track .fc{flex:0 0 268px}
+.fc-help{text-align:center;font-size:12px;color:var(--char2);margin-top:6px}
+@media (max-width:760px){.fc-track .fc{flex-basis:240px}.fc-track{animation-duration:40s}}
+@media (prefers-reduced-motion:reduce){.fc-wrap{overflow-x:auto}.fc-track{animation:none}.fz-set[aria-hidden]{display:none}}
+
+/* ===== 11차: 월드 배너 그림 + 친구 카드 넘기기 ===== */
+.wbanner{aspect-ratio:2/1;background:#EAF5FC}
+.wb-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;image-rendering:pixelated}
+.wb-walk{position:absolute;inset:0}
+.wk{position:absolute;bottom:var(--b);left:var(--x1);height:var(--h);aspect-ratio:1;transform:translateX(-50%);animation:wkmove var(--t) ease-in-out infinite alternate}
+.wk img{display:block;height:100%;width:auto;margin:0 auto;filter:drop-shadow(0 5px 0 rgba(45,55,49,.14));animation:wkface calc(var(--t) * 2) linear infinite,wkhop .5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wkmove{from{left:var(--x1)}to{left:var(--x2)}}
+@keyframes wkface{0%,49.9%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+@keyframes wkhop{0%,100%{translate:0 0}50%{translate:0 -6%}}
+.wk::after{content:"";position:absolute;left:50%;bottom:-3%;width:70%;height:10%;margin-left:-35%;border-radius:50%;background:rgba(45,55,49,.14);z-index:-1}
+/* 친구 카드 넘기기 */
+.fc-wrap{position:relative;overflow:visible;width:100vw;margin:8px 0 0 calc(50% - 50vw)}
+.fc-scroller{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,calc((100vw - 1152px) / 2));padding:0 max(16px,calc((100vw - 1152px) / 2)) 14px;scrollbar-width:none;cursor:grab;outline:none}
+.fc-scroller::-webkit-scrollbar{display:none}
+.fc-scroller.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.fc-scroller.drag .fc-in{pointer-events:none}
+.fc-scroller .fz-set{width:max-content;padding-right:max(16px,calc((100vw - 1152px) / 2))}
+.fc-scroller .fc{scroll-snap-align:start}
+.fc-scroller:focus-visible{box-shadow:inset 0 0 0 3px var(--deep)}
+.fc-arrow{position:absolute;top:calc(50% - 10px);z-index:5;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--deep);cursor:pointer;box-shadow:0 4px 14px rgba(2,97,53,.12);transition:opacity .2s,background .2s}
+.fc-arrow svg{width:22px;height:22px}
+.fc-arrow:hover{background:rgba(255,255,255,.8)}
+.fc-arrow.prev{left:max(12px,calc((100vw - 1152px) / 2 - 26px))}
+.fc-arrow.next{right:max(12px,calc((100vw - 1152px) / 2 - 26px))}
+.fc-arrow.off{opacity:0;pointer-events:none}
+@media (max-width:760px){.wbanner{aspect-ratio:auto;height:240px}.wb-pic{object-position:42% 50%}.wk{height:calc(var(--h) * 1.25)}.fc-arrow{width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.wk,.wk img{animation:none!important}}
+
+/* ===== 12차: 때광 월드 전체 폭 장면 ===== */
+#story-world{padding-top:0}
+.wv{position:relative;width:100%;aspect-ratio:2/1;min-height:620px;overflow:hidden;margin-bottom:72px;background:#EAF5FC}
+.wv-bg,.wv-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.wv-blur{filter:blur(7px);transform:scale(1.04);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 38%,transparent 56%);mask-image:linear-gradient(to bottom,#000 0%,#000 38%,transparent 56%)}
+.wv-veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(234,249,241,.92) 0%,rgba(234,249,241,.72) 34%,rgba(234,249,241,0) 54%,rgba(234,249,241,0) 94%,var(--mist) 100%)}
+.wv-text{position:relative;z-index:2;padding-top:64px}
+.wv-text .ch-head{margin-bottom:0}
+.wv-text .ch-head p{color:var(--char)}
+.wv-walk{position:absolute;inset:0;z-index:1}
+.wv-walk .wk{height:calc(var(--h) * .9)}
+@media (max-width:760px){.wv{aspect-ratio:auto;min-height:560px;margin-bottom:48px}.wv-bg,.wv-blur{object-position:44% 100%}.wv-text{padding-top:44px}
+ .wv-blur{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 46%,transparent 62%);mask-image:linear-gradient(to bottom,#000 0%,#000 46%,transparent 62%)}
+ .wv-veil{background:linear-gradient(to bottom,rgba(234,249,241,.94) 0%,rgba(234,249,241,.8) 44%,rgba(234,249,241,0) 62%,rgba(234,249,241,0) 95%,var(--mist) 100%)}
+ .wv-walk .wk{height:calc(var(--h) * .62)}}
+
+/* ===== 13차: 원래 그림 + 천장 위로 늘리기 ===== */
+#story-world{padding-top:88px}
+.wv2{position:relative;border-radius:32px;overflow:hidden;margin-bottom:64px;border:3px solid #fff;box-shadow:0 10px 0 rgba(2,97,53,.08)}
+.wv2-top{position:relative;padding:48px 24px 36px;background:url(img/world_ceil.png) repeat left bottom/10.15% auto;image-rendering:pixelated}
+.wv2-top::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,247,232,.86) 0%,rgba(255,247,232,.74) 65%,rgba(255,247,232,.3) 100%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.wv2-top .ch-head{position:relative;z-index:1;margin-bottom:0}
+.wv2-top .ch-head p{color:var(--char)}
+.wv2-scene{position:relative;aspect-ratio:2/1}
+.wv2-scene .wb-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.wv2-scene::before{content:"";position:absolute;left:0;right:0;top:0;height:5%;z-index:1;background:linear-gradient(to bottom,rgba(255,247,232,.55),rgba(255,247,232,0))}
+@media (max-width:760px){.wv2{border-radius:22px;margin-bottom:44px}.wv2-top{padding:36px 16px 28px;background-size:28% auto}.wv2-scene{aspect-ratio:auto;height:240px}.wv2-scene .wb-pic{object-position:42% 0}.wv2-scene .wk{height:calc(var(--h) * 1.25)}}
+
+/* ===== 14차: 좌우로 펼친 월드 + 이어지는 천장 ===== */
+#story-world{padding-top:0}
+.wv3{position:relative;margin-bottom:64px}
+.wv3-ext{position:relative;height:360px;overflow:hidden;background:#8C5A3C}
+.wv3-ceil{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;image-rendering:pixelated}
+.wv3-veil{position:absolute;inset:0;background:linear-gradient(to bottom,var(--cream) 0%,rgba(255,247,232,.93) 22%,rgba(255,247,232,.86) 62%,rgba(255,247,232,0) 100%)}
+.wv3-text{position:relative;z-index:1;padding-top:48px}
+.wv3-text .ch-head{margin-bottom:0}
+.wv3-text .ch-head p{color:var(--char)}
+.wv3-scene{position:relative;height:min(50vw,600px);overflow:hidden;background:#EAF5FC}
+.wv3-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.wv3-scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(to bottom,rgba(234,249,241,0),var(--mist));pointer-events:none;z-index:150}
+.wv3-walk{position:absolute;left:0;right:0;bottom:0;top:57%}
+.wv3-walk .wk{height:calc(var(--hf) * var(--ih,600px))}
+@media (max-width:760px){.wv3-ext{height:380px}.wv3-text{padding-top:36px}.wv3-scene{height:260px}.wv3-pic,.wv3-ceil{object-position:46% 0}.wv3-ceil{object-position:46% 100%}.wv3-walk .wk{height:calc(var(--hf) * var(--ih,260px) * 1.2)}}
+
+/* ===== 15차: 세부 정리 ===== */
+[data-page="story"] p,[data-page="story"] h2,[data-page="story"] h3,[data-page="story"] h4,[data-page="story"] span,[data-page="story"] b,[data-page="story"] q,[data-page="story"] li{word-break:keep-all;overflow-wrap:break-word}
+.gr-tale{background:none;border:0;border-radius:0;padding:0;max-width:500px}
+.gr-tale span{display:block;font-size:12px;margin:2px 0 4px}
+.gr-tale p{font-size:15px;color:var(--char2)}
+.sx-part#story-friends{text-align:left;margin-left:0;max-width:none}
+.st-title{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.st-title .lvl{position:static;transform:none;margin:0;font-size:13px}
+.gr-steps-note{margin-top:10px;font-size:13px;color:var(--char2);text-align:left}
+
+/* ===== 16차: 공통 타이포 규칙 (사이트 전체) ===== */
+[data-page="story"]{word-break:keep-all;overflow-wrap:break-word}
+[data-page="story"] :is(h1,h2,h3,h4,.sx-sub b,.ch-head h2){text-wrap:balance}
+p,li,dd,q,blockquote{text-wrap:pretty}
+@media (max-width:760px){br.br-pc{display:none}}
+
+/* 섹션 제목 공통: 영문 라벨 + 제목 + 보조 문구 */
+.sx-sub.sx-h{gap:4px;margin:80px 0 24px}
+.sx-sub.sx-h .sx-en{font-family:var(--num);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--green)}
+.sx-sub.sx-h b{margin-top:2px}
+.sx-sub.sx-h span{font-size:15px;color:var(--char2);margin-top:4px}
+
+/* 우리가 가는 방향 */
+.mv3{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:stretch;max-width:1000px;margin:0 auto}
+.mv3-c{border-radius:26px;padding:24px 28px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.mv3-c.now{background:#EAF9F1}.mv3-c.next{background:#026135;color:#fff}
+.mv3-pic{height:100px;display:flex;align-items:flex-end;justify-content:center}
+.mv3-pic img{height:96px;width:auto;animation:bob 3.2s ease-in-out infinite}
+.mv3-c.next .mv3-pic img{animation-delay:-1.6s}
+.mv3-l{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mv3-l b{font-family:var(--num);font-weight:600;font-size:20px;letter-spacing:.12em;line-height:1}
+.mv3-c.now .mv3-l b{color:#026135}.mv3-c.next .mv3-l b{color:#FEBF04}
+.mv3-l span{font-size:13px;color:var(--char2)}.mv3-c.next .mv3-l span{color:rgba(255,255,255,.78)}
+.mv3-t{font-family:var(--title);font-size:clamp(20px,2.2vw,25px);line-height:1.5;margin-top:4px}
+.mv3-c.now .mv3-t em{font-style:normal;color:#FE4D01}.mv3-c.next .mv3-t em{font-style:normal;color:#FEBF04}
+.mv3-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mv3-link small{font-size:12px;font-weight:700;color:var(--deep)}
+.mv3-arrow{position:relative;width:84px;height:0;border-top:2.5px dashed var(--green)}
+.mv3-arrow::after{content:"";position:absolute;right:-4px;top:-7px;border:6px solid transparent;border-left:9px solid var(--green)}
+.mv3-gauge{display:flex;gap:3px}
+.mv3-gauge i{width:11px;height:8px;border-radius:2px;background:var(--mint);opacity:.35}
+.mv3-gauge i:nth-child(1){opacity:.45}.mv3-gauge i:nth-child(2){opacity:.6}.mv3-gauge i:nth-child(3){opacity:.75}.mv3-gauge i:nth-child(4){opacity:.9;background:var(--green)}.mv3-gauge i:nth-child(5){opacity:1;background:#FEBF04}
+.mv3-cap{text-align:center;margin-top:18px;font-size:14px;color:var(--brown);font-weight:700}
+@media (max-width:760px){.mv3{grid-template-columns:1fr}.mv3-link{flex-direction:row;padding:12px 0;gap:10px}.mv3-arrow{width:0;height:34px;border-top:0;border-left:2.5px dashed var(--green)}.mv3-arrow::after{right:auto;left:-7.5px;top:auto;bottom:-6px;border:6px solid transparent;border-top:9px solid var(--green);border-left-color:transparent}}
+
+/* OUR VALUES */
+.vboard{display:flex;flex-direction:column;gap:12px;max-width:1040px;margin:0 auto}
+.vq{display:grid;grid-template-columns:minmax(0,45fr) 28px minmax(0,55fr);align-items:stretch;background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.vq-pain{padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.vq-tag{font-family:var(--game);font-size:12px;letter-spacing:.06em;color:var(--vc);display:flex;align-items:center;gap:6px}
+.vq-tag i{font-style:normal;font-size:12px;color:#fff;background:var(--vc);border-radius:3px;padding:1px 5px;line-height:1.3}
+.vq-tag::before{content:"▶";font-size:9px}
+.vq.bonus .vq-tag{color:#FE4D01}
+.vq-pain small{font-size:13px;font-weight:700;color:var(--char2);margin-top:4px}
+.vq-pain p{font-size:15px;line-height:1.6;color:var(--char)}
+.vq-ar{display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#fff 50%,var(--vbg) 50%)}
+.vq-ar::before{content:"";width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid var(--line);box-shadow:0 2px 0 rgba(45,55,49,.06);display:block}
+.vq-ar{position:relative}
+.vq-ar::after{content:"";position:absolute;left:50%;top:50%;margin:-4px 0 0 -2px;border:4px solid transparent;border-left:6px solid var(--vc)}
+.vq-gain{background:var(--vbg);padding:14px 18px 14px 20px;display:flex;align-items:center;gap:14px}
+.vq-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vq-txt small{font-size:12px;font-weight:700;color:var(--vc)}
+.vq-txt b{font-family:var(--title);font-weight:400;font-size:28px;line-height:1.2;color:var(--vc)}
+.vq-txt p{font-size:14px;line-height:1.6;color:var(--char)}
+.vq-ch{height:84px;width:auto;flex:none}
+.vq:hover .vq-ch{animation:rjump .7s ease}
+@media (max-width:760px){.vq{grid-template-columns:1fr}.vq-ar{height:22px;background:linear-gradient(180deg,#fff 50%,var(--vbg) 50%)}.vq-ar::after{margin:-2px 0 0 -4px;border:4px solid transparent;border-top:6px solid var(--vc)}.vq-pain{padding:16px 18px 10px}.vq-gain{padding:12px 16px 14px}.vq-ch{height:72px}}
+
+/* 광란이 소개 */
+.gr-en{font-size:clamp(48px,6.8vw,95px)}
+.gr-name{gap:8px}
+.gr-kn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gr-kn strong{font-family:var(--title);font-weight:400;font-size:clamp(28px,3.4vw,38px);color:var(--brown);line-height:1.1}
+.gr-kn small{font-size:13px;color:var(--char2)}
+.gr-lead{font-family:var(--title);font-size:clamp(20px,2vw,24px);color:var(--char);margin-top:6px;line-height:1.4}
+.gr-sub{font-size:15px;color:#3d4842;line-height:1.6}
+.gr-tale{margin-top:14px;max-width:470px;padding:0;background:none;border:0}
+.gr-tale .gr-tale-l{display:block;font-family:var(--num);font-weight:600;font-size:12px;letter-spacing:.12em;color:var(--green);margin:0}
+.gr-tale-t{display:block;font-size:17px;color:var(--char);margin:2px 0 6px}
+.gr-tale p{font-size:15px;line-height:1.65;color:#3d4842;margin:0 0 6px}
+.gr-tale .gr-say{font-weight:700;color:#FE4D01}
+.gr-hash{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.gr-hash li{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--deep)}
+.gr-tags{display:none}
+.gr-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 0}
+.gr-lvup{font-family:var(--game);font-size:12px;letter-spacing:.06em;color:var(--deep);background:rgba(255,255,255,.75);border-radius:6px;padding:3px 10px}
+.gr-stage .duo{position:relative;height:270px;margin:4px 0 2px;display:flex;align-items:flex-end;justify-content:center}
+.gr-halo{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-132px 0 0 -125px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.7) 45%,rgba(255,255,255,0) 70%)}
+.gr-stage .duo::after{content:"";position:absolute;left:50%;bottom:0;width:150px;height:18px;margin-left:-75px;border-radius:50%;background:rgba(45,55,49,.13);z-index:0}
+.gr-stage .duo .stw{position:relative;z-index:1}
+.gr-stage .st-title{gap:8px;margin-top:4px}
+.gr-stage .st-title .lvl{font-size:14px}
+.gr-stage #stName{font-family:var(--title);font-size:28px;color:var(--char)}
+.gr-stage #stDesc{font-size:14px;color:#3d4842;min-height:0;max-width:320px;margin:0}
+.gr-gauge{display:flex;gap:4px;margin-top:6px}
+.gr-gauge i{width:26px;height:10px;border-radius:3px;background:#fff;border:1.5px solid #B8E8D0}
+.gr-gauge i.on{background:var(--mint);border-color:var(--green)}
+.gr-gauge i.on:nth-child(5){background:#FEBF04;border-color:#E0A800}
+/* 성장일지 */
+.gr-steps-h{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+.gr-steps-h b{font-family:var(--title);font-weight:400;font-size:24px;color:var(--char)}
+.gr-steps-h span{font-size:14px;color:#3d4842}
+.stagebar{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.stagebar button{position:relative;margin:0!important;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;background:#fff;border:1.5px solid var(--line);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.stagebar button:hover{transform:translateY(-4px)}
+.stagebar button.on{background:#D7F5E6;border:2px solid var(--deep);box-shadow:0 4px 0 rgba(2,97,53,.15)}
+.stagebar button .lv{font-family:var(--game);font-size:11px;color:var(--green);line-height:1}
+.stagebar button.on .lv{color:var(--deep)}
+.stagebar button .th{height:62px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.stagebar button span{font-size:13px;font-weight:700;color:var(--char)}
+.stagebar button.err::before{display:none}
+.stagebar button.err{border:1.5px dashed #FE4D01;background:#FFF4EE}
+.stagebar button.err .lv{color:#FE4D01}
+.stagebar button.err:not(.found) img{filter:brightness(0) opacity(.18)}
+.stagebar button.err .q{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--game);font-size:22px;color:#FE4D01}
+.stagebar button.err.found .q{display:none}
+.stagebar button.err.on{background:#FFE9DE;border:2px solid #FE4D01;box-shadow:0 4px 0 rgba(254,77,1,.15)}
+.stagebar button.err em{display:none}
+.gr-steps-note{margin-top:10px;font-size:13px;color:#3d4842}
+.stage-view.is-err .lvl{background:#FE4D01;color:#fff}
+@media (max-width:1080px){.stagebar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.gr-stage .duo{height:220px}.gr-halo{width:200px;height:200px;margin:-108px 0 0 -100px}.stagebar button .th{height:52px}}
+
+/* 16차 보정 */
+.wv3-scene{isolation:isolate}
+.gr-stage.is-err .duo::after{inset:auto;left:50%;bottom:0;width:150px;height:18px;margin-left:-75px;border:0;border-radius:50%;background:rgba(45,55,49,.13);animation:none}
+.gr-tale .gr-tale-t{color:var(--char)}
+.nw{white-space:nowrap}
+.stagebar button span{display:block}
+
+/* ===== 17차 ===== */
+/* 미션 · 비전 문구: 일반 본문 폰트, 라벨보다 작게 */
+.mv3-l b{font-size:22px}
+.mv3-t{font-family:inherit;font-size:17px;font-weight:500;line-height:1.65;margin-top:6px}
+.mv3-c.now .mv3-t{color:var(--char)}
+.mv3-t em{font-weight:700}
+/* 때광 월드 머리 영역: 글자 뒤 불투명도 더 아래까지 */
+.wv3-ext{height:400px}
+.wv3-veil{background:linear-gradient(to bottom,var(--cream) 0%,rgba(255,247,232,.95) 30%,rgba(255,247,232,.92) 80%,rgba(255,247,232,0) 100%)}
+@media (max-width:760px){.wv3-ext{height:380px}.wv3-veil{background:linear-gradient(to bottom,var(--cream) 0%,rgba(255,247,232,.95) 35%,rgba(255,247,232,.92) 84%,rgba(255,247,232,0) 100%)}}
+/* 광란이 상세: 캐릭터 크게 */
+.gr-stage .duo{height:330px}
+.gr-halo{width:310px;height:310px;margin:-160px 0 0 -155px}
+.gr-stage .duo::after{width:180px;margin-left:-90px}
+.gr-stage.is-err .duo::after{width:180px;margin-left:-90px}
+.gr-gauge,.gr-lvup{display:none}
+/* 광란이 소개 왼쪽 정렬 다듬기 */
+.gr-hero{align-items:center;gap:40px}
+.gr-name{gap:0}
+.gr-name .gr-part{margin-bottom:12px}
+.gr-en{line-height:.92}
+.gr-kn{margin-top:6px}
+.gr-lead{margin-top:16px;font-size:clamp(20px,2vw,24px);color:var(--deep)}
+.gr-tale{margin-top:22px;padding-top:18px;border-top:1.5px dashed #B8E8D0;max-width:460px}
+.gr-tale-t{margin:4px 0 8px}
+.gr-tale p{margin:0 0 4px}
+.gr-tale .gr-say{margin:6px 0 8px}
+.gr-hash{margin-top:18px}
+/* 히든: 형체만 */
+.stagebar button.err:not(.found) img{filter:brightness(0) opacity(.22)}
+@media (max-width:760px){.gr-hero{gap:16px}.gr-stage .duo{height:270px}.gr-halo{width:250px;height:250px;margin:-130px 0 0 -125px}}
+
+/* ===== 18차 ===== */
+/* PC 세로 내비: 바깥 둥근 테두리 없이 */
+@media (min-width:1360px){.sx-nav-in{background:transparent;border:0;box-shadow:none}}
+/* 때광 월드 머리: 천장으로 자연스럽게 */
+.wv3-ext{height:440px}
+.wv3-veil{background:linear-gradient(to bottom,var(--cream) 0%,rgba(255,247,232,.96) 40%,rgba(255,247,232,.9) 62%,rgba(255,247,232,.72) 72%,rgba(255,247,232,.45) 81%,rgba(255,247,232,.2) 90%,rgba(255,247,232,.06) 96%,rgba(255,247,232,0) 100%)}
+@media (max-width:760px){.wv3-ext{height:440px}.wv3-veil{background:linear-gradient(to bottom,var(--cream) 0%,rgba(255,247,232,.96) 50%,rgba(255,247,232,.9) 70%,rgba(255,247,232,.66) 79%,rgba(255,247,232,.36) 87%,rgba(255,247,232,.14) 94%,rgba(255,247,232,0) 100%)}}
+/* 친구 카드 앞면: 이름 → 캐릭터 → 성격 → 설명 → 태그 */
+.fc-f{justify-content:flex-start}
+.fc-f .fc-kn{margin-top:4px}
+.fc{height:490px}
+.fc-f .fc-pic{flex:none;height:156px;align-items:flex-end;margin:4px 0 14px}
+.fc-f .fc-pic img{height:124px}
+.fc-f .fc-hint{margin-top:auto;padding-top:8px}
+@media (max-width:760px){.fc{height:470px}.fc-f .fc-pic{height:140px;margin-bottom:10px}.fc-f .fc-pic img{height:108px}}
+.fc-f .fc-type{margin-top:0;font-size:13px;padding:6px 14px}
+.fc-f .fc-desc{margin-top:12px;font-size:13.5px}
+.fc-f .fc-tag{margin-top:8px;font-size:12px;opacity:1}
+.fc-b .fc-en.sm{margin-top:8px}
+/* 광란이 소개: 영문과 한글 사이 띄우고, 한 줄 소개를 이름 옆에 */
+.gr-kn{margin-top:18px;align-items:baseline;gap:6px 22px}
+.gr-kn strong{font-size:clamp(36px,4.4vw,52px)}
+.gr-kn .gr-lead{margin:0;font-family:var(--title);font-size:clamp(18px,1.8vw,22px);color:var(--brown);line-height:1.3}
+.gr-tale{margin-top:24px}
+@media (max-width:760px){.gr-kn{margin-top:12px;gap:4px 14px}}
+
+/* ===== 19차 ===== */
+/* 성장일지 히든 카드: 누른 뒤에도 형체만 */
+.stagebar button.err img,.stagebar button.err.found img{filter:brightness(0) opacity(.22)!important}
+/* 친구 카드: 짧게, 해시태그 같은 높이 */
+.fc{height:450px}
+.fc-f .fc-pic{height:140px;margin:2px 0 12px}
+.fc-f .fc-pic img{height:112px}
+.fc-f .fc-desc{height:calc(1.6em * 4);margin-top:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;word-break:keep-all}
+.fc-f .fc-desc>span{display:block;text-wrap:balance}
+.fc-f .fc-tag{margin-top:10px;text-wrap:balance;word-break:keep-all}
+@media (max-width:760px){.fc{height:440px}.fc-f .fc-pic{height:130px;margin-bottom:10px}.fc-f .fc-pic img{height:104px}}
+/* 목차 카드: 안내 문구와 간격 */
+.sx-toc-h{margin-bottom:26px}
+/* 브랜드 네임 로고: 흰 박스 없이 */
+.nm2-stage{background:none;border:0;padding:24px 24px 8px}
+
+/* ===== 20차 ===== */
+.sx-sub.sx-h span.sx-lead{font-size:17px;line-height:1.85;color:#5C665F;margin-top:6px}
+.nm2-stage{padding-bottom:48px}
+@media (max-width:760px){.sx-sub.sx-h span.sx-lead{font-size:15px}.nm2-stage{padding-bottom:32px}}
+
+/* ===== 21차: OUR VALUES 약속 카드 ===== */
+.vboard2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1040px;margin:0 auto}
+.vc{background:var(--vbg);border-radius:24px;padding:20px 18px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.vc-pain{font-size:13px;color:var(--char2);line-height:1.5;margin:0;padding-bottom:12px;border-bottom:1.5px dashed rgba(45,55,49,.14);width:100%;word-break:keep-all;text-wrap:balance}
+.vc-pain::after{content:" ↓";color:var(--vc);font-weight:700}
+.vc-ch{height:88px;width:auto;margin:18px 0 10px}
+.vc:hover .vc-ch{animation:rjump .7s ease}
+.vc-w{font-family:var(--title);font-weight:400;font-size:30px;line-height:1.2;color:var(--vc)}
+.vc-d{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--char);word-break:keep-all;text-wrap:balance}
+@media (max-width:900px){.vboard2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.vboard2{gap:10px}.vc{padding:16px 12px 18px;border-radius:20px}.vc-pain{font-size:12px;padding-bottom:10px}.vc-ch{height:72px;margin:14px 0 8px}.vc-w{font-size:24px}.vc-d{font-size:13px}}
+.vc-pic{height:100px;margin:16px 0 8px;display:flex;align-items:flex-end;justify-content:center}
+.vc-pic img{max-height:92px;width:auto;height:auto}
+.vc:hover .vc-pic img{animation:rjump .7s ease}
+@media (max-width:760px){.vc-pain{min-height:calc(1.5em * 2 + 10px);display:flex;align-items:center;justify-content:center}.vc-pic{height:84px;margin:12px 0 6px}.vc-pic img{max-height:76px}}
+.vc-pic{height:auto;margin:18px 0 10px}
+.vc-ic{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--vc);box-shadow:0 4px 0 rgba(2,97,53,.06);transition:transform .25s}
+.vc-ic svg{width:46px;height:46px}
+.vc:hover .vc-ic{transform:translateY(-4px) rotate(-4deg)}
+@media (max-width:760px){.vc-pic{height:auto;margin:12px 0 8px}.vc-ic{width:68px;height:68px}.vc-ic svg{width:38px;height:38px}}
+.vc-pain::after{content:none}
+.vc-pain i{font-style:normal;color:var(--vc);font-weight:700}
+.vc-ic{width:auto;height:auto;border-radius:0;background:none;box-shadow:none;display:block}
+.vc-ic svg{width:68px;height:68px;display:block}
+.vc:hover .vc-ic{transform:none;animation:rjump .7s ease}
+@media (max-width:760px){.vc-ic svg{width:56px;height:56px}}
+</style>
+<style>
 /* 모바일 레이아웃 보정: 광맵 목록이 좁게 나오던 문제, 시설 태그가 길쭉해지던 문제 */
 @media (max-width:1080px){.map-wrap{grid-template-columns:minmax(0,1fr)!important}.map-wrap>.map-col,.map-wrap>.map-list{grid-column:1!important}}
 @media (max-width:640px){.sc-bot .sc-fac{flex:0 0 auto}}
@@ -2438,94 +2925,127 @@ a.mt:hover{border-color:var(--deep)}
   <div class="wrap">
     <div class="ch-head"><div class="ch-badge"><span class="ch-no">01</span><div class="ch-guide"><img class="px" src="img/hd/gwangran.png" alt=""><span>내 이야기부터 들어볼래?</span></div><div class="eyebrow">Brand Story</div></div><h2>쉬어도 개운하지 않은 어른에게</h2></div>
     <div class="sx-read">
-      <p>어릴 적 엄마 손을 잡고 가던 동네 사우나. 뜨끈한 열기 속에서 땀을 빼고 때를 밀고 나오면 얼굴엔 반질반질 광이 났고, 손에는 바나나우유가 들려 있었죠.</p>
-      <p>어른이 된 우리는 매일 피로를 한가득 안고 퇴근해요. 집에 와도 휴대폰만 보다 잠들고, 쉬었는데도 개운하지 않은 날이 이어지죠. 회사도, 연락도, 해야 할 일도 잠시 탈의실에 벗어두세요.</p>
-      <p><strong>때광은 퇴근길에 들르는 작은 힐링 루틴으로 사우나를 제안해요.</strong> 거창한 휴가 대신 뜨끈한 공기와 촉촉한 수증기, 은은한 편백 향이면 충분해요. <strong>가까운 곳에서 나를 광내는 뜨끈한 세계를 찾아 주고, 처음이어도 헤매지 않게 옆에서 알려줄게요.</strong></p>
+      <p>어릴 적 엄마 손을 잡고 가던 동네 사우나. <br class="br-pc">뜨끈한 열기 속에서 땀을 빼고 때를 밀고 나오면 <br class="br-pc">얼굴엔 반질반질 광이 났고, 손에는 바나나우유가 들려 있었죠.</p>
+      <p>어른이 된 우리는 매일 피로를 한가득 안고 퇴근해요. <br class="br-pc">집에 와도 휴대폰만 보다 잠들고, 쉬었는데도 개운하지 않은 날이 이어지죠. <br class="br-pc">회사도, 연락도, 해야 할 일도 잠시 탈의실에 벗어두세요.</p>
+      <p><strong>때광은 퇴근길에 들르는 작은 힐링 루틴으로 사우나를 제안해요.</strong> <br class="br-pc">거창한 휴가 대신 뜨끈한 공기와 촉촉한 수증기, 은은한 편백 향이면 충분해요. <br class="br-pc"><strong>가까운 곳에서 나를 광내는 뜨끈한 세계를 찾아 주고, 처음이어도 헤매지 않게 옆에서 알려줄게요.</strong></p>
     </div>
     <blockquote class="sx-quote"><img class="px sx-q-l" src="img/hd/banau.png" alt=""><img class="px sx-q-r" src="img/hd/babal.png" alt=""><span class="hl">오늘의 때는 오늘 빼고,</span><br><span class="hl">내일은 광나게.</span></blockquote>
-    <div class="sx-sub"><b>기억에서 해결까지</b></div>
-    <div class="timeline">
-        <div class="tl"><span class="num">PAST · 기억</span><div><b>동네 사우나의 정겨움</b><p>반질반질한 얼굴과 바나나우유, 누구나 가진 따뜻한 기억</p></div></div>
-        <div class="tl"><span class="num">NOW · 문제</span><div><b>쉬어도 개운하지 않은 어른</b><p>찾기 어렵고, 처음은 망설여지고, 다시 갈 계기가 없어요</p></div></div>
-        <div class="tl hl"><span class="num">때광 · 해결</span><div><b>퇴근길 힐링 루틴</b><p>가까운 사우나를 찾아주고, 처음이어도 옆에서 알려주고, 다닐수록 광란이가 반질광란이 돼요</p></div></div>
+    <div class="sx-sub sx-h"><small class="sx-en">MISSION &amp; VISION</small><b>우리가 가는 방향</b><span class="sx-lead">날계란이 반질광란이가 되듯, 오늘의 약속이 내일의 모습이 돼요.</span></div>
+    <div class="mv3">
+      <div class="mv3-c now">
+        <div class="mv3-pic"><img class="px" src="img/hd/stage1.png" alt="날계란 광란이"></div>
+        <div class="mv3-l"><b>MISSION</b><span>지금 우리가 하는 일</span></div>
+        <p class="mv3-t"><span class="nw">지친 하루 끝,</span><br class="br-pc"> <span class="nw">누구나 쉽게 나를 위한</span><br class="br-pc"> <span class="nw"><em>뜨끈한 시간</em>을</span></p>
       </div>
-    <div class="sx-sub"><b>우리가 가는 방향</b></div>
-    <div class="mv2">
-      <div class="mv2-c now">
-        <div class="mv2-pic"><img class="px" src="img/hd/stage1.png" alt="날계란 광란이"></div>
-        <span class="mv2-l">MISSION · 지금 우리가 하는 일</span>
-        <p>지친 하루 끝,<br>누구나 쉽게<br>나를 위한 <em>뜨끈한 시간</em>을</p>
-        <div class="mv2-k"><span>누구나</span><span>쉽게</span><span>퇴근길 회복</span></div>
-      </div>
-      <div class="mv2-arrow" aria-hidden="true"><i></i><b>광내는 중</b><i></i></div>
-      <div class="mv2-c next">
-        <div class="mv2-pic"><img class="px" src="img/hd/stage5.png" alt="반질광란이"></div>
-        <span class="mv2-l">VISION · 우리가 만들 내일</span>
-        <p>사우나를 2030의<br><em>일상 회복 루틴</em>으로,<br>동네 사우나엔 새 단골을</p>
-        <div class="mv2-k"><span>2030 일상 루틴</span><span>동네 사우나 새 단골</span></div>
+      <div class="mv3-link" aria-hidden="true"><small>광내는 중</small><i class="mv3-arrow"></i><span class="mv3-gauge"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="mv3-c next">
+        <div class="mv3-pic"><img class="px" src="img/hd/stage5.png" alt="반질광란이"></div>
+        <div class="mv3-l"><b>VISION</b><span>우리가 만들어 갈 내일</span></div>
+        <p class="mv3-t"><span class="nw">사우나를 2030의</span><br class="br-pc"> <span class="nw"><em>일상 회복 루틴</em>으로,</span><br class="br-pc"> <span class="nw">동네 사우나엔 새 단골을</span></p>
       </div>
     </div>
-    <p class="mv2-cap">날계란이 반질광란이가 되듯, 오늘의 약속이 내일의 모습이 돼요.</p>
-    <div class="sx-sub"><b>세 가지 장벽을 넘는 약속</b></div>
-    <div class="qboard">
-      <div class="qb"><span class="qb-no">QUEST 1</span><div class="qb-bar"><small>장벽 · 찾기</small><span class="qb-bt">어디가 열었는지, 가까운지 몰라요</span></div><span class="qb-ar" aria-hidden="true">→</span><div class="qb-pr"><small>약속</small><b>가깝게</b><p>퇴근길 10분, 3탭이면 지금 갈 곳</p></div><img class="px qb-ch" src="img/hd/rocky.png" alt="락키"><span class="qb-st" aria-hidden="true">CLEAR ✦</span></div>
-      <div class="qb"><span class="qb-no">QUEST 2</span><div class="qb-bar"><small>장벽 · 처음</small><span class="qb-bt">뭘 챙기고 어떻게 하는지 망설여져요</span></div><span class="qb-ar" aria-hidden="true">→</span><div class="qb-pr"><small>약속</small><b>쉽게</b><p>처음이어도 헤매지 않게, 첫광 가이드와 뽀득이 상담소</p></div><img class="px qb-ch" src="img/hd/ppodeuk.png" alt="뽀득이"><span class="qb-st" aria-hidden="true">CLEAR ✦</span></div>
-      <div class="qb"><span class="qb-no">QUEST 3</span><div class="qb-bar"><small>장벽 · 다시 가기</small><span class="qb-bt">한 번 가고 나면 다시 갈 계기가 없어요</span></div><span class="qb-ar" aria-hidden="true">→</span><div class="qb-pr"><small>약속</small><b>재밌게</b><p>광란이 성장 · 짝꿍 친구 · 광패스 · 광여권</p></div><img class="px qb-ch" src="img/hd/eolbaksa.png" alt="얼박사"><span class="qb-st" aria-hidden="true">CLEAR ✦</span></div>
-      <div class="qb bonus"><span class="qb-no">BONUS</span><div class="qb-bar"><small>장벽 · 파트너 · 지역</small><span class="qb-bt">손님이 줄어드는 동네 사우나</span></div><span class="qb-ar" aria-hidden="true">→</span><div class="qb-pr"><small>약속</small><b>함께</b><p>동네 사우나와 함께 자라기</p></div><img class="px qb-ch" src="img/hd/babal.png" alt="밥알이"><span class="qb-st" aria-hidden="true">CLEAR ✦</span></div>
+    <div class="sx-sub sx-h"><small class="sx-en">OUR VALUES</small><b>사우나가 더 즐거운 일상이 되도록</b></div>
+    <div class="vboard2">
+      <div class="vc" style="--vbg:#EAF9F1;--vc:#026135">
+        <p class="vc-pain"><span>어디가 열었는지 몰랐다면<i aria-hidden="true"> ↓</i></span></p>
+        <span class="vc-pic"><span class="vc-ic"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#026135" d="M5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1z"/><path fill="#01B158" d="M5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1z"/><path fill="#4DDFA4" d="M4 2h1v1h-1zM3 3h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1z"/><path fill="#FFFFFF" d="M6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1z"/></svg></span></span>
+        <b class="vc-w">가깝게</b>
+        <p class="vc-d">퇴근길, 지금 갈 수 있는<br class="br-pc"> 사우나를 3탭 만에.</p>
+      </div>
+      <div class="vc" style="--vbg:#EAF5FC;--vc:#026135">
+        <p class="vc-pain"><span>처음이라 막막했다면<i aria-hidden="true"> ↓</i></span></p>
+        <span class="vc-pic"><span class="vc-ic"><svg viewBox="0 0 16 13" shape-rendering="crispEdges" aria-hidden="true"><path fill="#026135" d="M1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM0 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM14 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM14 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM7 8h1v1h-1zM14 8h1v1h-1zM0 9h1v1h-1zM7 9h1v1h-1zM14 9h1v1h-1zM0 10h1v1h-1zM7 10h1v1h-1zM14 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1z"/><path fill="#EAF5FC" d="M1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM7 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1z"/><path fill="#4DDFA4" d="M2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1z"/></svg></span></span>
+        <b class="vc-w">쉽게</b>
+        <p class="vc-d">첫광 가이드와<br class="br-pc"> 뽀득이가 알려줄게요.</p>
+      </div>
+      <div class="vc" style="--vbg:#EAF9F1;--vc:#026135">
+        <p class="vc-pain"><span>자꾸 미루게 된다면<i aria-hidden="true"> ↓</i></span></p>
+        <span class="vc-pic"><span class="vc-ic"><svg viewBox="0 0 16 15" shape-rendering="crispEdges" aria-hidden="true"><path fill="#654233" d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM13 11h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1z"/><path fill="#FEBF04" d="M7 1h1v1h-1zM8 1h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1z"/><path fill="#FFFFFF" d="M4 6h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1z"/></svg></span></span>
+        <b class="vc-w">재밌게</b>
+        <p class="vc-d">다닐수록 자라는 광란이,<br class="br-pc"> 쌓여가는 회복의 재미.</p>
+      </div>
+      <div class="vc bonus" style="--vbg:#FFF7E8;--vc:#FE4D01">
+        <p class="vc-pain"><span>손님이 줄어드는 동네 사우나엔<i aria-hidden="true"> ↓</i></span></p>
+        <span class="vc-pic"><span class="vc-ic"><svg viewBox="0 0 16 15" shape-rendering="crispEdges" aria-hidden="true"><path fill="#FE4D01" d="M7 0h1v1h-1zM8 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1z"/><path fill="#FFF1E8" d="M7 2h1v1h-1zM8 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1z"/></svg></span></span>
+        <b class="vc-w">함께</b>
+        <p class="vc-d">동네 사우나와 함께 만드는<br class="br-pc"> 새로운 일상.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sx-ch tint-cream" id="story-name">
   <div class="wrap">
-    <div class="ch-head"><div class="ch-badge"><span class="ch-no">02</span><div class="ch-guide"><img class="px" src="img/hd/ppodeuk.png" alt=""><span>이름에 숨은 뜻, 내가 알려줄게!</span></div><div class="eyebrow">Brand Name</div></div><h2>때 빼고, <span class="hj sp">광</span> 내고</h2><p>몸을 씻는다는 뜻과 '한껏 단장한다'는 관용 표현을 함께 담았어요. 하루의 때를 빼고, 나를 다시 광내자는 이야기예요.</p></div>
+    <div class="ch-head"><div class="ch-badge"><span class="ch-no">02</span><div class="ch-guide"><img class="px" src="img/hd/ppodeuk.png" alt=""><span>이름에 숨은 뜻, 내가 알려줄게!</span></div><div class="eyebrow">Brand Name</div></div><h2>때 빼고, <span class="hj sp">광</span> 내고</h2><p>몸을 씻는다는 뜻과 '한껏 단장한다'는 관용 표현을 함께 담았어요. <br class="br-pc">하루의 때를 빼고, 나를 다시 광내자는 이야기예요.</p></div>
     <div class="nm2">
       <div class="nm2-stage">
         <div class="nm2-logo"><img class="nm2-base" src="img/logo_big.png" alt="때빼고 광내고 로고"><span class="nm2-spot" data-k="1" style="left:-6.30%;top:6.50%;width:52%;height:106%"><img src="img/logo_big.png" alt="" style="width:192.31%;left:12.12%;top:-6.13%"></span><span class="nm2-spot" data-k="2" style="left:39.20%;top:68.00%;width:14%;height:32%"><img src="img/logo_big.png" alt="" style="width:714.29%;left:-280.00%;top:-212.50%"></span><span class="nm2-spot" data-k="2" style="left:86.50%;top:68.00%;width:13%;height:32%"><img src="img/logo_big.png" alt="" style="width:769.23%;left:-665.38%;top:-212.50%"></span><span class="nm2-spot" data-k="3" style="left:51.50%;top:29.80%;width:36%;height:74%"><img src="img/logo_big.png" alt="" style="width:277.78%;left:-143.06%;top:-40.27%"></span><span class="nm2-spot" data-k="4" style="left:53.70%;top:-3.40%;width:30%;height:50%"><img src="img/logo_big.png" alt="" style="width:333.33%;left:-179.00%;top:6.80%"></span><span class="nm2-spot" data-k="5" style="left:77.70%;top:10.40%;width:15%;height:42%"><img src="img/logo_big.png" alt="" style="width:666.67%;left:-518.00%;top:-24.76%"></span></div>
-        <small>정식명 때빼고 광내고 · 줄임말 때광 · 영문 TTAEGWANG</small>
       </div>
       <ol class="nm2-list">
-        <li data-k="1"><b class="g">때</b><strong>이태리 그린</strong><p>크고 굵은 손글씨. 오늘 하루 쌓인 피로와 고민을 덜어내는 순간이에요.</p></li>
-        <li data-k="2"><b class="br">빼고 · 내고</b><strong>맥반석 브라운</strong><p>작은 글씨로 힘을 빼서 '때'와 '光'이 먼저 읽히게 했어요.</p></li>
-        <li data-k="3"><b class="o">光</b><strong>열기 오렌지</strong><p>한자 '빛 광'으로 '광내다'를 그렸어요. 다시 반질반질 빛나는 나.</p></li>
-        <li data-k="4"><b class="o"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#FE4D01" stroke-width="2.6" stroke-linecap="round"><path d="M9 26c-3-3 3-5 0-8s3-5 0-8"/><path d="M15 28c-3-4 3-6 0-10s3-6 0-12"/><path d="M21 26c-3-3 3-5 0-8s3-5 0-8"/></g></svg></b><strong>김 세 줄</strong><p>光의 윗획은 사우나의 김. 가운데는 길게, 양옆은 짧게.</p></li>
-        <li data-k="5"><b class="y">✦</b><strong>광채 옐로 반짝이</strong><p>光 오른쪽 위, 광이 난 바로 그 순간.</p></li>
+        <li data-k="1"><b class="lg"><img src="img/logo/tta.png" alt="때"></b><strong>이태리 그린</strong><p>크고 굵은 손글씨. 오늘 하루 쌓인 피로와 고민을 덜어내는 순간이에요.</p></li>
+        <li data-k="2"><b class="lg two"><img src="img/logo/ppaego.png" alt="빼고"><img src="img/logo/naego.png" alt="내고"></b><strong>맥반석 브라운</strong><p>작은 글씨로 힘을 빼서 '때'와 '光'이 먼저 읽히게 했어요.</p></li>
+        <li data-k="3"><b class="lg"><img src="img/logo/gwang.png" alt="光"></b><strong>온탕 오렌지</strong><p>한자 '빛 광'으로 '광내다'를 그렸어요. 다시 반질반질 빛나는 나.</p></li>
+        <li data-k="4"><b class="lg"><img src="img/logo/gim.png" alt="김 세 줄"></b><strong>김 세 줄</strong><p>光의 윗획은 사우나의 김. 가운데는 길게, 양옆은 짧게.</p></li>
+        <li data-k="5"><b class="lg"><img src="img/logo/spark.png" alt="반짝이"></b><strong>광채 옐로 반짝이</strong><p>光 오른쪽 위, 광이 난 바로 그 순간.</p></li>
       </ol>
     </div>
   </div>
 </section>
 
-<div class="sx-band" aria-hidden="true"><div class="sx-band-in"><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/gwangran.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/rocky.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/ppodeuk.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/tari.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/babal.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/banau.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/eolbaksa.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/gwangran.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/rocky.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/ppodeuk.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/tari.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/babal.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/banau.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em><span>때 빼고 <b>광</b> 내고</span><img class="px" src="img/hd/eolbaksa.png" alt=""><span>퇴근 후 HP 회복</span><em>✦</em></div></div>
 <section class="sx-ch tint-mist" id="story-world">
-  <div class="wrap">
-    <div class="ch-head"><div class="ch-badge"><span class="ch-no">03</span><div class="ch-guide"><img class="px" src="img/hd/rocky.png" alt=""><span>때광 월드 입장! 락커 키 챙겼지?</span></div><div class="eyebrow">TTAEGWANG World</div></div><h2>때광 월드</h2><p>뜨끈한 사우나 안에는 작은 세계가 있어요. 광내러 떠난 날계란 광란이가 사우나 동선을 따라 친구 6명을 만나며 반질반질하게 자라요.</p></div>
-    <div class="sx-part"><span>PART 1 · 주인공</span><b>광내러 떠난 날계란, 광란이</b><p>'광'내고 + 계'란'. 흰 수건 양머리를 푹 눌러쓴 맥반석 계란이에요. 사우나에 다닐수록 노릇하게 구워져, 마지막엔 윤기 나는 반질광란이 돼요.</p></div>
-    <div class="wd-grid">
-      <div class="stage-view sv-plain">
-        <span class="lvl" id="stLv">STEP 4</span>
-        <div class="duo" id="duo"><span class="stw"><span class="stm" aria-hidden="true"><i></i><i></i><i></i></span><span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><img class="main px" id="stImg" src="img/hd/gwangran.png" alt="광란이"></span></div>
-        <h3 id="stName">맥반석란</h3>
-        <p id="stDesc">기본 광란이 · 사우나 단골의 대표 이미지</p>
-        <p class="note" style="margin-top:4px">단계를 눌러 광란이가 익어 가는 모습을 보세요</p>
-        <div class="stagebar" id="stagebar"></div>
-      </div>
-      <div class="wd-info">
-        <div class="wd-row"><small>정체</small><b>사우나 대표 간식, 맥반석 계란</b><p>점 눈 · ㅅ 입 · 짧은 팔다리의 하찮고 귀여운 픽셀 캐릭터. 흰 양머리 수건이 오른쪽으로 흘러내려 한쪽 눈을 살짝 가려요.</p></div>
-        <div class="wd-row"><small>성장</small><b>5단계 = 마이광 회원 등급</b><p>날계란 → 미지근란 → 노릇란 → 맥반석란 → 반질광란. 맥반석 계란은 까도 갈색이라, 하얘지는 대신 윤기 나는 '광'으로 끝나요.</p></div>
-        <div class="wd-row"><small>자라는 법</small><b>다녀오고, 기록하고, 함께하기</b><p>출석 +10 · 방문 인증 +50 · 리뷰 +30 · 정보 수정 +20 · 사우나템 구매 +30 · 꿀팁 읽기 +5. 하루 최대 150 HP까지 쌓여요.</p></div>
-        <div class="wd-lost"><img class="px" src="img/hd/lost.png" alt="길 잃은 광란이"><div><small>7일 동안 안 오면</small><b>길 잃은 광란이</b><p>수건이 두 눈을 가려요. 단계는 그대로, 출석하거나 방문 인증하면 돌아와요. 복귀 알림은 락키 담당.</p></div></div>
+  <div class="wv3">
+    <div class="wv3-ext">
+      <img class="wv3-ceil" src="img/world_ceil_ext.webp" alt="" aria-hidden="true">
+      <span class="wv3-veil" aria-hidden="true"></span>
+      <div class="wrap wv3-text">
+    <div class="ch-head"><div class="ch-badge"><span class="ch-no">03</span><div class="ch-guide"><img class="px" src="img/hd/rocky.png" alt=""><span>때광 월드 입장! 락커 키 챙겼지?</span></div><div class="eyebrow">TTAEGWANG World</div></div><h2>때광 월드</h2><p>뜨끈한 사우나 안에는 작은 세계가 있어요. <br class="br-pc">광내러 떠난 날계란 광란이가 사우나 동선을 따라 친구 6명을 만나며 반질반질하게 자라요.</p></div>
       </div>
     </div>
-    <div class="sx-part" id="story-friends"><span>PART 2 · 사우나 친구들</span><b>사우나 동선을 따라 만나는 친구 6</b><p>입구에서 매점까지, 사우나에서 꼭 만나는 물건들이 친구가 됐어요. 친구마다 만나는 조건이 서비스 행동과 이어져 있고, 1명을 골라 짝꿍으로 데려갈 수 있어요.</p></div>
-    <div class="sf-path"><span>입구</span><i></i><span>샤워실</span><i></i><span>세신실</span><i></i><span>매점</span></div>
-    <div class="sf-grid"><article class="sf"><span class="sf-where">입구</span><img class="px" src="img/hd/rocky.png" alt="락키"><h4>락키</h4><span class="sf-id">락커 키</span><q>새로운 회복 스팟 발견! 인증하면 +50</q><dl><dt>만나는 법</dt><dd>첫 방문 인증</dd><dt>짝꿍 효과</dt><dd>방문 인증 경험치 UP</dd><dt>담당 팝업</dt><dd>주변 사우나 · 방문 인증 · 휴면 복귀</dd></dl></article><article class="sf"><span class="sf-where">샤워실</span><img class="px" src="img/hd/ppodeuk.png" alt="뽀득이"><h4>뽀득이</h4><span class="sf-id">비누</span><q>사우나가 처음이라면 나만 따라와!</q><dl><dt>만나는 법</dt><dd>입문 가이드 완독</dd><dt>짝꿍 효과</dt><dd>꿀팁 경험치 2배</dd><dt>담당 팝업</dt><dd>첫 방문 가이드 · 꿀팁</dd></dl></article><article class="sf"><span class="sf-where">세신실</span><img class="px" src="img/hd/tari.png" alt="타리"><h4>타리</h4><span class="sf-id">이태리타월</span><q>개운함도 장비빨이라구!</q><dl><dt>만나는 법</dt><dd>사우나템 첫 구매</dd><dt>짝꿍 효과</dt><dd>구매 포인트 추가</dd><dt>담당 팝업</dt><dd>쇼핑 추천 · 특가</dd></dl></article><article class="sf"><span class="sf-where">매점</span><img class="px" src="img/hd/babal.png" alt="밥알이"><h4>밥알이</h4><span class="sf-id">식혜</span><q>밥알 하나 쌓였다! 출석 완료 +10</q><dl><dt>만나는 법</dt><dd>7일 연속 출석</dd><dt>짝꿍 효과</dt><dd>출석 기록 1회 보호</dd><dt>담당 팝업</dt><dd>출석 체크</dd></dl></article><article class="sf"><span class="sf-where">매점</span><img class="px" src="img/hd/banau.png" alt="바나우"><h4>바나우</h4><span class="sf-id">바나나 우유</span><q>달콤하게 HP 충전 완료!</q><dl><dt>만나는 법</dt><dd>첫 리뷰 작성</dd><dt>짝꿍 효과</dt><dd>리뷰 경험치 UP</dd><dt>담당 팝업</dt><dd>리뷰 완료 · 쿠폰</dd></dl></article><article class="sf"><span class="sf-where">매점</span><img class="px" src="img/hd/eolbaksa.png" alt="얼박사"><h4>얼박사</h4><span class="sf-id">얼음 · 박카스 · 사이다</span><q>기력 충전 완료! 광란이가 Lv.3이 됐네</q><dl><dt>만나는 법</dt><dd>방문 인증 3회</dd><dt>짝꿍 효과</dt><dd>레벨업 보상 UP</dd><dt>담당 팝업</dt><dd>레벨업</dd></dl></article></div>
-    <p class="note" style="margin-top:14px">앱 팝업에는 친구 1명만 나와요. 광란이는 내 화면에서만 만나요.</p>
+    <div class="wv3-scene" id="wvScene" role="img" aria-label="사우나 안을 돌아다니는 광란이와 친구들">
+      <img class="wv3-pic" src="img/world_bg.webp" alt="">
+      <div class="wb-walk wv3-walk" id="wvWalk" aria-hidden="true"><span class="wk" style="--b:23%;--x1:30%;--x2:60%;--t:14s;--hf:0.210;z-index:90;animation-delay:-5.2s"><img class="px" src="img/hd/gwangran.png" alt="광란이" style="animation-delay:-5.2s,-0.67s"></span><span class="wk" style="--b:70%;--x1:56%;--x2:84%;--t:11s;--hf:0.150;z-index:70;animation-delay:-4.1s"><img class="px" src="img/hd/rocky.png" alt="락키" style="animation-delay:-4.1s,-0.67s"></span><span class="wk" style="--b:51%;--x1:17%;--x2:38%;--t:9s;--hf:0.140;z-index:78;animation-delay:-3.3s"><img class="px" src="img/hd/ppodeuk.png" alt="뽀득이" style="animation-delay:-3.3s,-0.00s"></span><span class="wk" style="--b:70%;--x1:22%;--x2:48%;--t:13s;--hf:0.140;z-index:65;animation-delay:-4.8s"><img class="px" src="img/hd/tari.png" alt="타리" style="animation-delay:-4.8s,-0.33s"></span><span class="wk" style="--b:12%;--x1:70%;--x2:90%;--t:10s;--hf:0.170;z-index:95;animation-delay:-3.7s"><img class="px" src="img/hd/babal.png" alt="밥알이" style="animation-delay:-3.7s,-0.33s"></span><span class="wk" style="--b:56%;--x1:62%;--x2:80%;--t:8s;--hf:0.150;z-index:76;animation-delay:-3.0s"><img class="px" src="img/hd/banau.png" alt="바나우" style="animation-delay:-3.0s,-0.67s"></span><span class="wk" style="--b:35%;--x1:42%;--x2:58%;--t:12s;--hf:0.170;z-index:85;animation-delay:-4.4s"><img class="px" src="img/hd/eolbaksa.png" alt="얼박사" style="animation-delay:-4.4s,-0.00s"></span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gr-hero">
+      <div class="gr-name">
+        <span class="gr-part">PART 1 · 주인공</span>
+        <b class="gr-en">Gwangrani</b>
+        <div class="gr-kn"><strong>광란이</strong><p class="gr-lead">아직은 날계란, 꿈만큼은 맥반석!</p></div>
+        <div class="gr-tale">
+          <span class="gr-tale-l">STORY</span>
+          <b class="gr-tale-t">광란이의 광나는 꿈</b>
+          <p>어느 날, 매점 바구니 속 반질반질한 맥반석 계란을 발견한 광란이.</p>
+          <p class="gr-say">“나도 저렇게 광나고 싶어!”</p>
+          <p>흰 수건을 두르고 사우나에 입성했어요. <br class="br-pc"> 사우나 친구들과 함께 하루하루 노릇하게 익어 가는 중!</p>
+          <p>오늘도 반질광란이 되는 그날을 꿈꿔요.</p>
+        </div>
+        <ul class="gr-hash"><li>#광내기가꿈</li><li>#양머리가트레이드마크</li><li>#성장형계란</li></ul>
+      </div>
+      <div class="stage-view gr-stage gr-card">
+        <div class="duo" id="duo"><span class="gr-halo" aria-hidden="true"></span><span class="stw"><span class="stm" aria-hidden="true"><i></i><i></i><i></i></span><span class="spk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><img class="main px" id="stImg" src="img/hd/gwangran.png" alt="광란이"></span></div>
+        <h3 class="st-title"><span class="lvl" id="stLv">LV.4</span><span id="stName">맥반석란</span></h3>
+        <p id="stDesc">사우나 좀 다녀본 계란의 여유.</p>
+      </div>
+    </div>
+    <div class="gr-steps">
+      <div class="gr-steps-h"><b>광란이의 성장일지</b><span>나의 마이광 등급에 따라 광란이도 함께 성장해요!</span></div>
+      <div class="stagebar" id="stagebar"></div>
+      <p class="gr-steps-note">*각 단계를 눌러 광란이가 조금씩 익어 가는 모습을 만나보세요!</p>
+    </div>
+    <div class="sx-part" id="story-friends"><span>PART 2 · 사우나 친구들</span><b>사우나 동선을 따라 만나는 친구들</b><p>입구에서 매점까지, 사우나에서 꼭 만나는 물건들이 친구가 됐어요. <br class="br-pc">친구마다 만나는 조건이 서비스 행동과 이어져 있고, 1명을 골라 짝꿍으로 데려갈 수 있어요.</p></div>
+    <div class="fc-wrap">
+      <button class="fc-arrow prev" type="button" aria-label="이전 친구 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="fc-scroller" id="fcScroller" tabindex="0" aria-label="사우나 친구 카드 · 좌우로 넘겨 보세요"><div class="fz-set"><div class="fz"><div class="fz-h"><span>입구</span></div><div class="fz-cards"><article class="fc" style="--cbg:#FFE2CF;--cc:#FE4D01"><button class="fc-in" type="button" aria-label="락키 자세히 보기"><span class="fc-f"><b class="fc-en">Lockey</b><span class="fc-kn">락키</span><span class="fc-pic"><img class="px" src="img/hd/rocky.png" alt="락키"></span><span class="fc-type">길눈 밝은 길잡이</span><span class="fc-desc"><span>처음 가는 곳도 먼저 가 보는 호기심쟁이.</span><span>한 번 들른 사우나는 절대 잊지 않아요.</span></span><span class="fc-tag">#길눈밝음 #첫방문환영 #복귀알림</span></span><span class="fc-b"><b class="fc-en sm">Lockey</b><q>새로운 회복 스팟 발견! 인증하면 +50</q><span class="fc-dl"><span><small>만나는 법</small>첫 방문 인증</span><span><small>짝꿍 효과</small>방문 인증 HP UP</span><span><small>담당 팝업</small>주변 사우나 · 방문 인증 · 복귀 알림</span></span><img class="px fc-mini" src="img/hd/rocky.png" alt=""><span class="fc-hint">↻ 돌아가기</span></span></button></article></div></div><div class="fz"><div class="fz-h"><span>샤워실</span></div><div class="fz-cards"><article class="fc" style="--cbg:#D3F5E6;--cc:#0E9A63"><button class="fc-in" type="button" aria-label="뽀득이 자세히 보기"><span class="fc-f"><b class="fc-en">Ppodeuki</b><span class="fc-kn">뽀득이</span><span class="fc-pic"><img class="px" src="img/hd/ppodeuk.png" alt="뽀득이"></span><span class="fc-type">다정한 첫광 선생님</span><span class="fc-desc"><span>처음 온 친구를 그냥 못 지나치는 꼼꼼한 성격.</span><span>뭐든 거품처럼 부드럽게 알려줘요.</span></span><span class="fc-tag">#거품처럼다정 #첫광가이드 #꼼꼼</span></span><span class="fc-b"><b class="fc-en sm">Ppodeuki</b><q>사우나가 처음이라면 나만 따라와!</q><span class="fc-dl"><span><small>만나는 법</small>입문 가이드 완독</span><span><small>짝꿍 효과</small>꿀팁 HP 2배</span><span><small>담당 팝업</small>첫 방문 가이드 · 꿀팁</span></span><img class="px fc-mini" src="img/hd/ppodeuk.png" alt=""><span class="fc-hint">↻ 돌아가기</span></span></button></article></div></div><div class="fz"><div class="fz-h"><span>세신실</span></div><div class="fz-cards"><article class="fc" style="--cbg:#C6EED7;--cc:#01B158"><button class="fc-in" type="button" aria-label="타리 자세히 보기"><span class="fc-f"><b class="fc-en">Tari</b><span class="fc-kn">타리</span><span class="fc-pic"><img class="px" src="img/hd/tari.png" alt="타리"></span><span class="fc-type">장비빨 믿는 멋쟁이</span><span class="fc-desc"><span>개운함은 장비에서 나온다고 믿는 쇼핑 전문가.</span><span>좋은 사우나템을 보면 줄무늬가 반짝여요.</span></span><span class="fc-tag">#장비빨 #쇼핑전문가 #초록줄무늬</span></span><span class="fc-b"><b class="fc-en sm">Tari</b><q>개운함도 장비빨이라구!</q><span class="fc-dl"><span><small>만나는 법</small>사우나템 첫 구매</span><span><small>짝꿍 효과</small>구매 포인트 추가</span><span><small>담당 팝업</small>쇼핑 추천 · 특가</span></span><img class="px fc-mini" src="img/hd/tari.png" alt=""><span class="fc-hint">↻ 돌아가기</span></span></button></article></div></div><div class="fz"><div class="fz-h"><span>매점</span></div><div class="fz-cards"><article class="fc" style="--cbg:#F4E6D4;--cc:#654233"><button class="fc-in" type="button" aria-label="밥알이 자세히 보기"><span class="fc-f"><b class="fc-en">Babari</b><span class="fc-kn">밥알이</span><span class="fc-pic"><img class="px" src="img/hd/babal.png" alt="밥알이"></span><span class="fc-type">차곡차곡 출석왕</span><span class="fc-desc"><span>하루 한 알씩 쌓는 꾸준함의 아이콘.</span><span>말수는 적지만 한 번 시작한 건 끝까지 해내요.</span></span><span class="fc-tag">#꾸준함 #출석왕 #과묵</span></span><span class="fc-b"><b class="fc-en sm">Babari</b><q>밥알 하나 쌓였다! 출석 완료 +10</q><span class="fc-dl"><span><small>만나는 법</small>7일 연속 출석</span><span><small>짝꿍 효과</small>출석 기록 1회 보호</span><span><small>담당 팝업</small>출석 체크</span></span><img class="px fc-mini" src="img/hd/babal.png" alt=""><span class="fc-hint">↻ 돌아가기</span></span></button></article><article class="fc" style="--cbg:#FFEDB5;--cc:#B07C00"><button class="fc-in" type="button" aria-label="바나우 자세히 보기"><span class="fc-f"><b class="fc-en">Banau</b><span class="fc-kn">바나우</span><span class="fc-pic"><img class="px" src="img/hd/banau.png" alt="바나우"></span><span class="fc-type">달콤한 수다쟁이</span><span class="fc-desc"><span>다녀온 이야기를 듣는 게 제일 좋아요.</span><span>후기를 남겨 주면 누구보다 크게 기뻐해요.</span></span><span class="fc-tag">#달콤 #수다쟁이 #리뷰환영</span></span><span class="fc-b"><b class="fc-en sm">Banau</b><q>달콤하게 HP 충전 완료!</q><span class="fc-dl"><span><small>만나는 법</small>첫 리뷰 작성</span><span><small>짝꿍 효과</small>리뷰 HP UP</span><span><small>담당 팝업</small>리뷰 완료 · 쿠폰</span></span><img class="px fc-mini" src="img/hd/banau.png" alt=""><span class="fc-hint">↻ 돌아가기</span></span></button></article><article class="fc" style="--cbg:#D4E9F7;--cc:#026135"><button class="fc-in" type="button" aria-label="얼박사 자세히 보기"><span class="fc-f"><b class="fc-en">Eolbaksa</b><span class="fc-kn">얼박사</span><span class="fc-pic"><img class="px" src="img/hd/eolbaksa.png" alt="얼박사"></span><span class="fc-type">기운 팍팍 응원단장</span><span class="fc-desc"><span>얼음처럼 시원하고 탄산처럼 톡 쏘는 에너지.</span><span>레벨업 순간엔 제일 먼저 달려와 축하해요.</span></span><span class="fc-tag">#톡쏘는에너지 #응원단장 #레벨업</span></span><span class="fc-b"><b class="fc-en sm">Eolbaksa</b><q>기력 충전 완료! 광란이가 Lv.3이 됐네</q><span class="fc-dl"><span><small>만나는 법</small>방문 인증 3회</span><span><small>짝꿍 효과</small>레벨업 보상 UP</span><span><small>담당 팝업</small>레벨업</span></span><img class="px fc-mini" src="img/hd/eolbaksa.png" alt=""><span class="fc-hint">↻ 돌아가기</span></span></button></article></div></div></div></div>
+      <button class="fc-arrow next" type="button" aria-label="다음 친구 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="fc-help">좌우 버튼을 누르거나 카드를 옆으로 밀어서 넘겨 보세요 · 카드를 누르면 뒤집혀요</p>
+    </div>
   </div>
 </section>
 
 <section class="sx-ch" id="story-esg">
   <div class="wrap" id="esg">
-    <div class="ch-head"><div class="ch-badge"><span class="ch-no">04</span><div class="ch-guide"><img class="px" src="img/hd/tari.png" alt=""><span>동네도 같이 광내자구!</span></div><div class="eyebrow">ESG · 때광이기 때문에 할 수 있는 일</div></div><h2>우리 동네 광내기</h2><p>사용자가 숨은 동네 사우나를 찾아 지도에 올리고, 사랑받는 사우나와 주변 가게가 함께 살아나는 상생 프로그램이에요.</p></div>
+    <div class="ch-head"><div class="ch-badge"><span class="ch-no">04</span><div class="ch-guide"><img class="px" src="img/hd/tari.png" alt=""><span>동네도 같이 광내자구!</span></div><div class="eyebrow">ESG · 때광이기 때문에 할 수 있는 일</div></div><h2>우리 동네 광내기</h2><p>사용자가 숨은 동네 사우나를 찾아 지도에 올리고,<br class="br-pc"> 사랑받는 사우나와 주변 가게가 함께 살아나는 상생 프로그램이에요.</p></div>
     <div class="esg-steps">
       <div><span class="num">STEP 1</span><b>숨은 사우나 제보</b><p>광맵에 없는 사우나를 제보하면 확인 후 지도에 공개 · 락키 팝업과 +50 XP</p></div>
       <div><span class="num">STEP 2</span><b>우수 사우나 배지</b><p>리뷰 · 찜 · 별점 · 안전 기준을 넘으면 배지. 새로 생긴 곳도 똑같이</p></div>
@@ -2735,13 +3255,17 @@ let wi=0;setInterval(()=>{if(document.hidden)return;const w=$$('#words button');
 $$('.like').forEach(b=>b.onclick=()=>{const n=b.querySelector('span');const on=b.classList.toggle('liked');n.textContent=+n.textContent+(on?1:-1);b.firstChild.textContent=on?'♥ 좋아요 ':'♡ 좋아요 '});
 
 /* growth stages */
-const stages=[['날계란','img/hd/stage1.png','가입하면 시작 · 수건 없는 하얀 날계란'],['미지근란','img/hd/stage2.png','머리에 흰 수건을 얹었어요 (아직 양머리는 아니에요)'],['노릇란','img/hd/stage3.png','연한 갈색으로 익는 중 · 흰 양머리 완성'],['맥반석란','img/hd/gwangran.png','기본 광란이 · 사우나 단골의 대표 이미지'],['반질광란','img/hd/stage5.png','가장 높은 단계 · 윤기 나는 갈색 = 光']];
+const stages=[['날계란','img/hd/stage1.png','아직은 뽀얀 날계란. 광나는 미래를 꿈꾸는 중!'],['미지근란','img/hd/stage2.png','수건부터 장착! 본격적인 사우나 입문.'],['노릇란','img/hd/stage3.png','드디어 양머리 완성! 제법 노릇해졌어요.'],['맥반석란','img/hd/gwangran.png','사우나 좀 다녀본 계란의 여유.'],['반질광란','img/hd/stage5.png','드디어 광이 난다, 광이 나!']];
 /* 단계별 광란이: 원본 한 칸(20px)을 모든 단계에서 같은 크기로 → 몸 크기가 일정하게 보임 */
-const NS={stage1:[24,23],stage2:[26,30],stage3:[38,34],gwangran:[39,41],stage5:[47,42]};
+const NS={lost:[42,42],stage1:[24,23],stage2:[26,30],stage3:[38,34],gwangran:[39,41],stage5:[47,42]};
 const fitCell=(img,src,k)=>{const c=NS[src.split('/').pop().replace('.png','')]||[39,41];img.dataset.fixed='1';img.style.width=c[0]*k+'px';img.style.height=c[1]*k+'px'};
-const CK=()=>innerWidth<=640?4:5;
+const CK=()=>innerWidth<=640?5:6.4;
 const sizeSt=(src,anim)=>{const im=$('#stImg');fitCell(im,src,CK());$('#duo').dataset.st=src.split('/').pop().replace('.png','');if(anim){['#stLv','#stName'].forEach(q=>{const e=$(q);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});const up=document.createElement('span');up.className='stup';up.textContent=$('#stLv').textContent+' ✦';$('.stage-view').appendChild(up);setTimeout(()=>up.remove(),1000);im.classList.remove('grow');void im.offsetWidth;im.classList.add('grow')}};
-const sb=$('#stagebar');stages.forEach((s,i)=>{const b=document.createElement('button');b.className=i===3?'on':'';b.innerHTML=`<i class="th"><img class="px" src="${s[1]}" alt=""></i><span>${s[0]}</span>`;fitCell(b.querySelector('img'),s[1],1.4);b.onclick=()=>{$$('#stagebar button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#stImg').src=s[1];$('#stName').textContent=s[0];$('#stDesc').textContent=s[2];$('#stLv').textContent='STEP '+(i+1);sizeSt(s[1],1)};sb.appendChild(b)});sizeSt('gwangran.png');addEventListener('resize',()=>{sizeSt($('#stImg').getAttribute('src'));meSize()});
+const sb=$('#stagebar');const gauge=n=>{const g=$('#stGauge');if(!g)return;g.style.visibility=n?'visible':'hidden';g.querySelectorAll('i').forEach((x,k)=>x.classList.toggle('on',k<n));g.setAttribute('aria-label','성장 단계 '+n+' / 5')};
+const pick=b=>{$$('#stagebar button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+stages.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className=i===3?'on':'';b.innerHTML=`<small class="lv">LV.${i+1}</small><i class="th"><img class="px" src="${s[1]}" alt=""></i><span>${s[0]}</span>`;fitCell(b.querySelector('img'),s[1],1.4);b.onclick=()=>{pick(b);$('.stage-view').classList.remove('is-err');$('#stImg').src=s[1];$('#stName').textContent=s[0];$('#stDesc').textContent=s[2];$('#stLv').textContent='LV.'+(i+1);gauge(i+1);sizeSt(s[1],1)};sb.appendChild(b)});
+{const b=document.createElement('button');b.type='button';b.className='err';b.innerHTML=`<small class="lv">???</small><i class="th"><img class="px" src="img/hd/lost.png" alt=""></i><span>???</span>`;fitCell(b.querySelector('img'),'img/hd/lost.png',1.4);b.onclick=()=>{pick(b);b.classList.add('found');b.querySelector('span').textContent='길 잃은 광란이';$('.stage-view').classList.add('is-err');$('#stImg').src='img/hd/lost.png';$('#stName').textContent='길 잃은 광란이';$('#stDesc').textContent='앗, 양머리가 너무 커서 앞이 안 보여요!';$('#stLv').textContent='???';gauge(0);sizeSt('img/hd/lost.png',1)};sb.appendChild(b)}
+gauge(4);sizeSt('gwangran.png');addEventListener('resize',()=>{sizeSt($('#stImg').getAttribute('src'));meSize()});
 /* ===== 마이광 · 나의 캐릭터 반응 ===== */
 const meImg=$('#myImg'),meCK=()=>innerWidth<=640?4:5;let meCur='gwangran.png';
 function meSize(){fitCell(meImg,meCur,meCK())}meSize();
@@ -3453,9 +3977,9 @@ window.addEventListener('DOMContentLoaded',renderCourse);
 (function(){const links=$$('.sx-nav a');if(!links.length)return;const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(x=>{const on=x.dataset.sx===en.target.id;x.classList.toggle('on',on);if(on){const w=x.parentElement;w.scrollTo({left:x.offsetLeft-w.clientWidth/2+x.offsetWidth/2,behavior:'smooth'})}})})},{rootMargin:'-45% 0px -50% 0px'});links.forEach(x=>{const t=document.getElementById(x.dataset.sx);if(t)io.observe(t)})})();
 /* 때광 스토리 · 스크롤 등장, 패럴랙스, HP, 목차 표시 */
 (function(){const pg=document.querySelector('[data-page="story"]');if(!pg)return;
- const RV='.sx-read p,.sx-sub,.tl,.mv2-c,.mv2-cap,.qb,.dyp,.nm2-stage,.nm2-list li,.sx-part,.wd-grid>div,.sf-path,.esg-steps>div,.cn,.campaign';
+ const RV='.sx-read p,.sx-sub,.tl,.mv2-c,.mv2-cap,.qb,.dyp,.nm2-stage,.nm2-list li,.sx-part,.fc-wrap,.gr-hero,.vq,.vc,.mv3-c,.gr-steps,.gr-info>div,.gr-story,.sf-path,.esg-steps>div,.cn,.campaign';
  pg.querySelectorAll(RV).forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',[...el.parentElement.children].indexOf(el)%6)});
- pg.querySelectorAll('.sf').forEach((el,i)=>{el.classList.add('rv-pop');el.style.setProperty('--i',i%6)});
+ pg.querySelectorAll('.fc').forEach((el,i)=>{el.classList.add('rv-pop');el.style.setProperty('--i',i%6)});
  const targets=pg.querySelectorAll('.rv,.rv-pop,.ch-guide,.sx-quote');
  if(!('IntersectionObserver' in window)){targets.forEach(t=>t.classList.add('in'))}else{
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -12% 0px'});
@@ -3479,6 +4003,27 @@ window.addEventListener('DOMContentLoaded',renderCourse);
  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>setTimeout(upd,50));upd();
 })();
 
+/* 사우나 친구 카드: 버튼 · 끌기 · 스와이프로 넘기기, 누르면 뒤집기 */
+(function(){const sc=$('#fcScroller');if(!sc)return;const wrap=sc.parentElement,prev=wrap.querySelector('.prev'),next=wrap.querySelector('.next');
+ const step=()=>{const c=sc.querySelector('.fc');return c?c.offsetWidth+16:280};
+ const edge=()=>{prev.classList.toggle('off',sc.scrollLeft<8);next.classList.toggle('off',sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-8)};
+ prev.onclick=()=>sc.scrollBy({left:-step(),behavior:'smooth'});next.onclick=()=>sc.scrollBy({left:step(),behavior:'smooth'});
+ sc.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);edge();
+ sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){next.click();e.preventDefault()}if(e.key==='ArrowLeft'){prev.click();e.preventDefault()}});
+ let down=false,sx=0,sl=0,moved=false;
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=sc.scrollLeft;sc.classList.add('drag')});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;sc.scrollLeft=sl-dx});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;sc.classList.remove('drag');if(moved){const st=step();sc.scrollTo({left:Math.round(sc.scrollLeft/st)*st,behavior:'smooth'})}});
+ sc.querySelectorAll('.fc-in').forEach(b=>b.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;return}b.parentElement.classList.toggle('flip')}));
+ sc.addEventListener('dragstart',e=>e.preventDefault())})();
+/* 마이광 · HP 모으는 법 팝업 */
+(function(){const b=$('#xpBtn');if(!b)return;b.addEventListener('click',()=>{$('#popup').innerHTML=`<div class="xp-pop"><img class="px" src="img/hd/gwangran.png" alt=""><small>마이광 · 광란이 키우기</small><h3>HP 모으는 법</h3><p>사우나에 다녀오고, 기록하고, 함께할수록 광란이가 자라요.</p><ul><li><span class="num">+10</span><b>출석체크</b><small>7일 연속 +50</small></li><li><span class="num">+50</span><b>방문 인증</b><small>광패스 입장 · 영수증 리뷰</small></li><li><span class="num">+30</span><b>리뷰 작성</b><small>사진 +20</small></li><li><span class="num">+20</span><b>정보 수정</b><small>가격 · 영업시간</small></li><li><span class="num">+30</span><b>사우나템 구매</b><small>구매 확정 후</small></li><li><span class="num">+5</span><b>꿀팁 읽기</b><small>하루 3회</small></li></ul><span class="xp-pop-note">하루 최대 150 HP · 수치는 예시</span><button class="btn btn-deep" type="button" id="xpClose">확인</button></div>`;$('#popup').classList.add('wide');$('#overlay').classList.add('show');$('#xpClose').onclick=()=>$('#overlay').classList.remove('show')})})();
+/* 다른 팝업을 열면 넓은 모양 해제 */
+$$('[data-popup]').forEach(x=>x.addEventListener('click',()=>$('#popup').classList.remove('wide'),true));
+/* 때광 월드: 바닥 영역에 맞춰 캐릭터 걷는 자리 계산 */
+(function(){const sc=$('#wvScene'),wk=$('#wvWalk');if(!sc||!wk)return;
+ const fit=()=>{const W=sc.clientWidth,S=sc.clientHeight;if(!W)return;const k=Math.max(W/1600,S/800),ih=800*k;wk.style.top=(0.57*ih)+'px';wk.style.setProperty('--ih',ih+'px')};
+ fit();addEventListener('resize',fit);new ResizeObserver(fit).observe(sc)})();
 const ROUTES=['home','map','shop','magazine','talk','my','event','story','download','checkout'];
 function route(){let r=(location.hash||'#home').slice(1),pid=null;
  let sid=null,myTab=null;if(r==='course'){r='my';myTab='course'}if(r.startsWith('my-')){myTab=r.slice(3);r='my'}let anc=null;if(r.startsWith('story-')){anc=r;r='story'}let rid=null;if(r.startsWith('s-')){rid=decodeURIComponent(r.slice(2));r='sauna'}else if(r.startsWith('sauna-')&&saunas[+r.slice(6)]){sid=+r.slice(6);r='sauna'}else if(r.startsWith('item-')&&PRODUCTS[r.slice(5)]){pid=r.slice(5);r='item'}else if(!ROUTES.includes(r))r='home';
