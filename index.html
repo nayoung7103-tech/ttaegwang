@@ -3517,6 +3517,10 @@ window.addEventListener('hashchange',route);route();
 .rs-act a{flex:1;text-align:center;border-radius:12px;padding:9px 0;font-size:13px;font-weight:700;background:var(--mist,#EAF9F1);color:#026135}
 .rs-act a+a{background:#026135;color:#fff}
 .kmap .me{position:relative;left:auto;top:auto;transform:none;display:block;background:var(--deep);border:4px solid #fff;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 12px rgba(77,223,164,.35)}
+/* 광맵 지도 크기: 중간 화면(노트북)·태블릿·모바일에서 지도가 너무 작지 않게 */
+@media (max-width:1180px){.map-col .mapbox{min-height:0;height:min(640px,calc(100vh - 160px))}}
+@media (max-width:1080px){.map-col .mapbox{height:min(560px,65vh)}}
+@media (max-width:640px){.map-col .mapbox{height:min(480px,62vh)}}
 </style>
 <script>
 /* ===== 카카오맵 연결 =====
