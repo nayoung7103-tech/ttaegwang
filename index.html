@@ -1778,7 +1778,7 @@ a.ev{display:block}
 #rgAlmost{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
 #rgAlmost a{background:#fff;border:1px dashed #C9D6CF;border-radius:16px;padding:12px 16px;display:flex;flex-direction:column}#rgAlmost a:hover{border-color:var(--deep)}#rgAlmost b{font-size:15px}#rgAlmost span{font-size:13px;color:var(--orange);font-weight:700}
 @media (max-width:640px){.rg-top img{width:64px;height:64px}.rg-badge{display:none}.rg-rule .arr{display:none}}
-/* ===== 광여권 · 명탕100 ===== */
+/* ===== 광여권 · 명소100 ===== */
 .pp-top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:stretch}
 .pp-cover{border-radius:24px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:12px}
 .pp-cover .eng{font-family:var(--num);font-weight:600;letter-spacing:.14em;font-size:12px;color:var(--mint)}
@@ -1915,6 +1915,9 @@ a.mt:hover{border-color:var(--deep)}
 .ch-head .ch-badge .eyebrow{justify-self:center}
 @media (max-width:640px){.ch-head .ch-badge .ch-guide{margin-left:6px}.ch-head .ch-badge .ch-guide span{display:none}}
 @media (max-width:640px){.ch-badge .ch-no{font-size:54px}.ch-badge .ch-guide img{height:50px}.ch-badge .ch-guide span{font-size:12px;padding:5px 10px;white-space:normal;max-width:132px}.ch-badge .eyebrow{font-size:13px}}
+</style>
+<style>
+/* ===== 팀원 디자인: 때광 스토리 페이지 ===== */
 
 /* 5차: 로고 조각 이미지 */
 .nm2-list b.lg{height:64px;min-height:0;display:flex;align-items:flex-end;gap:10px}
@@ -2064,26 +2067,6 @@ a.mt:hover{border-color:var(--deep)}
 @media (max-width:760px){.wbanner{border-radius:22px;margin-bottom:40px;aspect-ratio:auto;height:260px;min-height:0}.wb-cap{display:none}.wb-crew{left:2%;right:2%;height:34%}.wb-crew>img{height:52%}.wb-hero img{height:80%}.wb-flag{left:-30%}.gr-tags{display:none}.fc{flex-basis:240px;height:440px}.fc-nav{display:none}.fc-en{font-size:34px}}
 @media (prefers-reduced-motion:reduce){.wb-steam i,.wb-crew img,.wb-flag{animation:none!important}.fc-in{transition:none}}
 
-/* 9차: 마이광 HP 모으는 법 버튼 · 팝업 */
-.gc-xp{margin-top:12px;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--deep);background:#fff;color:var(--deep);font-weight:700;font-size:13px;border-radius:999px;padding:7px 14px;cursor:pointer}
-.gc-xp svg{width:16px;height:16px}
-.gc-xp:hover{background:var(--mist)}
-.popup.wide{width:min(440px,100%)}
-.xp-pop img{height:84px}
-.xp-pop ul{list-style:none;margin:16px 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
-.xp-pop li{background:var(--mist);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
-.xp-pop li .num{font-family:var(--num);font-weight:600;font-size:18px;color:var(--green)}
-.xp-pop li b{font-size:14px;color:var(--char)}
-.xp-pop li small{font-size:12px;color:var(--char2);font-weight:400}
-.xp-pop-note{display:block;font-size:12px;color:var(--char2);margin-bottom:14px}
-.xp-pop .btn{width:100%}
-/* 캐릭터 칸 · 오른쪽 칸 높이 맞춤 */
-[data-mp="char"] .mp-grid{align-items:stretch}
-[data-mp="char"] .side-col{height:100%}
-[data-mp="char"] .grade-card{padding:24px 24px 22px}
-[data-mp="char"] .grade-tbl{flex:1;display:flex;flex-direction:column;padding:22px 22px}
-[data-mp="char"] .grade-tbl dl{flex:1;align-content:space-evenly;row-gap:10px;font-size:14px}
-
 /* ===== 10차: 광란이 정리 · 친구 카드 흐름 ===== */
 .nm2-stage{gap:0;padding:56px 24px}
 .gr-steps-h .gr-grade{font-size:13px;font-weight:700;color:#fff;background:var(--deep);border-radius:999px;padding:3px 10px}
@@ -2195,8 +2178,8 @@ a.mt:hover{border-color:var(--deep)}
 .gr-steps-note{margin-top:10px;font-size:13px;color:var(--char2);text-align:left}
 
 /* ===== 16차: 공통 타이포 규칙 (사이트 전체) ===== */
-body{word-break:keep-all;overflow-wrap:break-word}
-h1,h2,h3,h4,.sx-sub b,.ch-head h2{text-wrap:balance}
+[data-page="story"]{word-break:keep-all;overflow-wrap:break-word}
+[data-page="story"] :is(h1,h2,h3,h4,.sx-sub b,.ch-head h2){text-wrap:balance}
 p,li,dd,q,blockquote{text-wrap:pretty}
 @media (max-width:760px){br.br-pc{display:none}}
 
@@ -2392,43 +2375,6 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 .sx-sub.sx-h span.sx-lead{font-size:17px;line-height:1.85;color:#5C665F;margin-top:6px}
 .nm2-stage{padding-bottom:48px}
 @media (max-width:760px){.sx-sub.sx-h span.sx-lead{font-size:15px}.nm2-stage{padding-bottom:32px}}
-/* 찜한 사우나: 두 갈래 */
-.bk-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-.bk-col{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px}
-.bk-col.new{background:var(--cream)}.bk-col.been{background:var(--mist)}
-.bk-ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:2px 4px 12px}
-.bk-ch b{font-size:17px}
-.bk-ch .num{font-size:15px;font-weight:700;color:#fff;background:var(--deep);border-radius:999px;padding:1px 9px}
-.bk-col.new .bk-ch .num{background:var(--orange)}
-.bk-ch small{flex-basis:100%;font-size:12.5px;color:var(--char2)}
-.bk-col .bk-row{padding:10px 14px 10px 10px;gap:12px}
-.bk-col .bk-row img{width:68px;height:68px}
-@media (max-width:900px){.bk-cols{grid-template-columns:1fr}}
-/* 광패스: 여러 장 */
-.ps-mine-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px}
-.ps-mine-h>b{font-size:17px}.ps-mine-h .num{color:var(--deep)}
-.ps-tabs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px;scrollbar-width:none}
-.ps-tab{flex:0 0 auto;min-width:210px;text-align:left;display:flex;flex-direction:column;gap:2px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;cursor:pointer;font:inherit;color:inherit;transition:.2s}
-.ps-tab small{font-size:12px;font-weight:700;color:var(--green)}
-.ps-tab>b{font-size:15px}
-.ps-tab span{font-size:13px;color:var(--char2)}.ps-tab span b{font-size:16px;color:var(--deep)}
-.ps-tab:hover{border-color:var(--deep)}
-.ps-tab.on{background:var(--mist);border:2px solid var(--deep);box-shadow:0 4px 0 rgba(2,97,53,.12)}
-.punch.few i{max-width:44px}
-.ps-near{margin-top:24px}
-.ps-near-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.ps-near-h>div{display:flex;flex-direction:column;gap:4px}
-.ps-near-h>div>b{font-size:17px}
-.ps-loc{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--deep)}
-.ps-loc svg{width:16px;height:16px}
-.ps-locbtn{padding:8px 16px;font-size:13px}
-.ps-row .ps-pr{font-size:13px;font-weight:700;color:var(--deep)}
-@media (max-width:640px){.ps-tab{min-width:180px}.ps-row .bk-tag{display:inline-block;position:absolute;right:12px;top:10px;font-size:11px;padding:3px 8px}.ps-row{position:relative}.ps-row>div{padding-right:0}.ps-row small{padding-right:84px}}
-.ps-nlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ps-nlist .bk-row img{width:72px;height:72px}
-.ps-row>div>span{display:block}
-@media (max-width:900px){.ps-nlist{grid-template-columns:1fr}}
-@media (max-width:640px){.bk-col .bk-row{position:relative}.bk-col .bk-tag{display:inline-block;position:absolute;right:10px;top:8px;font-size:11px;padding:3px 8px}.bk-col .bk-row small{padding-right:80px}}
 
 /* ===== 21차: OUR VALUES 약속 카드 ===== */
 .vboard2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1040px;margin:0 auto}
@@ -2456,6 +2402,11 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 .vc-ic svg{width:68px;height:68px;display:block}
 .vc:hover .vc-ic{transform:none;animation:rjump .7s ease}
 @media (max-width:760px){.vc-ic svg{width:56px;height:56px}}
+</style>
+<style>
+/* 모바일 레이아웃 보정: 광맵 목록이 좁게 나오던 문제, 시설 태그가 길쭉해지던 문제 */
+@media (max-width:1080px){.map-wrap{grid-template-columns:minmax(0,1fr)!important}.map-wrap>.map-col,.map-wrap>.map-list{grid-column:1!important}}
+@media (max-width:640px){.sc-bot .sc-fac{flex:0 0 auto}}
 </style>
 </head>
 <body>
@@ -2525,8 +2476,7 @@ p,li,dd,q,blockquote{text-wrap:pretty}
     <div class="right">
       <button class="hd-ic" id="wishBtn" aria-label="찜 목록"><svg><use href="#i-wish"/></svg><i class="badge num" id="wishCnt" hidden>0</i></button>
       <button class="hd-ic" id="cartBtn" aria-label="장바구니"><svg><use href="#i-cart"/></svg><i class="badge num" id="cartCnt" hidden>0</i></button>
-      <button class="btn btn-line" data-toast="로그인은 앱에서 할 수 있어요 (시안용 버튼)">로그인</button>
-      <a class="btn btn-deep" href="#download">앱 다운로드</a>
+      <button class="btn btn-deep" data-launch="header">출시 알림 받기</button>
       <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
     </div>
   </div>
@@ -2574,13 +2524,9 @@ p,li,dd,q,blockquote{text-wrap:pretty}
 
       <aside class="dl-card p-stripe">
         <img class="icon" src="img/appicon.png" alt="때빼고 광내고 앱 아이콘">
-        <h3>앱으로 더 빠르게<br>때광 설치하기</h3>
-        <div class="qr real"><img src="img/qr.svg" alt="때광 앱 다운로드 페이지로 가는 QR 코드"><span class="qr-logo"><img src="img/appicon.png" alt=""></span></div>
-        <div class="stores">
-          <button data-toast="출시 전 시안이에요 · App Store">App Store</button>
-          <button data-toast="출시 전 시안이에요 · Google Play">Google Play</button>
-        </div>
-        <button class="coupon" data-popup="rocky">첫 방문 쿠폰 받기 <span>›</span></button>
+        <h3>때광 앱이<br>곧 문을 열어요</h3>
+        <p class="dl-desc">출시 알림을 신청하면 오픈 소식을 가장 먼저 이메일로 보내 드려요.</p>
+        <button class="coupon" data-launch="hero">출시 알림 받기 <span>›</span></button>
       </aside>
     </div>
 
@@ -2726,7 +2672,7 @@ p,li,dd,q,blockquote{text-wrap:pretty}
         <div class="ms-h">에디터 픽</div>
         <a class="ms" href="#magazine"><div class="ms-ph"><img src="img/sauna/open.svg" alt=""><img class="ms-char px" src="img/hd/tari.png" alt=""></div><div><span class="tag y">주말 광코스</span><b>사우나 → 맛집 → 카페, 이번 주말 광코스</b><small>에디터 · 4분 · +5 XP</small></div></a>
         <a class="ms" href="#shop"><div class="ms-ph"><img src="img/p_kit.jpg" alt=""></div><div><span class="tag">준비물</span><b>입광키트로 시작하는 첫 사우나</b><small>에디터 · 2분 · +5 XP</small></div></a>
-        <a class="ms" href="#magazine"><div class="ms-ph"><img src="img/sauna/cold.svg" alt=""><img class="ms-char px" src="img/hd/eolbaksa.png" alt=""></div><div><span class="tag">사우나 상식</span><b>냉탕은 몇 분이 좋을까? 쿨다운 기초</b><small>에디터 · 3분 · +5 XP</small></div></a>
+        <a class="ms" href="#magazine"><div class="ms-ph"><img src="img/sauna/cold.svg" alt=""><img class="ms-char px" src="img/hd/eolbaksa.png" alt=""></div><div><span class="tag">사우나 상식</span><b>냉수욕은 몇 분이 좋을까? 쿨다운 기초</b><small>에디터 · 3분 · +5 XP</small></div></a>
       </div>
     </div>
     <div class="mag-row-h"><b>처음이라면 여기부터</b><span>첫 사우나 가이드 시리즈 · 3편</span></div>
@@ -2795,7 +2741,7 @@ p,li,dd,q,blockquote{text-wrap:pretty}
       <aside class="my-side">
         <div class="my-prof"><div class="pav"><span class="pstw"><span class="stm" aria-hidden="true"><i></i><i></i><i></i></span><img class="px" id="profImg" src="img/hd/gwangran.png" alt="광란이"></span><span class="ppal" title="내 짝꿍"><img class="px" id="profPal" src="img/hd/tari.png" alt="짝꿍 타리"></span></div><b>뜨끈한 광란이</b><span class="lvb" id="profLv">맥반석란 광란이</span><span class="ppal-name">짝꿍 <b id="profPalName">타리</b></span>
           <div class="my-stat"><div><b class="num">1,280</b><small>HP</small></div><div><b class="num">2,350P</b><small>광 포인트</small></div><div><b class="num">3장</b><small>쿠폰</small></div></div></div>
-        <nav class="my-nav" aria-label="마이광 메뉴"><a href="#my-char" data-mt="char"><svg><use href="#i-medal"/></svg><span>나의 캐릭터 · 등급</span></a><a href="#my-course" data-mt="course"><svg><use href="#i-route"/></svg><span>오늘의 광코스</span></a><a href="#my-diary" data-mt="diary"><svg><use href="#i-diary"/></svg><span>나의 광나는 일기</span></a><a href="#my-basket" data-mt="basket"><svg><use href="#i-wish"/></svg><span>찜한 사우나</span></a><a href="#my-regular" data-mt="regular"><svg><use href="#i-regular"/></svg><span>단골 사우나</span></a><a href="#my-attend" data-mt="attend"><svg><use href="#i-cal"/></svg><span>출석체크</span></a><a href="#my-pass" data-mt="pass"><svg><use href="#i-pass"/></svg><span>광패스</span></a><a href="#my-dojang" data-mt="dojang"><svg><use href="#i-passport"/></svg><span>광여권 · 명탕100</span></a><a href="#my-visits" data-mt="visits"><svg><use href="#i-foot"/></svg><span>다녀온 사우나 · 후기</span></a><a href="#my-talk" data-mt="talk"><svg><use href="#i-chat"/></svg><span>내 광톡</span></a><a href="#my-orders" data-mt="orders"><svg><use href="#i-receipt"/></svg><span>주문 내역</span></a></nav>
+        <nav class="my-nav" aria-label="마이광 메뉴"><a href="#my-char" data-mt="char"><svg><use href="#i-medal"/></svg><span>나의 캐릭터 · 등급</span></a><a href="#my-course" data-mt="course"><svg><use href="#i-route"/></svg><span>오늘의 광코스</span></a><a href="#my-diary" data-mt="diary"><svg><use href="#i-diary"/></svg><span>나의 광나는 일기</span></a><a href="#my-basket" data-mt="basket"><svg><use href="#i-wish"/></svg><span>찜한 사우나</span></a><a href="#my-regular" data-mt="regular"><svg><use href="#i-regular"/></svg><span>단골 사우나</span></a><a href="#my-attend" data-mt="attend"><svg><use href="#i-cal"/></svg><span>출석체크</span></a><a href="#my-pass" data-mt="pass"><svg><use href="#i-pass"/></svg><span>광패스</span></a><a href="#my-dojang" data-mt="dojang"><svg><use href="#i-passport"/></svg><span>광여권 · 명소100</span></a><a href="#my-visits" data-mt="visits"><svg><use href="#i-foot"/></svg><span>다녀온 사우나 · 후기</span></a><a href="#my-talk" data-mt="talk"><svg><use href="#i-chat"/></svg><span>내 광톡</span></a><a href="#my-orders" data-mt="orders"><svg><use href="#i-receipt"/></svg><span>주문 내역</span></a></nav>
       </aside>
       <div class="my-main">
 <div class="my-panel" data-mp="char"><div class="mp-head"><h2 class="t">나의 캐릭터 · 등급 · 친구</h2><p>지금 내 광란이와 짝꿍이에요. 사우나에 갈수록 노릇하게 구워지고, 눌러 보면 반응해요.</p></div><div class="mp-grid"><div class="me-stage">
@@ -2810,7 +2756,20 @@ p,li,dd,q,blockquote{text-wrap:pretty}
         <p class="me-hint">광란이나 짝꿍을 눌러 보세요 · 네 번째엔 깜짝 변신!</p>
         <div class="me-chips"><span><small>함께한 날</small><b class="num">23일</b></span><span><small>짝꿍 효과</small><b id="palEff">구매 포인트 추가</b></span><span><small>오늘 쓰다듬기</small><b class="num" id="meTap">0</b></span></div>
         <a class="me-story" href="#story-world">광란이가 자라는 5단계 이야기 보기 ›</a>
-      </div><div class="side-col"><div class="grade-card"><div class="gc-top"><b>다음 등급까지</b><span><b class="num">반질광란</b>까지 320 HP</span></div><div class="gbar"><i style="width:80%"></i></div><small class="note">1,280 / 1,600 HP · 이번 달 방문 3번이면 도착!</small><button class="gc-xp" type="button" id="xpBtn"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 6v5M10 14h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>HP 모으는 법</button></div><div class="grade-tbl"><b>등급별 혜택 <small>예시</small></b><dl id="gradeTbl"></dl></div></div></div><div class="char-dex" id="charDex"><div class="cd-h"><h3 class="t">친구 도감 · 짝꿍</h3><p>사우나 동선을 따라 친구를 만나고, 1명을 짝꿍으로 데려가요. 데려간 짝꿍은 프로필에도 함께 떠요.</p></div><div class="dex-head"><div><b>사우나 친구 도감</b> <span class="num" id="dexCount">2 / 6</span></div><span class="note">미션을 성공해야 실루엣 속 친구를 만날 수 있어요 · 1명은 짝꿍으로</span></div>
+      </div><div class="side-col"><div class="grade-card"><div class="gc-top"><b>다음 등급까지</b><span><b class="num">반질광란</b>까지 320 HP</span></div><div class="gbar"><i style="width:80%"></i></div><small class="note">1,280 / 1,600 HP · 이번 달 방문 3번이면 도착!</small></div><div class="grade-tbl"><b>등급별 혜택 <small>예시</small></b><dl id="gradeTbl"></dl></div>        <div class="lost">
+          <img class="px" src="img/hd/lost.png" alt="길 잃은 광란이">
+          <div><span class="tag o">휴면 상태</span><h4>길 잃은 광란이</h4><p>7일 동안 안 들어오면 수건이 두 눈을 가려요. 단계는 그대로, 출석하거나 방문 인증하면 돌아와요. 복귀 알림은 락키 담당!</p></div>
+        </div></div></div><div style="margin-top:22px"><div class="xp-wrap">
+          <b>경험치 모으는 법</b> <span class="note">하루 최대 150 XP · 수치는 예시</span>
+          <div class="xp" style="margin-top:10px">
+            <div><span class="num">+10</span><b>출석체크</b><span>7일 연속 +50</span></div>
+            <div><span class="num">+50</span><b>방문 인증</b><span>광패스 입장 · 영수증 리뷰</span></div>
+            <div><span class="num">+30</span><b>리뷰 작성</b><span>사진 +20</span></div>
+            <div><span class="num">+20</span><b>정보 수정</b><span>가격 · 영업시간</span></div>
+            <div><span class="num">+30</span><b>사우나템 구매</b><span>구매 확정 후</span></div>
+            <div><span class="num">+5</span><b>꿀팁 읽기</b><span>하루 3회</span></div>
+          </div>
+        </div></div><div class="char-dex" id="charDex"><div class="cd-h"><h3 class="t">친구 도감 · 짝꿍</h3><p>사우나 동선을 따라 친구를 만나고, 1명을 짝꿍으로 데려가요. 데려간 짝꿍은 프로필에도 함께 떠요.</p></div><div class="dex-head"><div><b>사우나 친구 도감</b> <span class="num" id="dexCount">2 / 6</span></div><span class="note">미션을 성공해야 실루엣 속 친구를 만날 수 있어요 · 1명은 짝꿍으로</span></div>
     <div class="friends" id="friendGrid"></div></div></div>
 <div class="my-panel" data-mp="course"><div class="mp-head"><h2 class="t">오늘의 광코스</h2><p>반질반질, 나를 챙기는 루틴. 오늘 몸 상태에 맞춰 짝꿍이 사우나 · 찜질 순서를 골라줘요.</p></div>
   <div class="dy-nfc"><svg><use href="#i-nfc"/></svg><div><b>광태그(NFC)에 스마트폰을 톡! 하면 내 광코스가 바로</b><span>사우나 카운터 · 락커 · 입광키트 키링의 광태그에 스마트폰을 대면, 앱을 찾아 들어갈 필요 없이 지난번 고른 내 상태로 추천 광코스가 바로 떠요.</span></div><div class="dy-nfc-b"><button class="btn" id="nfcTry">NFC 태그 체험하기</button></div></div>
@@ -2840,52 +2799,57 @@ p,li,dd,q,blockquote{text-wrap:pretty}
     <div class="dy-list"><div class="dy-lh"><b id="dyListT">최근 일기</b><button class="co-link" id="dyAll">전체 보기</button></div><div id="dyEntries"></div></div>
   </div>
 </div>
-<div class="my-panel" data-mp="basket"><div class="mp-head"><h2 class="t">찜한 사우나</h2><p>사우나 상세에서 ♡를 누르면 여기에 담겨요. <span class="nw">안 가 본 곳</span>과 <span class="nw">가 본 곳</span>으로 나눠서 한눈에 보여줘요.</p></div><div class="bk-sum" id="bkSum"></div><div class="bk-cols"><section class="bk-col new"><div class="bk-ch"><b>아직 안 가 본 곳</b><span class="num" id="bkNewN"></span><small>첫 방문이면 광여권 도장도 꾹</small></div><div class="bk-list" id="bkNew"></div></section><section class="bk-col been"><div class="bk-ch"><b>가 본 곳</b><span class="num" id="bkBeenN"></span><small>한 번 더 가면 단골까지 가까워져요</small></div><div class="bk-list" id="bkBeen"></div></section></div><a class="btn btn-line" href="#map" style="margin-top:16px">광맵에서 더 찾아보기</a></div>
+<div class="my-panel" data-mp="basket"><div class="mp-head"><h2 class="t">찜한 사우나</h2><p>아직 안 가 봤지만 가고 싶은 곳. 사우나 상세에서 ♡를 누르면 여기에 담겨요.</p></div><div class="bk-sum" id="bkSum"></div><div class="bk-list" id="bkList"></div><a class="btn btn-line" href="#map" style="margin-top:16px">광맵에서 더 찾아보기</a></div>
 <div class="my-panel" data-mp="regular"><div class="mp-head"><h2 class="t">단골 사우나</h2><p>자주 가는 곳은 따로 모아요. 한 달에 2번 이상 다녀오면 단골이 되고, 단골만의 알림과 혜택이 생겨요.</p></div>
 <div class="rg-rule"><span><b>찜한 사우나</b>가고 싶어서 담아 둔 곳 · 내가 직접 ♡</span><span class="arr">→ 2번 다녀오면 →</span><span><b>단골 사우나</b>자주 가는 곳 · 방문 기록으로 자동</span></div>
 <div class="rg-list" id="rgList"></div>
 <div class="rg-almost"><b>단골까지 한 번 남았어요</b><div id="rgAlmost"></div></div></div>
 <div class="my-panel" data-mp="attend"><div class="mp-head"><h2 class="t">출석체크</h2><p>하루 한 번, 출석하고 광 포인트 받기. 7일 연속이면 밥알이를 만나요.</p></div><div class="at-grid"><div class="at-cal"><div class="at-mh"><b id="calTitle"></b><span class="note" id="calSum"></span></div><div class="at-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="at-days" id="calDays"></div></div><div class="at-side"><div class="at-streak"><img class="px" src="img/hd/babal.png" alt="밥알이"><div><small>연속 출석</small><b class="num" id="streakN">5일</b><span id="streakTxt">2일만 더 오면 밥알이!</span></div></div><button class="btn btn-deep" id="myAttendBtn" style="width:100%">오늘 출석하기 · +10P</button><ul class="at-rw"><li><b>매일</b>광 포인트 +10P · HP +10</li><li><b>7일 연속</b>밥알이 친구 + 보너스 HP +50</li><li><b>한 달 20일</b>광템샵 무료배송 쿠폰</li></ul></div></div></div>
-<div class="my-panel" data-mp="pass"><div class="mp-head"><h2 class="t">광패스</h2><p>자주 가는 사우나는 광패스로, 입장할 땐 앱으로 쓱. 여러 사우나의 광패스를 한곳에서 관리해요.</p></div>
-<div class="ps-mine-h"><b>내 광패스 <span class="num" id="passCnt"></span>장</b><span class="note">카드를 골라 입장 QR을 보여주세요</span></div>
-<div class="ps-tabs" id="passTabs" role="tablist" aria-label="내 광패스"></div>
-<div class="mp-grid"><div class="pass-card">
-          <div class="hd"><b>광패스</b><span class="tag">디지털 회수권</span></div>
+<div class="my-panel" data-mp="pass"><div class="mp-head"><h2 class="t">광패스</h2><p>단골 사우나는 광패스로, 입장할 땐 앱으로 쓱. 제휴 사우나 10회권 · 정기권을 모아봐요.</p></div><div class="mp-grid"><div class="pass-card">
+          <div class="hd"><b>광패스</b><span class="tag">단골 사우나 디지털 회수권</span></div>
           <div class="ticket">
-            <div><small id="passKind"></small><h4 id="passName"></h4><span class="note" id="passNote"></span></div>
-            <div class="left"><b class="num" id="passLeft"></b><span id="passTotal"></span></div>
+            <div><small>제휴 사우나 10회권</small><h4>역삼 24시 동네 사우나</h4><span class="note">유효기간 2027.03.31 · 1회 약 9,900원</span></div>
+            <div class="left"><b class="num" id="passLeft">7</b><span>/ 10회 남음</span></div>
           </div>
           <div class="punch" id="punch"></div>
           <button class="btn btn-deep" id="passBtn" style="width:100%">입장 QR 보여주기 · 1회 차감</button>
-        </div><div class="ps-hist"><b>사용 내역</b><ul id="passHist"></ul></div></div>
-<div class="ps-near"><div class="ps-near-h"><div><b>내 주변 광패스 제휴 사우나</b><span class="ps-loc" id="nearLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg><span id="nearTxt">역삼동 기준 · 가까운 순</span></span></div><button class="btn btn-line ps-locbtn" id="nearBtn" type="button">내 위치로 다시 찾기</button></div><div class="ps-nlist" id="nearList"></div><p class="note" style="margin-top:10px">* 시안에서는 역삼동을 기본 위치로 둔 예시 거리예요. 앱에서는 위치 권한을 허용하면 지금 있는 곳 기준으로 정렬돼요.</p></div></div>
-<div class="my-panel" data-mp="dojang"><div class="mp-head"><h2 class="t">광여권 · 명탕100</h2><p>때광이 고른 전국 명탕 100곳을 모으는 사우나 여권이에요. 처음 가는 사우나에 광패스로 입장하거나 영수증을 인증하면, 그 가게가 8비트 픽셀 가게로 여권에 찍혀요.</p></div>
+        </div><div class="ps-hist"><b>사용 내역</b><ul id="passHist"></ul></div></div><div class="ps-more"><b>광패스 되는 제휴 사우나</b><div id="passShops"></div></div></div>
+<div class="my-panel" data-mp="dojang"><div class="mp-head"><h2 class="t">광여권 · 명소100</h2><p>때광이 고른 전국 명소 100곳을 모으는 사우나 여권이에요. 처음 가는 사우나에 광패스로 입장하거나 영수증을 인증하면, 그 가게가 8비트 픽셀 가게로 여권에 찍혀요.</p></div>
 <div class="pp-top">
   <div class="pp-cover p-deep">
     <span class="eng">TTAEGWANG SAUNA PASSPORT</span>
     <h3>때광 광여권</h3>
     <div class="pp-id"><img class="px" src="img/hd/gwangran.png" alt="내 광란이"><dl><dt>이름</dt><dd>뜨끈한 광란이</dd><dt>여권 번호</dt><dd class="num">TG-0427</dd><dt>발급일</dt><dd class="num">2026.11.02</dd><dt>칭호</dt><dd id="ppTitle">여권 발급</dd></dl></div>
-    <div class="pp-nums"><div><b class="num" id="ppStampN">4</b><small>여권 도장 · 다녀온 새 사우나</small></div><div><b class="num" id="ppMtN">2<span>/100</span></b><small>명탕 도장</small></div></div>
+    <div class="pp-nums"><div><b class="num" id="ppStampN">4</b><small>여권 도장 · 다녀온 새 사우나</small></div><div><b class="num" id="ppMtN">2<span>/100</span></b><small>명소 도장</small></div></div>
   </div>
   <div class="pp-rank">
-    <div class="pp-rh"><b>명탕 칭호</b><span id="ppNext"></span></div>
+    <div class="pp-rh"><b>명소 칭호</b><span id="ppNext"></span></div>
     <div class="gbar pp-bar"><i id="ppBar"></i></div>
     <ol class="pp-ladder" id="ppLadder"></ol>
     <p class="note">권역 하나를 다 모으면 권역 완주 배지도 받아요 · 100곳을 다 모으면 '광의 전당'에 이름이 올라가요</p>
   </div>
 </div>
-<div class="pp-crit"><b>명탕100은 이렇게 골라요</b><span class="note">광스팟 배지(예정)를 받은 곳 중에서, 아래 기준 하나 이상</span><div id="ppCrit"></div></div>
+<div class="pp-crit"><b>명소100은 이렇게 골라요</b><span class="note">광스팟 배지(예정)를 받은 곳 중에서, 아래 기준 하나 이상</span><div id="ppCrit"></div></div>
 <div class="pp-book">
-  <div class="pp-bh"><b>권역별 명탕</b><div class="pp-tabs" id="ppTabs"></div></div>
+  <div class="pp-bh"><b>권역별 명소</b><div class="pp-tabs" id="ppTabs"></div></div>
   <div class="pp-rinfo" id="ppRinfo"></div>
   <div class="pp-grid" id="ppGrid"></div>
-  <a class="btn stampbtn" href="#map">광맵에서 다음 명탕 찾기</a>
+  <a class="btn stampbtn" href="#map">광맵에서 다음 명소 찾기</a>
 </div>
-<div class="pp-mine"><div class="pp-bh"><b>내 여권 도장 · 모은 가게</b><span class="note">명탕이 아니어도, 처음 가는 사우나면 그 가게가 여권에 찍혀요</span></div><div class="pp-strip" id="ppMine"></div></div>
+<div class="pp-mine"><div class="pp-bh"><b>내 여권 도장 · 모은 가게</b><span class="note">명소가 아니어도, 처음 가는 사우나면 그 가게가 여권에 찍혀요</span></div><div class="pp-strip" id="ppMine"></div></div>
 <div class="pp-season"><div class="pp-bh"><b>시즌 별책 · 분기마다 10곳</b><span class="tag o">제안</span></div><div class="pp-sgrid" id="ppSeason"></div></div>
 <div class="pp-kit"><svg><use href="#i-passport"/></svg><div><span class="tag y">광템샵 굿즈 · 제안</span><b>실물 광여권 키트</b><span>여권 수첩 · 광란이 스티커 · 첫 도장 쿠폰. 제휴 사우나 카운터에서 실물 도장을 찍고, QR로 앱 도장과 이어져요.</span></div><button class="btn btn-deep" data-toast2="광여권 키트는 제안 단계예요 · 광템샵 다음 시안에서 이어져요">미리 보기</button></div>
-<p class="note" style="margin-top:10px">* 명탕 목록 · 권역별 수량 · 칭호 단계 · 보상은 시안용 제안이에요. 서울 외 권역의 명탕 이름은 가상 예시예요.</p>
-</div>
+<p class="note" style="margin-top:10px">* 명소 목록 · 권역별 수량 · 칭호 단계 · 보상은 시안용 제안이에요. 서울 외 권역의 명소 이름은 가상 예시예요.</p>
+    <div class="vs">
+      <div class="vs-head"><h3 class="t">광패스 vs 광여권, 이렇게 달라요</h3><p>광패스는 <b>같은 곳을 자주</b> 가게 하는 이용권, 광여권은 <b>새로운 곳을 가 보게</b> 하는 수집 게임이에요.</p></div>
+      <div class="vs-grid">
+        <div class="vs-card pass"><div class="vs-top"><svg><use href="#i-pass"/></svg><div><b>광패스</b><span>평일엔 단골 · 디지털 회수권</span></div></div>
+          <dl><dt>무엇</dt><dd>제휴 사우나 10회권 · 정기권을 앱에서 사요</dd><dt>쓰는 법</dt><dd>입장할 때 앱 화면을 보여주면 1회 차감</dd><dt>돈</dt><dd>유료 이용권 (결제 · 입장 수단)</dd><dt>쌓이는 것</dt><dd>같은 사우나 방문 기록 → 광란이 성장 · 인증 리뷰</dd><dt>노리는 것</dt><dd>재방문 · 광패스 재구매</dd></dl></div>
+        <div class="vs-mid"><span>광패스로 처음 가는 사우나에 입장하면</span><b>여권 도장 자동 꾹</b></div>
+        <div class="vs-card dj"><div class="vs-top"><svg><use href="#i-passport"/></svg><div><b>광여권 · 명소100</b><span>주말엔 명소 원정 · 컬렉션</span></div></div>
+          <dl><dt>무엇</dt><dd>다녀온 사우나마다 도장을 찍는 사우나 여권 · 때광이 고른 명소 100곳은 따로 모아요</dd><dt>쓰는 법</dt><dd>광패스 입장 또는 영수증 인증으로 방문 확인</dd><dt>돈</dt><dd>무료 (보상 게임) · 실물 여권 키트는 선택</dd><dt>쌓이는 것</dt><dd>권역별 명소 도장 · 칭호 · 권역 완주 배지</dd><dt>노리는 것</dt><dd>새 사우나 탐색 · 앱 계속 쓰기</dd></dl></div>
+      </div>
+    </div></div>
 <div class="my-panel" data-mp="visits"><div class="mp-head"><h2 class="t">다녀온 사우나 · 후기</h2><p>방문 인증한 사우나만 모여요. 다녀온 곳에 후기를 남기면 바나우가 HP를 채워줘요.</p></div>    <div class="visits-wrap" id="visitsWrap">
       <div class="vh"><div><h3 class="t">내가 다녀온 사우나</h3><p>방문 인증한 사우나만 모여요. 다녀온 곳에 후기를 남기면 바나우가 HP를 채워줘요.</p></div><span class="tag">후기 +30 XP · 사진 +20</span></div>
       <div class="visits" id="visits"></div>
@@ -2907,16 +2871,16 @@ p,li,dd,q,blockquote{text-wrap:pretty}
     <div class="welcome p-steam">
       <div>
         <span class="tag o">WELCOME EVENT</span>
-        <h3 style="margin:10px 0 8px">지금 가입하면<br><em>날계란 광란이</em> 입양!</h3>
-        <p style="color:var(--char2);margin-bottom:18px">가입 즉시 광란이 STEP 1 시작 + 입광키트 할인 쿠폰</p>
-        <a class="btn btn-deep" href="#download">나만의 뜨끈한 세계 입장하기</a>
+        <h3 style="margin:10px 0 8px">출시 알림 신청하고<br><em>날계란 광란이</em>를 먼저 만나요</h3>
+        <p style="color:var(--char2);margin-bottom:18px">앱이 문을 열면 가장 먼저 알려 드려요. 광란이 키우기는 앱에서 시작돼요.</p>
+        <button class="btn btn-deep" data-launch="event">출시 알림 받기</button>
       </div>
       <img class="px" src="img/hd/stage1.png" alt="날계란 광란이">
     </div>
     <div class="ev-grid">
       <div class="ev"><span class="tag o">매달 숏폼 챌린지</span><h4>나만의 광루틴</h4><p>왓츠인마이 목욕바구니, 나의 광루틴, 사우나 꿀템 추천! 숏폼을 광톡에 올리면 응모 완료 + 경험치 +30, 매달 사우나 키트 증정.</p><div class="k"><span class="chip">#나만의광루틴</span></div></div>
       <div class="ev"><span class="tag">FESTIVAL</span><h4>광스티벌</h4><p>신나게 푸는 날 <b>광클럽</b>(사우나 DJ 파티)과 조용히 쉬는 날 <b>이너피스 힐링</b>(요가 + 호텔 사우나). 참가 신청은 앱에서.</p><div class="k"><span class="tag">1분기 광클럽</span><span class="tag">2분기 힐링</span></div></div>
-      <a class="ev" href="#my-dojang"><span class="tag">RETENTION · 상시</span><h4>광여권 · 명탕100</h4><p>때광이 고른 전국 명탕 100곳, 다녀온 곳마다 여권에 도장 꾹. 10곳이면 동네광, 100곳이면 명탕 정복자! 평일엔 단골, 주말엔 명탕 원정.</p><span class="more" style="color:var(--deep);font-weight:700;font-size:14px">내 광여권 보기 ›</span></a>
+      <a class="ev" href="#my-dojang"><span class="tag">RETENTION · 상시</span><h4>광여권 · 명소100</h4><p>때광이 고른 전국 명소 100곳, 다녀온 곳마다 여권에 도장 꾹. 10곳이면 동네광, 100곳이면 명소 정복자! 평일엔 단골, 주말엔 명소 원정.</p><span class="more" style="color:var(--deep);font-weight:700;font-size:14px">내 광여권 보기 ›</span></a>
       <div class="ev"><span class="tag y">OFFICE POP-UP</span><h4>찾아가는 직장인 체험 부스</h4><p>점심시간, 오피스 로비로 광템 카트가 찾아가요. 손등에 광템을 써보고 QR로 첫 구매 쿠폰까지.</p></div>
       <div class="ev"><span class="tag">상시</span><h4>첫 방문 인증하고 락키 만나기</h4><p>방문 인증 +50 XP와 입광키트 할인 쿠폰까지. 첫 리뷰를 쓰면 바나우가 쿠폰을 들고 와요.</p></div>
     </div>
@@ -3118,13 +3082,11 @@ p,li,dd,q,blockquote{text-wrap:pretty}
     <div class="cta p-stripe">
       <img class="icon" src="img/appicon.png" alt="때빼고 광내고 앱 아이콘">
       <div>
-        <h2>나만의 뜨끈한 세계<br>입장하기</h2>
+        <h2>나만의 뜨끈한 세계,<br>곧 열려요</h2>
         <p>때빼고 광내고 · 내 주변 사우나 찾기 · 사우나템 쇼핑</p>
       </div>
       <div class="btns">
-        <button class="btn y" data-popup="egg">날계란 광란이 입양하기</button>
-        <button class="btn" data-toast="출시 전 시안이에요 · App Store">App Store</button>
-        <button class="btn" data-toast="출시 전 시안이에요 · Google Play">Google Play</button>
+        <button class="btn y" data-launch="download">출시 알림 받기</button>
       </div>
     </div>
   </div>
@@ -3142,12 +3104,12 @@ p,li,dd,q,blockquote{text-wrap:pretty}
       <div><h5>때광 서비스</h5><ul><li><a href="#map">광맵</a></li><li><a href="#shop">광템샵</a></li><li><a href="#magazine">광매거진</a></li><li><a href="#talk">광톡</a></li><li><a href="#story">때광 스토리</a></li></ul></div>
       <div><h5>고객지원</h5><ul><li><a href="#home" data-toast="뽀득이 상담소 · 평일 10~19시 상담원 연결">뽀득이 상담소</a></li><li><a href="#home">공지사항</a></li><li><a href="#home">자주 묻는 질문</a></li><li><a href="#home">제휴 문의</a></li></ul></div>
       <div><h5>소셜</h5><ul><li><a href="#home">Instagram</a></li><li><a href="#home">YouTube</a></li><li><a href="#home">Blog</a></li></ul></div>
-      <div><h5>오늘의 광 소식 받기</h5>
+      <div><h5>때광 출시 알림 받기</h5>
         <form class="news" id="news"><input type="email" placeholder="이메일 주소" aria-label="이메일"><button aria-label="구독">→</button></form>
         <p style="margin-top:12px;font-size:12px;color:#9aa49e">#나를광내는시간 #때광</p>
       </div>
     </div>
-    <div class="copy"><span>© 때光 · [사업자 정보] · 개인정보처리방침 · 이용약관</span><span>마케팅 실습 과제용 가상 브랜드예요</span></div>
+    <div class="copy"><span>© 때빼고 광내고 · 서비스 준비 중 · 문의 <a class="pv-link" href="mailto:ttaegwang1@gmail.com">ttaegwang1@gmail.com</a> · <button class="pv-link" data-privacy><b>개인정보처리방침</b></button></span><span>베타 서비스 · 매장 정보와 후기는 예시예요</span></div>
   </div>
 </footer>
 
@@ -3349,38 +3311,27 @@ function renderFriends(){fg.innerHTML='';friends.forEach(f=>{const d=document.cr
 function unlock(k){const f=friends.find(x=>x.k===k);if(!f||f.got)return;f.got=true;renderFriends();openPop('newfriend',f)}
 renderFriends();
 
-/* 광패스 (여러 장) */
-const MYPASS=[{i:1,kind:'10회권',total:10,left:7,exp:'2027.03.31',unit:'1회 약 9,900원'},{i:3,kind:'10회권',total:10,left:8,exp:'2027.02.28',unit:'1회 약 13,500원'}];
-let pk=0,passLeft=MYPASS[0].left;
-function paintPass(){const P=MYPASS[pk];passLeft=P.left;$('#passCnt').textContent=MYPASS.length;
- $('#passTabs').innerHTML=MYPASS.map((x,k)=>`<button type="button" role="tab" aria-selected="${k===pk}" class="ps-tab${k===pk?' on':''}" data-pk="${k}"><small>${x.kind}</small><b>${saunas[x.i].n}</b><span><b class="num">${x.left}</b> / ${x.total}회 남음</span></button>`).join('');
- $$('#passTabs [data-pk]').forEach(b=>b.onclick=()=>{pk=+b.dataset.pk;paintPass()});
- $('#passKind').textContent='제휴 사우나 '+P.kind;$('#passName').textContent=saunas[P.i].n;$('#passNote').textContent=`유효기간 ${P.exp} · ${P.unit}`;
- $('#passLeft').textContent=P.left;$('#passTotal').textContent=`/ ${P.total}회 남음`;
- const w=$('#punch');w.innerHTML='';w.style.gridTemplateColumns=`repeat(${P.total},1fr)`;w.classList.toggle('few',P.total<=5);for(let i=0;i<P.total;i++){const d=document.createElement('i');if(i<P.total-P.left)d.className='used';d.textContent=i+1;w.appendChild(d)}}
+/* 광패스 */
+let passLeft=7;
+function paintPass(){$('#passLeft').textContent=passLeft;const w=$('#punch');w.innerHTML='';for(let i=0;i<10;i++){const d=document.createElement('i');if(i<10-passLeft)d.className='used';d.textContent=i+1;w.appendChild(d)}}
 paintPass();
-$('#passBtn').onclick=()=>{const P=MYPASS[pk];if(P.left<=0){toast(`${P.kind}을 다 썼어요. 광패스를 다시 사면 이어서 쓸 수 있어요`);return}P.left--;paintPass();openPop('pass')};
-/* 내 주변 광패스 제휴 사우나 */
-function renderNear(){const L=saunas.map((x,i)=>i).filter(i=>SD[i].pass).sort((a,b)=>saunas[a].d-saunas[b].d);
- $('#nearList').innerHTML=L.map(i=>{const x=saunas[i],mine=MYPASS.find(m=>m.i===i);return `<a class="bk-row ps-row" href="#sauna-${i}"><img src="${photoSrc(SD[i].ph[0])}" alt=""><div><small>${x.tl}</small><b>${x.n}</b><span><span class="num">${x.d}km</span> · ${x.closed?'영업 전':'영업 중'} · ${x.close}</span><span class="ps-pr">광패스 ${SD[i].pass[0]} · <span class="num">${SD[i].pass[1]}</span></span></div>${mine?`<span class="bk-tag often">내 광패스 ${mine.left}회</span>`:'<span class="bk-tag want">구매하기 ›</span>'}</a>`}).join('')}
-$('#nearBtn').onclick=()=>{const t=$('#nearTxt');const fb=()=>{t.textContent='역삼동 기준 · 가까운 순';toast('위치 권한이 없어 기본 위치(역삼동) 기준으로 보여드려요')};
- try{if(!navigator.geolocation)return fb();t.textContent='내 위치 확인 중…';navigator.geolocation.getCurrentPosition(()=>{t.textContent='지금 내 위치 기준 · 가까운 순';renderNear();toast('지금 위치 기준으로 다시 정리했어요')},fb,{timeout:6000,maximumAge:60000})}catch(e){fb()}};
-/* 광여권 · 명탕100 (목록 · 수량 · 칭호는 시안용 제안) */
+$('#passBtn').onclick=()=>{if(passLeft<=0){toast('10회를 다 썼어요. 광패스를 다시 사면 이어서 쓸 수 있어요');return}passLeft--;paintPass();openPop('pass')};
+/* 광여권 · 명소100 (목록 · 수량 · 칭호는 시안용 제안) */
 const MT_REG=[['seoul','서울',18],['gg','경기 · 인천',16],['gw','강원',12],['cc','충청',10],['jl','전라',12],['gs','경상',20],['jj','제주',12]];
-const MT_CRIT={old:['노포','30년 넘은 동네 목욕탕','#654233','i-regular'],hot:['온천수','진짜 온천물이 나와요','#01B158','i-thermo'],view:['뷰','오션 · 마운틴 · 시티 뷰','#1F7FB5','i-open'],sig:['시그니처','그 집만의 세신 · 냉탕 · 코스','#FE4D01','i-spark']};
+const MT_CRIT={old:['노포','30년 넘은 동네 사우나','#654233','i-regular'],hot:['온천수','진짜 온천물이 나와요','#01B158','i-thermo'],view:['뷰','오션 · 마운틴 · 시티 뷰','#1F7FB5','i-open'],sig:['시그니처','그 집만의 세신 · 냉수욕 · 코스','#FE4D01','i-spark']};
 const MT={
  seoul:[{i:1,sh:'역삼 24시',c:'sig',why:'야근 끝 24시 · 세신 맛집'},{i:0,sh:'모락',c:'sig',why:'방 안 쿨다운 핀란드식'},{i:4,sh:'숲속 핀란드',c:'view',why:'루프탑 노천 쿨다운'},{i:10,sh:'리버뷰',c:'view',why:'한강이 보이는 노천'},{i:5,sh:'그랜드',c:'sig',why:'조용한 호텔 사우나'}],
- gg:[{n:'수원 · 60년 노포 목욕탕',c:'old',a:{k:'old'}},{n:'인천 · 바닷바람 해수탕',c:'view',a:{k:'cabin',sea:1,roof:'#1F7FB5'}},{n:'가평 · 숲속 노천 사우나',c:'view',a:{k:'cabin',x:'pine',pool:1}}],
- gw:[{n:'속초 · 오션뷰 해수 사우나',c:'view',a:{k:'hotel',sea:1}},{n:'평창 · 눈 덮인 노천탕',c:'view',a:{k:'cabin',snow:1,pool:1,x:'pine'}},{n:'춘천 · 호숫가 핀란드 사우나',c:'sig',a:{k:'cabin',sea:1,x:'pine',roof:'#654233'}}],
- cc:[{n:'아산 · 온천수 대중탕',c:'hot',a:{k:'public',pool:1,roof:'#01B158'}},{n:'대전 · 70년 노포 목욕탕',c:'old',a:{k:'old'}}],
- jl:[{n:'광주 · 세신 명인 동네탕',c:'sig',a:{k:'public'}},{n:'여수 · 밤바다 루프탑 사우나',c:'view',a:{k:'hotel',sea:1,lit:1}}],
- gs:[{n:'부산 · 바다 앞 해수탕',c:'view',a:{k:'public',sea:1,roof:'#1F7FB5'}},{n:'부산 · 온천수 노천탕',c:'hot',a:{k:'jjim',pool:1}},{n:'대구 · 50년 노포 목욕탕',c:'old',a:{k:'old'}}],
- jj:[{n:'서귀포 · 귤밭 사우나',c:'view',a:{k:'cabin',x:'orange',roof:'#FE4D01'}},{n:'제주 · 현무암 냉탕',c:'sig',a:{k:'cabin',x:'palm',sea:1,roof:'#2D3731'}}]};
+ gg:[{n:'수원 · 60년 노포 사우나',c:'old',a:{k:'old'}},{n:'인천 · 바닷바람 해수 사우나',c:'view',a:{k:'cabin',sea:1,roof:'#1F7FB5'}},{n:'가평 · 숲속 노천 사우나',c:'view',a:{k:'cabin',x:'pine',pool:1}}],
+ gw:[{n:'속초 · 오션뷰 해수 사우나',c:'view',a:{k:'hotel',sea:1}},{n:'평창 · 눈 덮인 노천 사우나',c:'view',a:{k:'cabin',snow:1,pool:1,x:'pine'}},{n:'춘천 · 호숫가 핀란드 사우나',c:'sig',a:{k:'cabin',sea:1,x:'pine',roof:'#654233'}}],
+ cc:[{n:'아산 · 온천수 대중 사우나',c:'hot',a:{k:'public',pool:1,roof:'#01B158'}},{n:'대전 · 70년 노포 사우나',c:'old',a:{k:'old'}}],
+ jl:[{n:'광주 · 세신 명인 동네 사우나',c:'sig',a:{k:'public'}},{n:'여수 · 밤바다 루프탑 사우나',c:'view',a:{k:'hotel',sea:1,lit:1}}],
+ gs:[{n:'부산 · 바다 앞 해수 사우나',c:'view',a:{k:'public',sea:1,roof:'#1F7FB5'}},{n:'부산 · 온천수 노천 사우나',c:'hot',a:{k:'jjim',pool:1}},{n:'대구 · 50년 노포 사우나',c:'old',a:{k:'old'}}],
+ jj:[{n:'서귀포 · 귤밭 사우나',c:'view',a:{k:'cabin',x:'orange',roof:'#FE4D01'}},{n:'제주 · 현무암 냉수욕',c:'sig',a:{k:'cabin',x:'palm',sea:1,roof:'#2D3731'}}]};
 const ART={1:{k:'public',lit:1},0:{k:'cabin',lit:1},4:{k:'cabin',x:'pine',pool:1,roof:'#01B158'},10:{k:'hotel',sea:1},5:{k:'hotel',lit:1},2:{k:'cabin',x:'pine',roof:'#8A5A3B'},3:{k:'jjim'}};
 MT.seoul.forEach(m=>m.a=ART[m.i]);
 const TYPE_ART={public:{k:'public'},private:{k:'cabin'},hotel:{k:'hotel'},jjim:{k:'jjim'}};
 const artOf=i=>ART[i]||TYPE_ART[saunas[i].t]||{k:'public'};
-const MT_RANK=[[1,'여권 발급','락키 친구'],[10,'동네광','광란이 아이템'],[30,'원정광','광템샵 쿠폰'],[50,'전국광','한정 타올'],[100,'명탕 정복자','완주 인증서 · 금장 키링 · 광의 전당']];
+const MT_RANK=[[1,'여권 발급','락키 친구'],[10,'동네광','광란이 아이템'],[30,'원정광','광템샵 쿠폰'],[50,'전국광','한정 타올'],[100,'명소 정복자','완주 인증서 · 금장 키링 · 광의 전당']];
 const SHORT={2:'편백 1인',3:'숲결 찜질'};
 let ppReg='seoul';
 const mtOf=i=>MT.seoul.find(x=>x.i===i);
@@ -3426,19 +3377,19 @@ function renderPassport(){if(!$('#ppGrid'))return;
  $('#ppStampN').textContent=vis.length;$('#ppMtN').innerHTML=`${mtN}<span>/100</span>`;
  const cur=MT_RANK.filter(r=>mtN>=r[0]).pop(),nx=MT_RANK.find(r=>mtN<r[0]);
  $('#ppTitle').textContent=cur?cur[1]:'아직 없어요';
- $('#ppNext').innerHTML=nx?`<b>${nx[1]}</b>까지 명탕 <b class="num">${nx[0]-mtN}</b>곳`:'명탕 정복 완료!';
+ $('#ppNext').innerHTML=nx?`<b>${nx[1]}</b>까지 명소 <b class="num">${nx[0]-mtN}</b>곳`:'명소 정복 완료!';
  $('#ppBar').style.width=Math.max(3,mtN)+'%';
  $('#ppLadder').innerHTML=MT_RANK.map(r=>`<li class="${mtN>=r[0]?'on':''}${cur===r?' cur':''}"><span class="num">${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></li>`).join('');
  $('#ppCrit').innerHTML=Object.values(MT_CRIT).map(c=>`<span class="pp-c" style="--cc:${c[2]}"><svg><use href="#${c[3]}"/></svg><b>${c[0]}</b><small>${c[1]}</small></span>`).join('');
  $('#ppTabs').innerHTML=MT_REG.map(([k,l,n])=>`<button class="chip${k===ppReg?' on':''}" data-ppr="${k}">${l}<span class="num">${k==='seoul'?mtN:0}/${n}</span></button>`).join('');
  const R=MT_REG.find(r=>r[0]===ppReg),list=MT[ppReg],got=ppReg==='seoul'?mtN:0;
- $('#ppRinfo').innerHTML=`<b>${R[1]} 명탕 ${R[2]}곳</b><span>${got}곳 도장 · ${R[2]-got}곳 더 모으면 ${R[1]} 완주 배지</span>${ppReg==='seoul'?'':'<em>가상 예시</em>'}`;
+ $('#ppRinfo').innerHTML=`<b>${R[1]} 명소 ${R[2]}곳</b><span>${got}곳 도장 · ${R[2]-got}곳 더 모으면 ${R[1]} 완주 배지</span>${ppReg==='seoul'?'':'<em>가상 예시</em>'}`;
  $('#ppGrid').innerHTML=list.map((m,k)=>{const C=MT_CRIT[m.c],s=m.i!=null?saunas[m.i]:null,v=s&&VISITS[m.i];
   const inner=`<div class="mt-st">${shopTile(m.a,!!v)}</div><span class="mt-c" style="--cc:${C[2]}">${C[0]}</span><b>${s?s.n:m.n}</b><small>${m.why||C[1]}</small>${v?`<em>${v.d} · ${v.via}</em>`:''}`;
   return s?`<a class="mt${v?' got':''}" href="#sauna-${m.i}">${inner}</a>`:`<div class="mt">${inner}</div>`}).join('')+`<div class="mt more"><span class="num">+${R[2]-list.length}</span><small>곳 더 공개 예정</small></div>`;
  $$('#ppTabs [data-ppr]').forEach(b=>b.onclick=()=>{ppReg=b.dataset.ppr;renderPassport()});
- $('#ppMine').innerHTML=vis.map((i,k)=>{const m=mtOf(i),v=VISITS[i],s=saunas[i],col=m?MT_CRIT[m.c][2]:'#026135';return `<a class="pp-mi" href="#sauna-${i}">${shopTile(artOf(i),true)}<b>${s.n}</b><small>${m?`<span class="mt-c" style="--cc:${col}">명탕</span> `:''}${v.via}</small></a>`}).join('');
- const SEA=[{w:'12~2월 · 진행 중',t:'겨울 온천 편',d:'온천수 · 노천탕 명탕 10곳',n:0,on:1},{w:'다음 분기',t:'노포 목욕탕 편',d:'30년 넘은 동네탕 10곳 · 우리 동네 광내기와 함께',n:0},{w:'다음 분기',t:'24시 야근러 편',d:'밤 10시 이후에도 여는 사우나 10곳',n:VISITS[1]?1:0}];
+ $('#ppMine').innerHTML=vis.map((i,k)=>{const m=mtOf(i),v=VISITS[i],s=saunas[i],col=m?MT_CRIT[m.c][2]:'#026135';return `<a class="pp-mi" href="#sauna-${i}">${shopTile(artOf(i),true)}<b>${s.n}</b><small>${m?`<span class="mt-c" style="--cc:${col}">명소</span> `:''}${v.via}</small></a>`}).join('');
+ const SEA=[{w:'12~2월 · 진행 중',t:'겨울 온천 편',d:'온천수 · 노천 사우나 명소 10곳',n:0,on:1},{w:'다음 분기',t:'노포 사우나 편',d:'30년 넘은 동네 사우나 10곳 · 우리 동네 광내기와 함께',n:0},{w:'다음 분기',t:'24시 야근러 편',d:'밤 10시 이후에도 여는 사우나 10곳',n:VISITS[1]?1:0}];
  $('#ppSeason').innerHTML=SEA.map(x=>`<div class="ps${x.on?' on':''}"><small>${x.w}</small><b>${x.t}</b><p>${x.d}</p><div class="gbar"><i style="width:${x.n*10}%"></i></div><span class="num">${x.n} / 10</span></div>`).join('')}
 
 /* attendance */
@@ -3449,19 +3400,18 @@ $('#attendBtn').onclick=doAttend;
 
 /* popups */
 const pops={
- pass:()=>({img:'rocky',sm:'락키 · 광패스 입장',h:'입장 완료! 오늘도 광내러 왔구나',p:`${saunas[MYPASS[pk].i].n} ${MYPASS[pk].kind} 1회 차감 · ${passLeft}회 남았어요`,pill:'방문 인증 +50 XP · 이미 여권 도장을 받은 곳이에요',cta:'다음 명탕 찾아 도장 받기',href:'#map'}),
+ pass:()=>({img:'rocky',sm:'락키 · 광패스 입장',h:'입장 완료! 오늘도 광내러 왔구나',p:`역삼 24시 동네 사우나 10회권 1회 차감 · ${passLeft}회 남았어요`,pill:'방문 인증 +50 XP · 이미 여권 도장을 받은 곳이에요',cta:'다음 명소 찾아 도장 받기',href:'#map'}),
  babal:()=>({img:'babal',sm:'밥알이 · 출석 체크',h:'밥알 하나 쌓였다!',p:'출석 완료, 광란이 경험치 +10',bar:att>=7?86:62,note:'맥반석란 → 반질광란까지',cta:'광란이 보러 가기',href:'#my'}),
  rocky:()=>({img:'rocky',sm:'락키 · 첫 방문',h:'첫광 쿠폰 저장 완료!',p:'오늘 밤 영업 중인 사우나에서 바로 쓸 수 있어요',pill:'방문 인증하면 +50 XP',cta:'내 주변 사우나 찾기',href:'#map'}),
  tari:()=>({img:'tari',sm:'타리 · 쇼핑 추천',h:'장바구니에 담았어요!',p:'첫 구매하면 타리가 친구가 돼요',pill:'짝꿍 효과 · 구매 포인트 추가',cta:'계속 구경하기',href:'#shop'}),
  banau:()=>({img:'banau',sm:'바나우 · 후기',h:'달콤하게 HP 충전 완료!',p:'후기를 남겨줘서 고마워! 다른 사람들의 사우나 고르기에 큰 도움이 돼',pill:'후기 +30 XP · 사진 +20',cta:'내가 다녀온 사우나 보기',href:'#my-visits'}),
  newfriend:f=>({img:f.k,sm:`미션 성공 · ${f.meet}`,h:`${f.n}를 만났어요!`,p:`“${f.q}”`,pill:`짝꿍 효과 · ${f.eff}`,cta:'친구 도감 보기',href:'#my'}),
- egg:()=>({img:'stage1',sm:'WELCOME',h:'날계란 광란이 입양!',p:'앱 출시 후 가입하면 STEP 1부터 시작해요',pill:'입광키트 할인 쿠폰 증정',cta:'좋아요!',href:'#download'}),
+ egg:()=>({img:'stage1',sm:'WELCOME',h:'날계란 광란이 입양!',p:'앱 출시 후 가입하면 STEP 1부터 시작해요',pill:'출시 알림 신청하면 오픈 소식 먼저',cta:'좋아요!',href:'#download'}),
 };
 function openPop(k,arg){const o=pops[k](arg);$('#popup').innerHTML=`<img class="px" src="img/hd/${o.img}.png" alt="">${k==='newfriend'?'<div><span class="lvl" style="display:inline-block;margin-bottom:8px">NEW FRIEND!</span></div>':''}<small>${o.sm}</small><h3>${o.h}</h3><p>${o.p}</p>${o.bar!=null?`<div class="bar"><i style="width:0"></i></div><div class="xpnote">${o.note} <b class="num">${o.bar}%</b></div><div class="game">HP +10</div>`:''}${o.pill?`<span class="pill">${o.pill}</span>`:''}<a class="btn btn-deep" href="${o.href}" id="popCta">${o.cta}</a>`;$('#overlay').classList.add('show');if(o.bar!=null)requestAnimationFrame(()=>requestAnimationFrame(()=>$('#popup .bar i').style.width=o.bar+'%'));$('#popCta').onclick=()=>$('#overlay').classList.remove('show')}
 $$('[data-popup]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openPop(b.dataset.popup)}));
 $('#overlay').onclick=e=>{if(e.target.id==='overlay')$('#overlay').classList.remove('show')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#overlay').classList.remove('show')});
-$('#news').onsubmit=e=>{e.preventDefault();toast('구독 기능은 시안이에요 · 실제로 저장되지 않아요')};
 </script>
 <script>
 /* 픽셀아트 캐릭터 선명하게: 한 칸이 화면 픽셀에 정확히 맞도록 크기를 정수배로 맞춘다 (원본 이미지는 한 칸 = 20px) */
@@ -3497,7 +3447,7 @@ const PRODUCTS={
   desc:'까슬까슬한 그린과 부드러운 크림 때수건 2종을 光 심볼 띠지로 묶었어요. 선물용으로도 좋아요.',
   spec:[['소재','비스코스 레이온 100%'],['크기','15 × 23 cm'],['구성','때수건 2매 (그린 · 크림)'],['사용','물에 적셔 손에 감아 사용']],
   feats:[['i-italy','강약 2종','처음엔 부드러운 크림, 익숙해지면 까슬한 그린으로'],['i-wind','빠른 건조','얇은 직조라 물기가 금방 빠져 위생적이에요'],['i-heart','선물하기 좋게','光 띠지 포장 그대로 건네도 충분해요']],
-  how:[['충분히 불리기','온탕이나 습식 사우나에서 10~15분'],['손에 감기','물에 적셔 손바닥에 감아요'],['결 따라 가볍게','같은 방향으로, 세게 말고 살살'],['헹구고 말리기','미온수로 헹군 뒤 걸어서 말려요']],
+  how:[['충분히 불리기','온수 욕조나 습식 사우나에서 10~15분'],['손에 감기','물에 적셔 손바닥에 감아요'],['결 따라 가볍게','같은 방향으로, 세게 말고 살살'],['헹구고 말리기','미온수로 헹군 뒤 걸어서 말려요']],
   say:'개운함도 장비빨이라구! 처음이면 크림부터 써 봐',rate:4.8,rev:128},
  hood:{name:'머리 수건',cat:'타올',sub:'얼굴까지 덮는 타올 후드',price:7900,img:'img/p_hood.jpg',tag:['','신상'],
   card:'얼굴까지 덮는 타올 후드, 오늘은 나도 양머리',
@@ -3769,7 +3719,7 @@ function renderSauna(i){const s=saunas[i],d=SD[i],rv=RV[i]||[],v=VISITS[i];
    <div class="sdx-thumbs">${d.ph.slice(0,4).map((p,k)=>`<button class="${k?'':'on'}" data-sw="${k}"><img src="${photoSrc(p)}" alt=""></button>`).join('')}</div>
   </div>
   <div class="sdx-info">
-   <div class="sdx-chips">${s.closed?'<span class="c off">영업 전</span>':'<span class="c open">영업 중</span>'}${s.good?'<span class="c spot">✦ 광스팟 배지</span>':''}<span class="c walk">도보 ${walk}분</span>${mtOf(i)?'<span class="c mt">명탕100</span>':''}${v?'<span class="c dj">여권 도장 완료</span>':''}</div>
+   <div class="sdx-chips">${s.closed?'<span class="c off">영업 전</span>':'<span class="c open">영업 중</span>'}${s.good?'<span class="c spot">✦ 광스팟 배지</span>':''}<span class="c walk">도보 ${walk}분</span>${mtOf(i)?'<span class="c mt">명소100</span>':''}${v?'<span class="c dj">여권 도장 완료</span>':''}</div>
    <div class="sdx-title"><h1>${s.n}</h1><button class="sdx-heart${SAVED.has(i)?' on':''}" data-save="${i}" aria-label="찜하기">${SAVED.has(i)?'♥':'♡'}</button></div>
    <div class="sdx-rate"><span class="stars">${stars(Math.round(avg))}</span><b class="num">${avg.toFixed(1)}</b><a href="#" data-jump="sdRv">후기 ${rv.length}개</a></div>
    <dl class="sdx-dl"><dt>운영 시간</dt><dd>${d.hours}</dd><dt>이용 요금</dt><dd>${d.price[0][0]} <b class="num">${d.price[0][1]}</b>${d.price.length>1?` <a href="#" data-jump="sdPrice">외 ${d.price.length-1}개</a>`:''}</dd><dt>주소</dt><dd>${d.addr}</dd></dl>
@@ -3791,7 +3741,7 @@ function renderSauna(i){const s=saunas[i],d=SD[i],rv=RV[i]||[],v=VISITS[i];
   <div class="sdx-left">
    <div class="sdx-card"><h3 class="t">이런 곳이에요</h3><p>${d.about}</p></div>
    <div class="sdx-card" id="sdPrice"><h3 class="t">이용 요금</h3><dl class="sdx-price">${d.price.map(([a,b])=>`<dt>${a}</dt><dd class="num">${b}</dd>`).join('')}</dl>${d.pass?`<p class="note">광패스 ${d.pass[0]} ${d.pass[1]}</p>`:'<p class="note">아직 광패스 제휴 전이에요</p>'}</div>
-   <div class="sdx-card sd-dj ${v?'on':''}">${(()=>{const m=mtOf(i);return v?`${shopTile(artOf(i),true)}<div><b>광여권 도장 완료</b><span>${v.d} 방문 · ${v.via}${m?` · 명탕100 서울 · ${MT_CRIT[m.c][0]}`:''}</span></div>`:`${shopTile(artOf(i),false)}<div><b>${m?'명탕100 · 서울 선정':'아직 여권 도장이 없어요'}</b><span>${m?`${MT_CRIT[m.c][0]} · ${m.why} · 다녀오면 명탕 도장 꾹!`:'처음 다녀오면 광여권에 도장 꾹!'}</span></div>`})()}</div>
+   <div class="sdx-card sd-dj ${v?'on':''}">${(()=>{const m=mtOf(i);return v?`${shopTile(artOf(i),true)}<div><b>광여권 도장 완료</b><span>${v.d} 방문 · ${v.via}${m?` · 명소100 서울 · ${MT_CRIT[m.c][0]}`:''}</span></div>`:`${shopTile(artOf(i),false)}<div><b>${m?'명소100 · 서울 선정':'아직 여권 도장이 없어요'}</b><span>${m?`${MT_CRIT[m.c][0]} · ${m.why} · 다녀오면 명소 도장 꾹!`:'처음 다녀오면 광여권에 도장 꾹!'}</span></div>`})()}</div>
   </div>
   <div class="sdx-right">
    <h3 class="sd-h" id="sdRv" style="margin-top:0">후기 <span class="num">${rv.length}</span></h3>
@@ -3864,18 +3814,16 @@ $('#writeBtn').onclick=()=>{let cat='사담';
 
 /* ===== 마이광 ===== */
 let ORDERS=[{no:'TG261120-4821',d:'11.20',items:[{k:'kit',q:1}],total:23500,st:3,pay:'카카오페이'},{no:'TG261104-1093',d:'11.04',items:[{k:'towel',q:2}],total:14800,st:3,pay:'신용 · 체크카드'}];
-const BASKET={want:[0,2,4,10]};let mtk='mine';
+const BASKET={want:[0,4,10]};let mtk='mine';
 function showMy(t){if(t==='dex'){t='char';setTimeout(()=>{const d=$('#charDex');if(d)scrollTo({top:d.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})},60)}if(!$(`[data-mp="${t}"]`))t='char';$$('.my-panel').forEach(p=>p.classList.toggle('on',p.dataset.mp===t));$$('.my-nav a').forEach(a=>a.classList.toggle('on',a.dataset.mt===t));
  if(t==='course'){renderCourse();renderCourseSaved()}if(t==='diary')renderDiary();if(t==='basket')renderBasket();if(t==='regular')renderRegular();if(t==='attend')paintCal();if(t==='talk')renderMyTalk();if(t==='orders')renderOrders();if(t==='visits')renderVisits();if(t==='dojang')renderPassport();
  if(innerWidth<=1080){const a=$(`.my-nav a[data-mt="${t}"]`);if(a)a.scrollIntoView({inline:'center',block:'nearest'})}}
 const GR=[['날계란','첫 방문 쿠폰 1장'],['미지근란','광템샵 3% 할인'],['노릇란','광템샵 5% 할인 · 생일 쿠폰'],['맥반석란','광템샵 7% 할인 · 제휴 사우나 1,000원 할인'],['반질광란','광템샵 10% 할인 · 광스티벌 우선 신청']];
 $('#gradeTbl').innerHTML=GR.map((g,k)=>`<dt class="${k===3?'cur':''}">${g[0]}${k===3?' <span>지금</span>':''}</dt><dd class="${k===3?'cur':''}">${g[1]}</dd>`).join('');
 function sRow(i,tag){const x=saunas[i];return `<a class="bk-row" href="#sauna-${i}"><img src="${photoSrc(SD[i].ph[0])}" alt=""><div><small>${x.tl}</small><b>${x.n}</b><span><span class="num">★ ${x.s}</span> · ${x.d}km · ${x.closed?'영업 전':'영업 중'}</span></div>${tag}</a>`}
-function renderBasket(){const ids=[...new Set([...BASKET.want,...SAVED])].filter(i=>!REG.some(r=>r.i===i));const nw=ids.filter(i=>!VISITS[i]),bn=ids.filter(i=>VISITS[i]);
+function renderBasket(){const ids=[...new Set([...BASKET.want,...SAVED])].filter(i=>!REG.some(r=>r.i===i));
  $('#bkSum').innerHTML=`<b class="num">${ids.length}</b>곳 찜 · <span>지금 문 연 곳 ${ids.filter(i=>!saunas[i].closed).length}곳</span>`;
- $('#bkNewN').textContent=nw.length;$('#bkBeenN').textContent=bn.length;
- $('#bkNew').innerHTML=nw.length?nw.map(i=>sRow(i,SD[i].pass?'<span class="bk-tag often">광패스 가능</span>':'')).join(''):'<div class="empty p-bubble">안 가 본 찜한 곳이 없어요</div>';
- $('#bkBeen').innerHTML=bn.length?bn.map(i=>sRow(i,`<span class="bk-tag want">${VISITS[i].d} 방문</span>`)).join(''):'<div class="empty p-bubble">아직 가 본 찜한 곳이 없어요</div>'}
+ $('#bkList').innerHTML=ids.length?ids.map(i=>sRow(i,`<span class="bk-tag want">${VISITS[i]?'1번 가 봤어요':'아직 안 가 봤어요'}</span>`)).join(''):'<div class="empty p-bubble">아직 찜한 사우나가 없어요</div>'}
 const REG=[{i:1,n:7,m:3,last:'11.28',pass:7,alarm:true,perk:'10번째 방문에 음료 한 잔'},{i:3,n:4,m:2,last:'11.15',pass:0,alarm:false,perk:'평일 저녁 수건 무료'}];
 const ALMOST=[{i:0,m:1},{i:2,m:1}];
 function renderRegular(){$('#rgList').innerHTML=REG.map((r,k)=>{const x=saunas[r.i];return `<div class="rg-card"><a class="rg-top" href="#sauna-${r.i}"><img src="${photoSrc(SD[r.i].ph[0])}" alt=""><div><small>${x.tl}</small><b>${x.n}</b><span>${x.d}km · ${x.closed?'영업 전':'영업 중'} · 마지막 방문 ${r.last}</span></div><span class="rg-badge"><svg><use href="#i-regular"/></svg>단골</span></a>
@@ -3890,7 +3838,8 @@ function paintCal(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),last=new
  let h='';for(let k=0;k<first;k++)h+='<span></span>';for(let d=1;d<=last;d++){const td=d===t.getDate();h+=`<span class="${done.has(d)?'ok':''}${td?' today':''}${d>t.getDate()?' fut':''}">${done.has(d)?'<i>✓</i>':''}<em>${d}</em></span>`}$('#calDays').innerHTML=h;
  $('#streakN').textContent=att+'일';$('#streakTxt').textContent=att>=7?'7일 연속 달성! 밥알이를 만났어요':`${7-att}일만 더 오면 밥알이!`;$('#myAttendBtn').textContent=attToday?'오늘 출석 완료 ✓':'오늘 출석하기 · +10P';$('#myAttendBtn').disabled=attToday}
 $('#myAttendBtn').onclick=()=>doAttend();
-$('#passHist').innerHTML=[['11.28','역삼 24시 동네 사우나','1회 차감'],['11.21','역삼 24시 동네 사우나','1회 차감'],['11.15','숲결 찜질 스파','1회 차감'],['11.08','숲결 찜질 스파','10회권 구매 · 135,000원'],['11.02','역삼 24시 동네 사우나','10회권 구매 · 99,000원']].map(h=>`<li><span class="num">${h[0]}</span><b>${h[1]}</b><small>${h[2]}</small></li>`).join('');
+$('#passHist').innerHTML=[['11.28','역삼 24시 동네 사우나','1회 차감'],['11.21','역삼 24시 동네 사우나','1회 차감'],['11.15','숲결 찜질 스파','1회권 사용'],['11.02','역삼 24시 동네 사우나','10회권 구매 · 99,000원']].map(h=>`<li><span class="num">${h[0]}</span><b>${h[1]}</b><small>${h[2]}</small></li>`).join('');
+$('#passShops').innerHTML=saunas.map((x,i)=>SD[i].pass?`<a href="#sauna-${i}"><b>${x.n}</b><span>${SD[i].pass[0]} · ${SD[i].pass[1]}</span></a>`:'').join('');
 function renderMyTalk(){const L=mtk==='mine'?POSTS.filter(p=>p.u.startsWith('나')):POSTS.filter(p=>p.lk);$$('[data-mtk]').forEach(b=>b.classList.toggle('on',b.dataset.mtk===mtk));
  $('#myTalk').innerHTML=L.length?L.map(p=>`<article class="post"><div class="who"><span class="tag ${CT[p.c]}">${p.c}</span>${esc(p.u)} · ${p.w}</div><h4>${esc(p.h)}</h4><p>${esc(p.b)}</p><div class="acts"><span>${p.lk?'♥':'♡'} 좋아요 ${p.l}</span><span>댓글 ${p.m}</span></div></article>`).join(''):`<div class="empty p-bubble">${mtk==='mine'?'아직 쓴 글이 없어요':'아직 좋아요한 글이 없어요'}<br><a class="btn btn-deep" href="#talk" style="margin-top:12px;height:44px">광톡 가기</a></div>`}
 $$('[data-mtk]').forEach(b=>b.onclick=()=>{mtk=b.dataset.mtk;renderMyTalk()});
@@ -4090,7 +4039,6 @@ function route(){let r=(location.hash||'#home').slice(1),pid=null;
  window.scrollTo(0,0);if(anc){setTimeout(()=>{const el=document.getElementById(anc);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-84,behavior:'smooth'})},80)}
  if(r==='home'&&typeof go==='function'){requestAnimationFrame(()=>go(cur||0))}}
 window.addEventListener('hashchange',route);route();
-renderNear();
 </script>
 <style>
 /* 카카오 지도 (실제 지도) — 불러오기에 성공하면 그림 지도를 대신해요 */
