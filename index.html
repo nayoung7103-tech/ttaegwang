@@ -3547,6 +3547,13 @@ function initKakao(){
     /* --- 내 위치 --- */
     const inSeoul=(a,b)=>a>37.41&&a<37.72&&b>126.76&&b<127.19;
     let meOv=null;
+    /* 지도 크기가 바뀌어도(페이지 전환·창 크기 변경) 중심이 밀리지 않게:
+       사용자가 지도를 직접 움직이기 전까지는 want(서울 중심 또는 내 위치)를 계속 중심으로 유지 */
+    let want=SEOUL;
+    const recenter=()=>{if(!mb.clientWidth)return;const c=want||map.getCenter();map.relayout();map.setCenter(c)};
+    K.event.addListener(map,'dragstart',()=>{want=null});
+    K.event.addListener(map,'zoom_changed',()=>{want=null});
+    new ResizeObserver(recenter).observe(mb);
     const locBtn=document.createElement('button');locBtn.className='map-loc';locBtn.type='button';locBtn.setAttribute('aria-label','내 위치로 이동');
     locBtn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#026135" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>내 위치</span>';
     mb.appendChild(locBtn);
@@ -3559,9 +3566,10 @@ function initKakao(){
         if(meOv)meOv.setMap(null);
         const d=document.createElement('div');d.className='me me-real';d.title='내 위치';
         meOv=new K.CustomOverlay({map,position:here,content:d,xAnchor:.5,yAnchor:.5,zIndex:5});
-        if(inSeoul(a,b)){map.setLevel(5);map.setCenter(here)}
-        else{map.setCenter(here);map.setLevel(7);if(ask)toast('지금은 서울 사우나만 보여드려요')}
-      },()=>{locBtn.classList.remove('busy');if(ask)toast('위치 권한을 허용하면 내 주변 사우나를 보여드려요');map.setCenter(SEOUL);map.setLevel(9)},
+        if(inSeoul(a,b)){map.setLevel(5)}
+        else{map.setLevel(7);if(ask)toast('지금은 서울 사우나만 보여드려요')}
+        want=here;recenter();
+      },()=>{locBtn.classList.remove('busy');if(ask)toast('위치 권한을 허용하면 내 주변 사우나를 보여드려요');map.setLevel(9);want=SEOUL;recenter()},
       {enableHighAccuracy:false,timeout:8000,maximumAge:300000});
     };
     locBtn.onclick=()=>goMe(true);
@@ -3569,12 +3577,15 @@ function initKakao(){
     /* --- 서울 전체 사우나 (saunas.json) --- */
     const pinImg=new K.MarkerImage('data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="38" viewBox="0 0 30 38"><path d="M15 37C15 37 2 22.5 2 14a13 13 0 0 1 26 0c0 8.5-13 23-13 23z" fill="#026135" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="14" r="5" fill="#FE4D01"/></svg>'),new K.Size(30,38),{offset:new K.Point(15,37)});
     const card=document.createElement('div');card.className='rs-card';card.hidden=true;mb.appendChild(card);
+    /* 실제 사우나 정보 카드가 열려 있는 동안엔 아래 예시 카드(mapSel)를 가려서 겹치지 않게 */
+    const selBox=document.getElementById('mapSel');
+    const hideCard=()=>{card.hidden=true;if(selBox)selBox.style.visibility=''};
     const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const showCard=r=>{const[,n,ty,gu,ad,tel,la,ln]=r,en=encodeURIComponent(n);
       card.innerHTML=`<button class="rs-x" type="button" aria-label="닫기">×</button><small>${esc(ty)} · ${esc(gu)}</small><b>${esc(n)}</b><p>${esc(ad)}</p>${tel?`<a class="rs-tel" href="tel:${esc(tel.replace(/[^0-9]/g,''))}">${esc(tel)}</a>`:''}<div class="rs-act"><a href="https://map.kakao.com/link/map/${en},${la},${ln}" target="_blank" rel="noopener">카카오맵에서 보기</a><a href="https://map.kakao.com/link/to/${en},${la},${ln}" target="_blank" rel="noopener">길찾기</a></div>`;
-      card.hidden=false;card.querySelector('.rs-x').onclick=()=>{card.hidden=true}};
+      card.hidden=false;if(selBox)selBox.style.visibility='hidden';card.querySelector('.rs-x').onclick=hideCard};
     fetch('saunas.json').then(r=>r.json()).then(rows=>{
-      const markers=rows.map(r=>{const m=new K.Marker({position:LL_(r[6],r[7]),image:pinImg,title:r[1]});K.event.addListener(m,'click',()=>{showCard(r);map.panTo(m.getPosition())});return m});
+      const markers=rows.map(r=>{const m=new K.Marker({position:LL_(r[6],r[7]),image:pinImg,title:r[1]});K.event.addListener(m,'click',()=>{showCard(r);want=null;map.panTo(m.getPosition())});return m});
       const cl=new K.MarkerClusterer({map,averageCenter:true,minLevel:6,gridSize:60,calculator:[10,30,60],
         styles:[{width:'38px',height:'38px',background:'rgba(2,97,53,.88)',border:'3px solid #fff',borderRadius:'50%',color:'#fff',textAlign:'center',fontWeight:'700',lineHeight:'32px',fontSize:'13px'},
                 {width:'46px',height:'46px',background:'rgba(2,97,53,.9)',border:'3px solid #fff',borderRadius:'50%',color:'#fff',textAlign:'center',fontWeight:'700',lineHeight:'40px',fontSize:'14px'},
@@ -3588,17 +3599,17 @@ function initKakao(){
     if(zb[1])zb[1].onclick=()=>map.setLevel(map.getLevel()+1,{animate:true});
     let ovs=[],fitted=false,lastSel=null;
     const sync=()=>{
-      map.relayout();
+      recenter();
       ovs.forEach(o=>o.setMap(null));ovs=[];
       const shown=[];
       saunas.forEach((s,i)=>{if(!match(s))return;shown.push(i);
         const p=document.createElement('button');p.className='pin'+(i===sel?' on':'');p.dataset.i=i;
         p.setAttribute('aria-label',s.n+' '+s.p+'원');p.innerHTML=`${pinSvg(i===sel,i===sel?44:32)}<span class="lbl">${s.p}원</span>`;
-        p.onclick=()=>{sel=i;renderMap()};
+        p.onclick=()=>{hideCard();sel=i;renderMap()};
         ovs.push(new K.CustomOverlay({map,position:LL_(s.lat,s.lng),content:p,xAnchor:.5,yAnchor:1,zIndex:i===sel?3:2,clickable:true}))});
       if(!mb.clientWidth)return;
       if(!fitted){fitted=true;lastSel=sel;return}
-      if(sel!==lastSel&&saunas[sel]){map.panTo(LL_(saunas[sel].lat,saunas[sel].lng));lastSel=sel}
+      if(sel!==lastSel&&saunas[sel]){want=null;map.panTo(LL_(saunas[sel].lat,saunas[sel].lng));lastSel=sel}
     };
     /* 목록 카드에 마우스를 올리면 지도 핀도 같이 강조 */
     const hover=()=>{
