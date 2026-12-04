@@ -3531,9 +3531,9 @@ window.addEventListener('hashchange',route);route();
 .rl-search input{flex:1;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:14px;background:#fff}
 .rl-search input:focus{outline:none;border-color:var(--deep)}
 .rl-search .btn{height:44px;padding:0 18px;font-size:14px;box-shadow:none}
-.sc.rl{grid-template-columns:96px 1fr;cursor:pointer}
-.sc.rl .rl-ph{min-height:96px;display:grid;place-items:center}
-.sc.rl .rl-ph svg{width:46px;height:46px}
+.sc.rl{cursor:pointer}
+.rl-th{overflow:hidden;padding:0}
+.rl-th img{width:100%;height:100%;object-fit:cover;display:block}
 .sc.rl h4{font-size:17px}
 .sc.rl .rl-ad{font-size:13px;color:var(--char2);line-height:1.5;margin:0}
 .rl-act{display:flex;gap:6px;flex-wrap:wrap}
@@ -3553,7 +3553,6 @@ window.addEventListener('hashchange',route);route();
 .rl-near span{color:var(--char2);font-size:13px;white-space:nowrap}
 .soon{display:inline-block;font-size:11px;font-weight:700;background:var(--yellow);color:#654233;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle}
 .rs-card .rs-act a:first-child::after{content:" ↗";font-weight:400}
-@media (max-width:640px){.sc.rl{grid-template-columns:72px 1fr}.sc.rl .rl-ph{min-height:72px}.sc.rl .rl-ph svg{width:36px;height:36px}}
 </style>
 <script>
 /* ===== 실제 사우나 데이터 (saunas.json = 서울시 목욕장업 인허가 정보) =====
@@ -3563,6 +3562,9 @@ window.addEventListener('hashchange',route);route();
 window.RS=window.RS||{};
 const escH=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RIC={'대중 사우나':'cold','대중 사우나 + 찜질':'wet','찜질방':'jjim','한증막':'dry','기타':'open'};
+/* 유형별 일러스트 — 이전 시안 사우나 사진(img/sauna)과 같은 짝: 대중=라커, 찜질 스파=습식, 찜질방=휴게실, 한증막=건식 */
+const RPH={'대중 사우나':'locker','대중 사우나 + 찜질':'wet','찜질방':'lounge','한증막':'dry','기타':'cold'};
+const rph=x=>`img/sauna/${RPH[x.ty]||'cold'}.svg`;
 const RL={ref:{lat:ME[0],lng:ME[1],label:'서울 강남구 역삼동',mine:false},rows:[],q:'',limit:20};
 const normQ=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
 function rlDist(){RL.rows.forEach(x=>{x.d=Math.round(kmTo([RL.ref.lat,RL.ref.lng],[x.lat,x.lng])*10)/10})}
@@ -3583,7 +3585,7 @@ renderMap=function(){
   $('#rCnt').textContent=shown.length;$('#fCnt').textContent=shown.length;
   if(!shown.length){list.innerHTML=`<div class="empty p-bubble">${RL.q?`'${escH(RL.q)}'에 맞는 사우나를 찾지 못했어요.`:'이 근처에는 조건에 맞는 사우나가 없어요.'} 거리를 늘리거나 필터를 풀어 볼까요?<br><button class="btn btn-line" style="margin-top:12px;height:42px" onclick="resetF()">필터 초기화</button></div>`;return}
   const from=RL.ref.mine?'내 위치에서 ':'';
-  list.innerHTML=shown.slice(0,RL.limit).map(x=>`<div class="sc rl" data-id="${escH(x.id)}" role="button" tabindex="0"><div class="sc-ph rl-ph p-tile"><svg><use href="#i-${RIC[x.ty]||'open'}"/></svg></div><div class="sc-body"><div class="sc-top"><span class="sc-type">${escH(x.ty)} · ${escH(x.gu)}</span></div><h4>${escH(x.n)}</h4><div class="sc-meta"><span class="num">${from}${x.d}km</span></div><p class="rl-ad">${escH(x.ad)}</p><div class="sc-bot"><div class="rl-act">${rlLinks(x)}</div></div></div></div>`).join('')
+  list.innerHTML=shown.slice(0,RL.limit).map(x=>`<div class="sc rl" data-id="${escH(x.id)}" role="button" tabindex="0"><div class="sc-ph"><img src="${rph(x)}" alt="" loading="lazy"></div><div class="sc-body"><div class="sc-top"><span class="sc-type">${escH(x.ty)} · ${escH(x.gu)}</span></div><h4>${escH(x.n)}</h4><div class="sc-meta"><span class="num">${from}${x.d}km</span></div><p class="rl-ad">${escH(x.ad)}</p><div class="sc-bot"><div class="rl-act">${rlLinks(x)}</div></div></div></div>`).join('')
     +(shown.length>RL.limit?`<button class="btn btn-line rl-more" type="button">${Math.min(20,shown.length-RL.limit)}곳 더 보기 <small>(남은 ${shown.length-RL.limit}곳)</small></button>`:'')
     +'<p class="rl-src">출처: 서울시 목욕장업 인허가 정보</p>';
   list.querySelectorAll('.sc.rl').forEach(c=>{const go=()=>rlFocus(c.dataset.id);c.onclick=e=>{if(!e.target.closest('a'))go()};c.onkeydown=e=>{if(e.key==='Enter')go()}});
@@ -3614,7 +3616,7 @@ $('#rlMe').onclick=()=>{if(RS.me)RS.me();else toast('지도를 불러온 뒤 다
 /* 홈 화면 '가까운 사우나' 3곳 */
 function renderHomeReal(){const box=$('#hmList');if(!box||!RL.rows.length)return;
   const near=[...RL.rows].sort((a,b)=>a.d-b.d).slice(0,3);
-  box.innerHTML=near.map(x=>`<a class="hm-row" href="#s-${encodeURIComponent(x.id)}"><div class="thumb p-tile"><svg><use href="#i-${RIC[x.ty]||'open'}"/></svg></div><div class="hm-info"><b>${escH(x.n)}</b><div class="hm-tags"><span class="tag">${escH(x.ty)}</span><span class="tag">${escH(x.gu)}</span></div><small><span class="num">${RL.ref.mine?'내 위치에서 ':''}${x.d}km</span> · ${escH(x.ad.split(',')[0])}</small></div></a>`).join('');
+  box.innerHTML=near.map(x=>`<a class="hm-row" href="#s-${encodeURIComponent(x.id)}"><div class="thumb rl-th"><img src="${rph(x)}" alt=""></div><div class="hm-info"><b>${escH(x.n)}</b><div class="hm-tags"><span class="tag">${escH(x.ty)}</span><span class="tag">${escH(x.gu)}</span></div><small><span class="num">${RL.ref.mine?'내 위치에서 ':''}${x.d}km</span> · ${escH(x.ad.split(',')[0])}</small></div></a>`).join('');
   if(RS.drawHome)RS.drawHome(near,RL.ref)}
 /* 실제 사우나 상세 (#s-인허가번호) — 이전 시안 상세 화면 구성을 따르고, 없는 정보는 '준비 중'으로 표시 */
 const SOON='<span class="rl-soon">정보 준비 중</span>';
@@ -3629,8 +3631,9 @@ window.renderRealSauna=function(id){const box=$('#sd');if(!box)return;
  <div class="crumb"><a href="#map">광맵</a> › 서울 ${escH(x.gu)} › <b>${escH(x.n)}</b></div>
  <div class="sdx-top">
   <div class="sdx-gal">
-   <div class="sdx-main rl-mini p-tile" id="rlMini"><svg class="rl-mini-ic"><use href="#i-${RIC[x.ty]||'open'}"/></svg><span class="sdx-badge">${escH(x.ty)}</span></div>
-   <p class="note" style="margin-top:8px">매장 사진은 준비 중이에요. 지도는 실제 위치예요.</p>
+   <div class="sdx-main"><img src="${rph(x)}" alt="${escH(x.ty)} 일러스트"><span class="sdx-badge">${escH(x.ty)}</span></div>
+   <p class="note" style="margin-top:8px">유형별 일러스트예요. 매장 사진은 준비 중이에요.</p>
+   <div class="sdx-main rl-mini p-tile" id="rlMini" style="aspect-ratio:16/9;margin-top:12px"><svg class="rl-mini-ic"><use href="#i-pin"/></svg></div>
   </div>
   <div class="sdx-info">
    <div class="sdx-chips"><span class="c spot">✦ 광스팟 배지 · 예정</span><span class="c walk">${escH(from)} ${x.d}km · 도보 약 ${walk}분</span></div>
