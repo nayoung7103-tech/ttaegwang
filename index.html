@@ -1972,7 +1972,7 @@ a.mt:hover{border-color:var(--deep)}
   <symbol id="i-passport" viewBox="0 0 48 48"><g fill="none" stroke="#654233" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="28" height="38" rx="4"/><path d="M16 36h16"/></g><g fill="none" stroke="#FE4D01" stroke-width="2.2" stroke-linecap="round"><circle cx="24" cy="21" r="8"/><path d="M21 22c-1.2-1.2 1.2-2.4 0-4M24 22c-1.2-1.2 1.2-2.4 0-4M27 22c-1.2-1.2 1.2-2.4 0-4"/></g></symbol>
  </defs>
 </svg>
-<div class="topbar"><b class="tb-beta">BETA</b> 때광 오픈 준비 중 · 매장 정보는 예시예요 <button class="tb-link" data-launch="topbar">출시 알림 신청하면 오픈 소식을 가장 먼저 보내 드려요 ›</button></div>
+<div class="topbar"><b class="tb-beta">BETA</b> 때광 오픈 준비 중 · 광맵 사우나 위치·연락처는 실제 정보, 가격·후기는 예시예요 <button class="tb-link" data-launch="topbar">출시 알림 신청하면 오픈 소식을 가장 먼저 보내 드려요 ›</button></div>
 
 <header>
   <div class="wrap nav">
@@ -2005,10 +2005,10 @@ a.mt:hover{border-color:var(--deep)}
           <div class="slide s1">
             <div class="hash">#퇴근하고광내고</div>
             <h1>오늘 어디서<br><em>광</em>낼까?</h1>
-            <p>퇴근길 10분 안, 지금 열려 있는 사우나를 찾아드려요.</p>
+            <p>퇴근길 10분 안, 가까운 사우나를 찾아드려요.</p>
             <form class="search" id="heroSearch">
-              <input type="text" placeholder="동네, 역 이름으로 찾기 (예: 역삼역)" aria-label="사우나 검색">
-              <button class="btn btn-deep" type="submit">내 주변 찾기</button>
+              <input type="text" placeholder="사우나 이름, 동네, 역 이름 (예: 역삼역)" aria-label="사우나 검색">
+              <button class="btn btn-deep" type="submit">사우나 찾기</button>
             </form>
             <img class="char px" src="img/hd/gwangran.png" alt="양머리를 쓴 맥반석 계란 캐릭터 광란이">
           </div>
@@ -2055,7 +2055,7 @@ a.mt:hover{border-color:var(--deep)}
 <section class="home-map">
   <div class="wrap">
     <a class="course-link home" href="#my-course"><img class="px" src="img/hd/ppodeuk.png" alt=""><span><b>오늘 몸 상태는 어때요?</b> 녹초 · 뻐근 · 꿀잠… 내 상태에 맞는 광코스를 추천받아요</span><i>광코스 받기 ›</i></a>
-    <div class="hm-head"><h2 class="t">지금 영업 중인 가까운 사우나</h2><a href="#map">광맵 전체 보기 ›</a></div>
+    <div class="hm-head"><h2 class="t">가까운 사우나</h2><a href="#map">광맵 전체 보기 ›</a></div>
     <div class="hm-grid">
       <a class="hm-map mapbg" href="#map" aria-label="광맵 크게 보기"><div class="map-svg"></div><div class="map-lbls"></div><div id="hmPins"></div><div class="me"></div><span class="map-pill"><svg><use href="#i-map"/></svg>광맵 크게 보기</span></a>
       <div class="hm-list" id="hmList"></div>
@@ -2089,36 +2089,38 @@ a.mt:hover{border-color:var(--deep)}
 <section id="map" style="background:#fff">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow">Sauna Finder · 광맵</div><h2>지금 영업 중인<br>가까운 사우나</h2></div>
-      <p>홈 → 광맵 → 상세, 3탭이면 오늘 갈 곳이 정해져요. '지금 영업중' 필터는 기본으로 켜져 있어요.</p>
+      <div><div class="eyebrow">Sauna Finder · 광맵</div><h2>내 주변<br>가까운 사우나</h2></div>
+      <p>서울시 목욕장업 인허가 정보에 등록된 사우나를 내 위치에서 가까운 순으로 보여드려요. 가격 · 별점 · 영업시간은 준비 중이에요.</p>
     </div>
     <a class="course-link" href="#my-course"><img class="px" src="img/hd/ppodeuk.png" alt=""><span><b>어디 갈지 고민돼요?</b> 오늘 내 상태로 광코스 추천받기</span><i>›</i></a>
-    <div class="loc"><svg><use href="#i-pin"/></svg><span>현재 위치</span><b>서울 강남구 역삼동</b><button data-toast="위치 변경은 앱에서 할 수 있어요 (시안)">위치 변경</button><span class="dot" style="margin-left:10px"></span><span>지금 영업중</span></div>
+    <div class="loc"><svg><use href="#i-pin"/></svg><span>기준 위치</span><b id="rlRef">서울 강남구 역삼동</b><button type="button" id="rlMe">내 위치로</button></div>
     <div class="map-wrap">
       <aside class="fpanel" id="fpanel">
         <div class="fp-head"><b>필터</b><button id="fReset">초기화</button><button class="fp-x" id="fClose" aria-label="필터 닫기">×</button></div>
-        <div class="fp-sec"><b>사우나 유형</b><div class="fp-chips" data-fk="type"><button data-v="public">대중 사우나</button><button data-v="private">프라이빗 사우나</button><button data-v="hotel">호텔 사우나</button><button data-v="jjim">찜질방</button></div></div>
-        <div class="fp-sec"><b>가격 <small>(1회 이용 기준)</small></b>
+        <div class="fp-sec"><b>사우나 유형</b><div class="fp-chips" data-fk="type"><button data-v="대중 사우나">대중 사우나</button><button data-v="대중 사우나 + 찜질">사우나 + 찜질</button><button data-v="찜질방">찜질방</button><button data-v="한증막">한증막</button><button data-v="기타">기타</button></div></div>
+        <div class="fp-sec" hidden><b>가격 <small>(1회 이용 기준)</small></b>
           <input type="range" id="fMax" min="10000" max="60000" step="5000" value="60000" aria-label="최대 가격">
           <div class="fp-range"><span>0원</span><b id="fMaxTxt">전체</b></div>
           <div class="fp-chips" data-fk="price"><button data-v="0-10000">1만원 이하</button><button data-v="10000-20000">1~2만원</button><button data-v="20000-30000">2~3만원</button><button data-v="30000-999999">3만원 이상</button></div></div>
-        <div class="fp-sec"><b>별점</b><div class="fp-radio" data-fk="rate"><button data-v="4.5"><i></i><span class="st">★</span> 4.5 +</button><button data-v="4"><i></i><span class="st">★</span> 4.0 +</button><button data-v="3.5"><i></i><span class="st">★</span> 3.5 +</button><button data-v="0" class="on"><i></i>전체</button></div></div>
-        <div class="fp-sec"><b>광스팟 배지</b><label class="ck"><input type="checkbox" id="fSpot"><i></i><span>광스팟 배지 사우나만 보기</span></label><small class="fp-note">리뷰 · 찜 · 별점 · 안전 기준을 통과한 곳</small></div>
-        <div class="fp-sec"><b>영업 시간</b>
+        <div class="fp-sec" hidden><b>별점</b><div class="fp-radio" data-fk="rate"><button data-v="4.5"><i></i><span class="st">★</span> 4.5 +</button><button data-v="4"><i></i><span class="st">★</span> 4.0 +</button><button data-v="3.5"><i></i><span class="st">★</span> 3.5 +</button><button data-v="0" class="on"><i></i>전체</button></div></div>
+        <div class="fp-sec"><b>광스팟 배지 <span class="soon">예정</span></b><label class="ck" style="opacity:.5;pointer-events:none"><input type="checkbox" id="fSpot" disabled><i></i><span>광스팟 배지 사우나만 보기</span></label><small class="fp-note">리뷰 · 찜 · 별점 · 안전 기준을 통과한 곳에 줄 예정이에요. 정식 오픈 때 열려요.</small></div>
+        <div class="fp-sec" hidden><b>영업 시간</b>
           <label class="fp-toggle"><span>현재 영업중만 보기</span><input type="checkbox" id="fOpen" checked><i></i></label>
           <label class="ck"><input type="checkbox" id="f24"><i></i><span>24시간 영업</span></label>
           <label class="ck"><input type="checkbox" id="fLate"><i></i><span>밤 10시 이후 영업</span></label></div>
-        <div class="fp-sec"><b>거리</b><div class="fp-seg" data-fk="dist"><button data-v="1">1km</button><button data-v="3">3km</button><button data-v="5">5km</button><button data-v="10" class="on">10km</button></div></div>
-        <div class="fp-sec"><b>시설 <small>모두 있는 곳</small></b><div class="fp-chips" data-fk="fac"><button data-v="쿨다운">쿨다운</button><button data-v="건식 사우나">건식 사우나</button><button data-v="습식 사우나">습식 사우나</button><button data-v="노천">노천</button><button data-v="찜질방">찜질방</button><button data-v="수면실">수면실</button><button data-v="세신">세신</button><button data-v="주차">주차</button><button data-v="파우더룸">파우더룸</button></div></div>
-        <div class="fp-sec"><b>이용 대상</b><div class="fp-chips" data-fk="who"><button data-v="남성">남성</button><button data-v="여성">여성</button><button data-v="1인 전용">1인 전용</button><button data-v="커플 · 친구">커플 · 친구</button><button data-v="가족">가족</button></div></div>
+        <div class="fp-sec"><b>거리 <small>기준 위치에서</small></b><div class="fp-seg" data-fk="dist"><button data-v="1">1km</button><button data-v="3">3km</button><button data-v="5">5km</button><button data-v="10" class="on">10km</button></div></div>
+        <p class="fp-note" style="margin:4px 0 12px">가격 · 별점 · 영업시간 · 시설 필터는 정보가 모이면 열어드릴게요.</p>
+        <div class="fp-sec" hidden><b>시설 <small>모두 있는 곳</small></b><div class="fp-chips" data-fk="fac"><button data-v="쿨다운">쿨다운</button><button data-v="건식 사우나">건식 사우나</button><button data-v="습식 사우나">습식 사우나</button><button data-v="노천">노천</button><button data-v="찜질방">찜질방</button><button data-v="수면실">수면실</button><button data-v="세신">세신</button><button data-v="주차">주차</button><button data-v="파우더룸">파우더룸</button></div></div>
+        <div class="fp-sec" hidden><b>이용 대상</b><div class="fp-chips" data-fk="who"><button data-v="남성">남성</button><button data-v="여성">여성</button><button data-v="1인 전용">1인 전용</button><button data-v="커플 · 친구">커플 · 친구</button><button data-v="가족">가족</button></div></div>
         <button class="btn btn-deep fp-go" id="fGo">사우나 <span id="fCnt">0</span>곳 보기</button>
       </aside>
       <div class="map-list">
-        <div class="ml-head"><b>검색 결과 <span id="rCnt">0</span>곳</b><div class="ml-r"><button class="btn btn-line fp-open" id="fOpenBtn">필터 <span id="fBadge"></span></button><select id="fSort" aria-label="정렬"><option value="d">가까운 순</option><option value="s">별점 높은 순</option><option value="p">가격 낮은 순</option><option value="c">후기 많은 순</option></select></div></div>
+        <div class="ml-head"><b>검색 결과 <span id="rCnt">0</span>곳</b><div class="ml-r"><button class="btn btn-line fp-open" id="fOpenBtn">필터 <span id="fBadge"></span></button><select id="fSort" aria-label="정렬"><option value="d">가까운 순</option><option value="n">이름 순</option></select></div></div>
+        <form class="rl-search" id="rlSearch"><input type="search" placeholder="사우나 이름, 동네, 역 이름 (예: 신촌역)" aria-label="사우나 검색"><button class="btn btn-deep" type="submit">검색</button></form>
         <div class="active-f" id="activeF"></div>
         <div class="list" id="list"></div>
         <div class="map-rocky"><img class="px" src="img/hd/rocky.png" alt="락커키 캐릭터 락키"><div style="font-size:14px"><b>광패스로 입장하면 방문 인증 +50 XP!</b><br>처음 가는 사우나라면 광여권 도장도 꾹. 첫 방문 인증 땐 락키가 친구가 돼요.</div></div>
-        <p class="note" style="margin-top:12px">* 매장명 · 가격 · 별점 · 매장 위치는 시안용 예시예요. 지도는 카카오맵이고, 길찾기는 카카오맵 · 구글 지도로 연결돼요.</p>
+        <p class="note" style="margin-top:12px">* 사우나 이름 · 유형 · 주소 · 전화번호 · 위치는 서울시 목욕장업 인허가 정보(공공데이터)예요. 영업 여부와 최신 정보는 방문 전에 매장에 확인해 주세요. 지도와 길찾기는 카카오맵으로 연결돼요.</p>
       </div>
       <div class="map-col">
       <div class="mapbox mapbg" id="mapbox">
@@ -2340,7 +2342,7 @@ a.mt:hover{border-color:var(--deep)}
     <p class="note">권역 하나를 다 모으면 권역 완주 배지도 받아요 · 100곳을 다 모으면 '광의 전당'에 이름이 올라가요</p>
   </div>
 </div>
-<div class="pp-crit"><b>명소100은 이렇게 골라요</b><span class="note">광스팟 배지를 받은 곳 중에서, 아래 기준 하나 이상</span><div id="ppCrit"></div></div>
+<div class="pp-crit"><b>명소100은 이렇게 골라요</b><span class="note">광스팟 배지(예정)를 받은 곳 중에서, 아래 기준 하나 이상</span><div id="ppCrit"></div></div>
 <div class="pp-book">
   <div class="pp-bh"><b>권역별 명소</b><div class="pp-tabs" id="ppTabs"></div></div>
   <div class="pp-rinfo" id="ppRinfo"></div>
@@ -3479,9 +3481,10 @@ window.addEventListener('DOMContentLoaded',renderCourse);
 
 const ROUTES=['home','map','shop','magazine','talk','my','event','story','download','checkout'];
 function route(){let r=(location.hash||'#home').slice(1),pid=null;
- let sid=null,myTab=null;if(r==='course'){r='my';myTab='course'}if(r.startsWith('my-')){myTab=r.slice(3);r='my'}let anc=null;if(r.startsWith('story-')){anc=r;r='story'}if(r.startsWith('sauna-')&&saunas[+r.slice(6)]){sid=+r.slice(6);r='sauna'}else if(r.startsWith('item-')&&PRODUCTS[r.slice(5)]){pid=r.slice(5);r='item'}else if(!ROUTES.includes(r))r='home';
+ let sid=null,myTab=null;if(r==='course'){r='my';myTab='course'}if(r.startsWith('my-')){myTab=r.slice(3);r='my'}let anc=null;if(r.startsWith('story-')){anc=r;r='story'}let rid=null;if(r.startsWith('s-')){rid=decodeURIComponent(r.slice(2));r='sauna'}else if(r.startsWith('sauna-')&&saunas[+r.slice(6)]){sid=+r.slice(6);r='sauna'}else if(r.startsWith('item-')&&PRODUCTS[r.slice(5)]){pid=r.slice(5);r='item'}else if(!ROUTES.includes(r))r='home';
  if(pid)renderDetail(pid);
  if(sid!==null)renderSauna(sid);
+ if(rid&&window.renderRealSauna)renderRealSauna(rid);
  if(r==='my')showMy(myTab||'char');
  if(r==='checkout'){coStep='order';if(!coKeepSel)coSel=new Set(Object.keys(cart));coKeepSel=false;renderCheckout()}
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.dataset.page===r));
@@ -3522,6 +3525,148 @@ window.addEventListener('hashchange',route);route();
 @media (max-width:1080px){.map-col .mapbox{height:min(560px,65vh)}}
 @media (max-width:640px){.map-col .mapbox{height:min(480px,62vh)}}
 </style>
+<style>
+.fp-sec[hidden]{display:none!important}
+.rl-search{display:flex;gap:8px;margin:0 0 12px}
+.rl-search input{flex:1;min-width:0;height:44px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:14px;background:#fff}
+.rl-search input:focus{outline:none;border-color:var(--deep)}
+.rl-search .btn{height:44px;padding:0 18px;font-size:14px;box-shadow:none}
+.sc.rl{grid-template-columns:96px 1fr;cursor:pointer}
+.sc.rl .rl-ph{min-height:96px;display:grid;place-items:center}
+.sc.rl .rl-ph svg{width:46px;height:46px}
+.sc.rl h4{font-size:17px}
+.sc.rl .rl-ad{font-size:13px;color:var(--char2);line-height:1.5;margin:0}
+.rl-act{display:flex;gap:6px;flex-wrap:wrap}
+.rl-act a{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#026135;background:#fff}
+.rl-act a.go{background:#026135;color:#fff;border-color:#026135}
+.rl-more{width:100%;height:46px;margin-top:4px}
+.rl-src{font-size:11px;color:var(--char2)}
+.rl-soon{display:inline-block;font-size:12px;font-weight:700;color:var(--char2);background:var(--soap,#F3F1EA);border:1px dashed var(--line);border-radius:999px;padding:2px 10px}
+.rl-mini{display:grid;place-items:center}
+.rl-mini .rl-mini-ic{width:96px;height:96px;opacity:.9}
+.rl-mini.kk .rl-mini-ic{display:none}
+.rl-mini .kmap{position:absolute;inset:0;z-index:0}
+.rl-mini .sdx-badge{z-index:2}
+.rl-near{display:flex;flex-direction:column}
+.rl-near a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rl-near a:last-child{border-bottom:0}
+.rl-near span{color:var(--char2);font-size:13px;white-space:nowrap}
+.soon{display:inline-block;font-size:11px;font-weight:700;background:var(--yellow);color:#654233;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle}
+.rs-card .rs-act a:first-child::after{content:" ↗";font-weight:400}
+@media (max-width:640px){.sc.rl{grid-template-columns:72px 1fr}.sc.rl .rl-ph{min-height:72px}.sc.rl .rl-ph svg{width:36px;height:36px}}
+</style>
+<script>
+/* ===== 실제 사우나 데이터 (saunas.json = 서울시 목욕장업 인허가 정보) =====
+   이름 · 유형 · 구 · 주소 · 전화 · 위치만 있는 실제 정보예요.
+   가격 · 별점 · 영업시간 · 시설은 없어서 광맵 목록 · 홈 화면에서는 보여주지 않아요.
+   (상세 페이지 · 광코스는 아직 예시 데이터를 써요) */
+window.RS=window.RS||{};
+const escH=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RIC={'대중 사우나':'cold','대중 사우나 + 찜질':'wet','찜질방':'jjim','한증막':'dry','기타':'open'};
+const RL={ref:{lat:ME[0],lng:ME[1],label:'서울 강남구 역삼동',mine:false},rows:[],q:'',limit:20};
+const normQ=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
+function rlDist(){RL.rows.forEach(x=>{x.d=Math.round(kmTo([RL.ref.lat,RL.ref.lng],[x.lat,x.lng])*10)/10})}
+function rlMatch(x){if(F.type.size&&!F.type.has(x.ty))return false;
+  if(RL.q)return normQ(x.n+x.ad+x.gu).includes(normQ(RL.q));
+  return x.d<=F.dist}
+const rlLinks=x=>{const n=encodeURIComponent(x.n);return `${x.tel?`<a href="tel:${escH(x.tel.replace(/[^0-9]/g,''))}">${escH(x.tel)}</a>`:''}<a href="https://map.kakao.com/link/search/${encodeURIComponent(x.gu+' '+x.n)}" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="go" href="#s-${encodeURIComponent(x.id)}">상세 정보 보기</a>`};
+function rlFocus(id){
+  const mb=$('#mapbox');if(mb){const r=mb.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)scrollTo({top:r.top+scrollY-110,behavior:'smooth'})}
+  if(RS.focus)RS.focus(id)}
+renderMap=function(){
+  const list=$('#list');if(!list)return;
+  $('#mapSel').style.display='none';
+  const ref=$('#rlRef');if(ref)ref.textContent=RL.ref.label;
+  renderActive();
+  if(!RL.rows.length){list.innerHTML='<div class="empty p-bubble">사우나 정보를 불러오는 중이에요…</div>';$('#rCnt').textContent=0;return}
+  const shown=RL.rows.filter(rlMatch).sort(sortK==='n'?(a,b)=>a.n.localeCompare(b.n,'ko'):(a,b)=>a.d-b.d);
+  $('#rCnt').textContent=shown.length;$('#fCnt').textContent=shown.length;
+  if(!shown.length){list.innerHTML=`<div class="empty p-bubble">${RL.q?`'${escH(RL.q)}'에 맞는 사우나를 찾지 못했어요.`:'이 근처에는 조건에 맞는 사우나가 없어요.'} 거리를 늘리거나 필터를 풀어 볼까요?<br><button class="btn btn-line" style="margin-top:12px;height:42px" onclick="resetF()">필터 초기화</button></div>`;return}
+  const from=RL.ref.mine?'내 위치에서 ':'';
+  list.innerHTML=shown.slice(0,RL.limit).map(x=>`<div class="sc rl" data-id="${escH(x.id)}" role="button" tabindex="0"><div class="sc-ph rl-ph p-tile"><svg><use href="#i-${RIC[x.ty]||'open'}"/></svg></div><div class="sc-body"><div class="sc-top"><span class="sc-type">${escH(x.ty)} · ${escH(x.gu)}</span></div><h4>${escH(x.n)}</h4><div class="sc-meta"><span class="num">${from}${x.d}km</span></div><p class="rl-ad">${escH(x.ad)}</p><div class="sc-bot"><div class="rl-act">${rlLinks(x)}</div></div></div></div>`).join('')
+    +(shown.length>RL.limit?`<button class="btn btn-line rl-more" type="button">${Math.min(20,shown.length-RL.limit)}곳 더 보기 <small>(남은 ${shown.length-RL.limit}곳)</small></button>`:'')
+    +'<p class="rl-src">출처: 서울시 목욕장업 인허가 정보</p>';
+  list.querySelectorAll('.sc.rl').forEach(c=>{const go=()=>rlFocus(c.dataset.id);c.onclick=e=>{if(!e.target.closest('a'))go()};c.onkeydown=e=>{if(e.key==='Enter')go()}});
+  const more=list.querySelector('.rl-more');if(more)more.onclick=()=>{RL.limit+=20;renderMap()};
+};
+renderActive=function(){const a=[];
+  if(RL.q)a.push(['q',0,`'${RL.q}' 검색`]);
+  F.type.forEach(v=>a.push(['type',v,v]));
+  if(!RL.q&&F.dist<10)a.push(['dist',0,`${F.dist}km 이내`]);
+  $('#activeF').innerHTML=a.map(([k,v,l])=>`<button data-rk="${k}" data-rv="${escH(v)}">${escH(l)} <span>×</span></button>`).join('');$('#fBadge').textContent=a.length?a.length:'';
+  $$('#activeF button').forEach(b=>b.onclick=()=>{const k=b.dataset.rk,v=b.getAttribute('data-rv');if(k==='q'){RL.q='';const i=$('#rlSearch input');if(i)i.value=''}else if(k==='type')F.type.delete(v);else if(k==='dist')F.dist=10;RL.limit=20;syncF();renderMap()})};
+F.open=false;
+const _resetF=resetF;resetF=function(){RL.q='';RL.limit=20;const i=$('#rlSearch input');if(i)i.value='';_resetF();F.open=false;renderMap()};
+window.setRealRef=(lat,lng,label,mine,quiet)=>{RL.ref={lat,lng,label,mine};RL.limit=20;rlDist();renderMap();renderHomeReal()};
+/* 검색: 사우나 이름 · 주소(동네 · 구)로 먼저 찾고, 없으면 카카오 장소 검색(역 이름 등)으로 위치를 찾아 그 근처를 보여줘요 */
+function rlSearch(q){q=(q||'').trim();RL.limit=20;
+  if(!q){RL.q='';renderMap();return}
+  const hits=RL.rows.filter(x=>normQ(x.n+x.ad+x.gu).includes(normQ(q)));
+  if(hits.length){RL.q=q;renderMap();if(RS.fit)RS.fit(hits);return}
+  if(RS.places){RS.places.keywordSearch(q,(res,st)=>{
+    const ok=st===kakao.maps.services.Status.OK&&res.find(p=>/서울/.test(p.address_name||p.road_address_name||''));
+    if(ok){RL.q='';F.dist=Math.min(F.dist,3);syncF();setRealRef(+ok.y,+ok.x,ok.place_name,false);if(RS.center)RS.center(+ok.y,+ok.x,5);toast(`${ok.place_name} 근처 사우나를 보여드려요`)}
+    else{RL.q=q;renderMap()}});return}
+  RL.q=q;renderMap()}
+$('#rlSearch').onsubmit=e=>{e.preventDefault();rlSearch(e.target.querySelector('input').value)};
+$('#heroSearch').onsubmit=e=>{e.preventDefault();const q=e.target.querySelector('input').value;location.hash='map';setTimeout(()=>{const i=$('#rlSearch input');if(i)i.value=q;rlSearch(q)},350)};
+$('#rlMe').onclick=()=>{if(RS.me)RS.me();else toast('지도를 불러온 뒤 다시 눌러 주세요')};
+/* 홈 화면 '가까운 사우나' 3곳 */
+function renderHomeReal(){const box=$('#hmList');if(!box||!RL.rows.length)return;
+  const near=[...RL.rows].sort((a,b)=>a.d-b.d).slice(0,3);
+  box.innerHTML=near.map(x=>`<a class="hm-row" href="#s-${encodeURIComponent(x.id)}"><div class="thumb p-tile"><svg><use href="#i-${RIC[x.ty]||'open'}"/></svg></div><div class="hm-info"><b>${escH(x.n)}</b><div class="hm-tags"><span class="tag">${escH(x.ty)}</span><span class="tag">${escH(x.gu)}</span></div><small><span class="num">${RL.ref.mine?'내 위치에서 ':''}${x.d}km</span> · ${escH(x.ad.split(',')[0])}</small></div></a>`).join('');
+  if(RS.drawHome)RS.drawHome(near,RL.ref)}
+/* 실제 사우나 상세 (#s-인허가번호) — 이전 시안 상세 화면 구성을 따르고, 없는 정보는 '준비 중'으로 표시 */
+const SOON='<span class="rl-soon">정보 준비 중</span>';
+window.renderRealSauna=function(id){const box=$('#sd');if(!box)return;
+  if(!RL.rows.length){box.innerHTML='<div class="empty p-bubble" style="margin:40px 0">사우나 정보를 불러오는 중이에요…</div>';return}
+  const x=RL.rows.find(r=>r.id===id);
+  if(!x){box.innerHTML='<div class="empty p-bubble" style="margin:40px 0">사우나 정보를 찾지 못했어요.<br><a class="btn btn-line" style="margin-top:12px;height:42px" href="#map">광맵으로 돌아가기</a></div>';return}
+  const n=encodeURIComponent(x.n),q=encodeURIComponent(x.gu+' '+x.n),walk=Math.max(3,Math.round(x.d*13));
+  const from=RL.ref.mine?'내 위치에서':RL.ref.label+'에서';
+  const near=RL.rows.filter(r=>r.id!==x.id).map(r=>({r,k:kmTo([x.lat,x.lng],[r.lat,r.lng])})).sort((a,b)=>a.k-b.k).slice(0,3);
+  box.innerHTML=`
+ <div class="crumb"><a href="#map">광맵</a> › 서울 ${escH(x.gu)} › <b>${escH(x.n)}</b></div>
+ <div class="sdx-top">
+  <div class="sdx-gal">
+   <div class="sdx-main rl-mini p-tile" id="rlMini"><svg class="rl-mini-ic"><use href="#i-${RIC[x.ty]||'open'}"/></svg><span class="sdx-badge">${escH(x.ty)}</span></div>
+   <p class="note" style="margin-top:8px">매장 사진은 준비 중이에요. 지도는 실제 위치예요.</p>
+  </div>
+  <div class="sdx-info">
+   <div class="sdx-chips"><span class="c spot">✦ 광스팟 배지 · 예정</span><span class="c walk">${escH(from)} ${x.d}km · 도보 약 ${walk}분</span></div>
+   <div class="sdx-title"><h1>${escH(x.n)}</h1></div>
+   <div class="sdx-rate"><span class="stars" style="opacity:.3">★★★★★</span><span class="rl-soon">별점 · 후기 준비 중</span></div>
+   <dl class="sdx-dl"><dt>운영 시간</dt><dd>${SOON} <a href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵에서 확인 ↗</a></dd><dt>이용 요금</dt><dd>${SOON}</dd><dt>주소</dt><dd>${escH(x.ad)}</dd><dt>전화</dt><dd>${x.tel?`<a href="tel:${escH(x.tel.replace(/[^0-9]/g,''))}">${escH(x.tel)}</a>`:'등록된 번호가 없어요'}</dd><dt>업종</dt><dd>${escH(x.ty)} (목욕장업)</dd></dl>
+   <div class="sdx-fix"><span>출처 · 서울시 목욕장업 인허가 정보</span><button data-toast2="제보 고마워요! 확인되면 반영할게요 (시안)">정보가 달라요 · 제보하기</button></div>
+   <div class="sdx-box"><div class="bh"><b>시간대별 혼잡도</b>${SOON}</div></div>
+   <div class="sdx-box"><div class="bh"><b>물 · 실내 온도</b>${SOON}</div></div>
+   <div class="sdx-fac"><b>시설</b><div>${SOON}</div></div>
+   <div class="sdx-btns"><a class="btn btn-line" href="https://map.kakao.com/link/search/${q}" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="btn btn-deep" href="https://map.kakao.com/link/to/${n},${x.lat},${x.lng}" target="_blank" rel="noopener">길찾기</a></div>
+  </div>
+ </div>
+ <div class="sdx-bottom">
+  <div class="sdx-left">
+   <div class="sdx-card"><h3 class="t">이런 곳이에요</h3><p>서울 ${escH(x.gu)}에 있는 ${escH(x.ty)}예요. 매장 소개 · 사진은 준비 중이에요.</p></div>
+   <div class="sdx-card"><h3 class="t">이용 요금</h3>${SOON}<p class="note">아직 광패스 제휴 전이에요</p></div>
+   <div class="sdx-card"><h3 class="t">근처 다른 사우나</h3><div class="rl-near">${near.map(o=>`<a href="#s-${encodeURIComponent(o.r.id)}"><b>${escH(o.r.n)}</b><span>${escH(o.r.ty)} · ${(Math.round(o.k*10)/10)}km</span></a>`).join('')}</div></div>
+  </div>
+  <div class="sdx-right">
+   <h3 class="sd-h" style="margin-top:0">후기 <span class="num">0</span></h3>
+   <div class="sd-write"><div><b>아직 후기가 없어요</b><span>정식 오픈하면 방문 인증한 분들의 후기를 볼 수 있어요</span></div></div>
+   <p class="note" style="margin-top:12px">* 이름 · 유형 · 주소 · 전화번호 · 위치는 서울시 목욕장업 인허가 정보(공공데이터)예요. 영업 여부와 최신 정보는 방문 전에 매장에 확인해 주세요.</p>
+  </div>
+ </div>`;
+  const mini=$('#rlMini');
+  if(mini&&window.kakao&&kakao.maps&&kakao.maps.Map){const K=kakao.maps,pos=new K.LatLng(x.lat,x.lng);const d=document.createElement('div');d.className='kmap';mini.prepend(d);mini.classList.add('kk');
+    const m=new K.Map(d,{center:pos,level:3});new K.Marker({map:m,position:pos});
+    new ResizeObserver(()=>{m.relayout();m.setCenter(pos)}).observe(mini)}
+};
+fetch('saunas.json').then(r=>r.json()).then(rows=>{
+  RL.rows=rows.map(r=>({id:r[0],n:r[1],ty:r[2],gu:r[3],ad:r[4],tel:r[5],lat:r[6],lng:r[7]}));
+  rlDist();syncF();renderMap();renderHomeReal();if(location.hash.startsWith('#s-'))renderRealSauna(decodeURIComponent(location.hash.slice(3)))}).catch(e=>console.warn('saunas.json을 불러오지 못했어요',e));
+syncF();renderMap();
+</script>
+
 <script>
 /* ===== 카카오맵 연결 =====
    JavaScript 키는 카카오 디벨로퍼스 > 앱 > 플랫폼 키 > JavaScript 키 에서 확인해요.
@@ -3530,7 +3675,7 @@ window.addEventListener('hashchange',route);route();
 const KAKAO_JS_KEY='4fb7b49937a0b5cb00582175fe4f8840';
 (function(){
   const s=document.createElement('script');
-  s.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+KAKAO_JS_KEY+'&autoload=false&libraries=clusterer';
+  s.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+KAKAO_JS_KEY+'&autoload=false&libraries=clusterer,services';
   s.onload=()=>{try{kakao.maps.load(initKakao)}catch(e){console.warn('카카오맵을 불러오지 못해 그림 지도를 보여줘요',e)}};
   s.onerror=()=>console.warn('카카오맵 SDK를 불러오지 못해 그림 지도를 보여줘요 (도메인 등록을 확인하세요)');
   document.head.appendChild(s);
@@ -3570,7 +3715,7 @@ function initKakao(){
         if(meOv)meOv.setMap(null);
         const d=document.createElement('div');d.className='me me-real';d.title='내 위치';
         meOv=new K.CustomOverlay({map,position:here,content:d,xAnchor:.5,yAnchor:.5,zIndex:5});
-        if(inSeoul(a,b)){map.setLevel(5)}
+        if(inSeoul(a,b)){map.setLevel(5);if(window.setRealRef)setRealRef(a,b,'내 위치',true)}
         else{map.setLevel(7);if(ask)toast('지금은 서울 사우나만 보여드려요')}
         want=here;recenter();
       },()=>{locBtn.classList.remove('busy');if(ask)toast('위치 권한을 허용하면 내 주변 사우나를 보여드려요');map.setLevel(9);want=SEOUL;recenter()},
@@ -3586,7 +3731,7 @@ function initKakao(){
     const hideCard=()=>{card.hidden=true;if(selBox)selBox.style.visibility=''};
     const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const showCard=r=>{const[,n,ty,gu,ad,tel,la,ln]=r,en=encodeURIComponent(n);
-      card.innerHTML=`<button class="rs-x" type="button" aria-label="닫기">×</button><small>${esc(ty)} · ${esc(gu)}</small><b>${esc(n)}</b><p>${esc(ad)}</p>${tel?`<a class="rs-tel" href="tel:${esc(tel.replace(/[^0-9]/g,''))}">${esc(tel)}</a>`:''}<div class="rs-act"><a href="https://map.kakao.com/link/map/${en},${la},${ln}" target="_blank" rel="noopener">카카오맵에서 보기</a><a href="https://map.kakao.com/link/to/${en},${la},${ln}" target="_blank" rel="noopener">길찾기</a></div>`;
+      card.innerHTML=`<button class="rs-x" type="button" aria-label="닫기">×</button><small>${esc(ty)} · ${esc(gu)}</small><b>${esc(n)}</b><p>${esc(ad)}</p>${tel?`<a class="rs-tel" href="tel:${esc(tel.replace(/[^0-9]/g,''))}">${esc(tel)}</a>`:''}<div class="rs-act"><a href="https://map.kakao.com/link/search/${encodeURIComponent(gu+' '+n)}" target="_blank" rel="noopener" title="카카오맵 장소 정보(영업시간 · 후기 · 사진)를 새 창으로 열어요">카카오맵에서 보기</a><a href="#s-${encodeURIComponent(r[0])}">상세 정보 보기</a></div>`;
       card.hidden=false;if(selBox)selBox.style.visibility='hidden';card.querySelector('.rs-x').onclick=hideCard};
     fetch('saunas.json').then(r=>r.json()).then(rows=>{
       const markers=rows.map(r=>{const m=new K.Marker({position:LL_(r[6],r[7]),image:pinImg,title:r[1]});K.event.addListener(m,'click',()=>{showCard(r);want=null;map.panTo(m.getPosition())});return m});
@@ -3597,34 +3742,23 @@ function initKakao(){
                 {width:'62px',height:'62px',background:'rgba(254,77,1,.92)',border:'3px solid #fff',borderRadius:'50%',color:'#fff',textAlign:'center',fontWeight:'700',lineHeight:'56px',fontSize:'16px'}]});
       cl.addMarkers(markers);
       if(src)src.textContent=`카카오맵 · 서울 사우나 ${rows.length}곳 (서울시 목욕장업 인허가 정보)`;
+      /* 목록 · 검색에서 쓰는 지도 조작 함수 */
+      const byId={};rows.forEach((r,k)=>{byId[r[0]]={r,m:markers[k]}});
+      RS.focus=id=>{const o=byId[id];if(!o)return;want=null;map.setLevel(Math.min(map.getLevel(),4));map.panTo(o.m.getPosition());showCard(o.r)};
+      RS.fit=list=>{if(!list.length)return;want=null;if(list.length===1)return RS.focus(list[0].id);const b=new K.LatLngBounds();list.slice(0,60).forEach(x=>b.extend(LL_(x.lat,x.lng)));map.setBounds(b,40,40,40,40)};
     }).catch(e=>console.warn('saunas.json을 불러오지 못했어요',e));
     const zb=mb.querySelectorAll('.map-zoom button');
     if(zb[0])zb[0].onclick=()=>map.setLevel(map.getLevel()-1,{animate:true});
     if(zb[1])zb[1].onclick=()=>map.setLevel(map.getLevel()+1,{animate:true});
-    let ovs=[],fitted=false,lastSel=null;
-    const sync=()=>{
-      recenter();
-      ovs.forEach(o=>o.setMap(null));ovs=[];
-      const shown=[];
-      saunas.forEach((s,i)=>{if(!match(s))return;shown.push(i);
-        const p=document.createElement('button');p.className='pin'+(i===sel?' on':'');p.dataset.i=i;
-        p.setAttribute('aria-label',s.n+' '+s.p+'원');p.innerHTML=`${pinSvg(i===sel,i===sel?44:32)}<span class="lbl">${s.p}원</span>`;
-        p.onclick=()=>{hideCard();sel=i;renderMap()};
-        ovs.push(new K.CustomOverlay({map,position:LL_(s.lat,s.lng),content:p,xAnchor:.5,yAnchor:1,zIndex:i===sel?3:2,clickable:true}))});
-      if(!mb.clientWidth)return;
-      if(!fitted){fitted=true;lastSel=sel;return}
-      if(sel!==lastSel&&saunas[sel]){want=null;map.panTo(LL_(saunas[sel].lat,saunas[sel].lng));lastSel=sel}
-    };
-    /* 목록 카드에 마우스를 올리면 지도 핀도 같이 강조 */
-    const hover=()=>{
-      const by={d:(a,b)=>a.s.d-b.s.d,s:(a,b)=>b.s.s-a.s.s,p:(a,b)=>a.s.pn-b.s.pn,c:(a,b)=>b.s.c-a.s.c,q:(a,b)=>(a.s.closed?9:a.s.cr)-(b.s.closed?9:b.s.cr)||a.s.d-b.s.d}[sortK];
-      const order=saunas.map((s,i)=>({s,i})).filter(o=>match(o.s)).sort(by).map(o=>o.i);
-      [...document.querySelectorAll('#list > .sc')].forEach((c,k)=>{const i=order[k];
-        c.addEventListener('mouseenter',()=>document.querySelectorAll('.kmap .pin').forEach(p=>p.classList.toggle('hov',+p.dataset.i===i)));
-        c.addEventListener('mouseleave',()=>document.querySelectorAll('.kmap .pin').forEach(p=>p.classList.remove('hov')))});
-    };
+    /* 이 지역에서 다시 찾기: 지금 보고 있는 지도 가운데를 기준 위치로 */
+    const re=mb.querySelector('.map-re');
+    if(re){re.removeAttribute('data-toast');re.onclick=e=>{e.preventDefault();e.stopPropagation();const c=map.getCenter();if(window.setRealRef)setRealRef(c.getLat(),c.getLng(),'지도 가운데',false,true);toast('지도 가운데를 기준으로 다시 찾았어요')}}
+    RS.center=(a,b,lv)=>{want=LL_(a,b);if(lv)map.setLevel(lv);want=LL_(a,b);recenter()};
+    RS.me=()=>locBtn.click();
+    RS.places=window.kakao&&K.services?new K.services.Places():null;
+    /* 예시 핀은 그리지 않고, 크기만 맞춰요 (실제 사우나 핀은 위 MarkerClusterer) */
     const orig=renderMap;
-    renderMap=function(){orig();try{sync();hover()}catch(e){console.warn(e)}};
+    renderMap=function(){orig();try{recenter()}catch(e){console.warn(e)}};
     renderMap();
   }
 
@@ -3632,13 +3766,17 @@ function initKakao(){
   const hb=document.querySelector('.hm-map');
   if(hb){
     const map=new K.Map(mkLayer(hb),{center:LL_(...ME),level:5,draggable:false,scrollwheel:false,disableDoubleClickZoom:true,keyboardShortcuts:false});
-    const near=saunas.filter(x=>!x.closed).sort((a,b)=>a.d-b.d).slice(0,3);
-    new K.CustomOverlay({map,position:LL_(...ME),content:meEl(),xAnchor:.5,yAnchor:.5,zIndex:1});
-    near.forEach((s,i)=>{const d=document.createElement('div');d.className='hpin'+(i?'':' on');
-      d.innerHTML=`${pinSvg(!i,i?42:52)}<span>${i?s.n.replace(' 사우나','').replace(' 스파',''):'가장 가까워요'}</span>`;
-      new K.CustomOverlay({map,position:LL_(s.lat,s.lng),content:d,xAnchor:.5,yAnchor:1,zIndex:i?2:3})});
-    const fit=()=>{if(!hb.clientWidth)return;map.relayout();const b=new K.LatLngBounds();b.extend(LL_(...ME));near.forEach(s=>b.extend(LL_(s.lat,s.lng)));map.setBounds(b,70,40,30,40)};
-    fit();new ResizeObserver(fit).observe(hb);
+    let ovs=[],last=null;
+    const fit=()=>{if(!hb.clientWidth||!last)return;map.relayout();const b=new K.LatLngBounds();b.extend(LL_(last.ref.lat,last.ref.lng));last.near.forEach(s=>b.extend(LL_(s.lat,s.lng)));map.setBounds(b,70,40,30,40)};
+    RS.drawHome=(near,ref)=>{last={near,ref};ovs.forEach(o=>o.setMap(null));ovs=[];
+      const me=meEl();me.title=ref.mine?'내 위치':'기준 위치';
+      ovs.push(new K.CustomOverlay({map,position:LL_(ref.lat,ref.lng),content:me,xAnchor:.5,yAnchor:.5,zIndex:1}));
+      near.forEach((s,i)=>{const d=document.createElement('div');d.className='hpin'+(i?'':' on');
+        d.innerHTML=`${pinSvg(!i,i?42:52)}<span>${i?escH(s.n):'가장 가까워요'}</span>`;
+        ovs.push(new K.CustomOverlay({map,position:LL_(s.lat,s.lng),content:d,xAnchor:.5,yAnchor:1,zIndex:i?2:3}))});
+      fit()};
+    new ResizeObserver(fit).observe(hb);
+    if(window.renderHomeReal)renderHomeReal();
   }
 }
 </script>
