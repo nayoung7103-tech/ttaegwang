@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>때빼고 광내고 · 마이광 광일기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Fredoka:wght@600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#026135;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input::placeholder{color:#6B7A72}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex-shrink:0}
+</style>
+<style>
+html,body{background:#E9EEEA}
+#app{width:390px;margin:24px auto;box-shadow:0 10px 40px rgba(0,0,0,.12);border-radius:28px;overflow:hidden}
+@media (max-width:430px){#app{margin:0;border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<template id="screen">
+<div style="width: 390px; height: {{ H }}px; box-sizing: border-box; background: #FAFAF7; font-family: 'Noto Sans KR', sans-serif; color: #2D3731; position: relative; overflow: hidden; display: flex; flex-direction: column">
+
+<sc-if value="{{ s.home }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; height: {{ H }}px">
+<header style="display: flex; align-items: center; padding: 12px 12px 6px 20px; flex-shrink: 0">
+<img src="assets/logo.png" alt="때빼고 광내고" style="height: 34px; width: auto; display: block">
+<span style="font-family: 'Jua', sans-serif; font-size: 18px; color: #026135; margin-left: 10px; padding-left: 10px; border-left: 1.5px solid #CBD3CD">광일기</span>
+<button aria-label="알림" style="margin-left: auto; width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></button>
+</header>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 6px 16px 150px; display: flex; flex-direction: column; gap: 12px">
+
+<section aria-label="내 광란이" style="border-radius: 22px; overflow: hidden; background: #026135; color: #FAFAF7">
+<div style="height: 10px; background: repeating-linear-gradient(135deg, #16A746 0 6px, #26B355 6px 12px)"></div>
+<div style="padding: 14px 16px 16px; display: flex; gap: 14px; align-items: center">
+<div style="width: 92px; height: 92px; border-radius: 18px; background: #FAFAF7; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="{{ charImg }}" alt="{{ charAlt }}" style="width: 84px; height: 84px; image-rendering: pixelated"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #2D3731; background: #FEBF04; border-radius: 999px; padding: 3px 9px">{{ lvLabel }}</span>
+<p style="margin: 0; font-family: 'Jua', sans-serif; font-size: 21px; line-height: 1.25">{{ curMonth }}에 <span style="color: #FEBF04">{{ monthCount }}번</span> 광냈어요</p>
+<div style="height: 8px; border-radius: 999px; background: #01452A; overflow: hidden"><div style="{{ hpBar }}"></div></div>
+<span style="font-size: 11.5px; color: #CFF5E2">{{ nextLabel }} <span style="font-family: 'Fredoka', sans-serif">{{ hpPct }}%</span></span>
+</div>
+</div>
+</section>
+
+<button onClick="{{ openGuide }}" style="display: flex; align-items: center; gap: 12px; background: #FFF6E0; border: none; border-radius: 16px; padding: 12px 14px; text-align: left; color: #2D3731">
+<img src="assets/friend-ppodeugi.png" alt="" style="width: 44px; height: 44px; image-rendering: pixelated; flex-shrink: 0">
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 14.5px; font-weight: 700">오늘 컨디션에 맞는 광코스 보기</span><span style="font-size: 12px; color: #5C665F">가기 전에 골라 보면 추천해 줘요 · 선택</span></span>
+<span style="color: #C2410C"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
+</button>
+
+<div role="tablist" aria-label="보기 방식" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #EEF1EE; border-radius: 12px; padding: 4px; gap: 4px">
+<button role="tab" aria-selected="{{ isCalStr }}" onClick="{{ showCal }}" style="{{ calTab }}">달력</button>
+<button role="tab" aria-selected="{{ isListStr }}" onClick="{{ showList }}" style="{{ listTab }}">목록</button>
+</div>
+<sc-if value="{{ isCal }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<section aria-label="{{ monthTitle }} 달력" style="background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<button aria-label="이전 달" onClick="{{ prevMonth }}" style="width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<h2 style="margin: 0; font-family: 'Jua', sans-serif; font-size: 19px; font-weight: 400">{{ monthTitle }}</h2>
+<button aria-label="다음 달" onClick="{{ nextMonth }}" style="width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 11.5px; color: #5C665F; font-weight: 500">
+<span style="color: #C2410C">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 4px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+<button aria-label="{{ d.aria }}" onClick="{{ d.pick }}" style="{{ d.cellStyle }}"><span style="{{ d.numStyle }}">{{ d.n }}</span><span style="{{ d.ring }}"><sc-if value="{{ d.f0 }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 40 40" style="display:block; overflow: visible"><defs><filter id="ink0" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"></feDisplacementMap><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.1" result="m"></feColorMatrix><feComposite in="d" in2="m" operator="in"></feComposite></filter></defs><g transform="rotate(-18 20 20)" opacity="0.6" filter="url(#ink0)"><circle cx="20" cy="20" r="17" fill="none" stroke="#FE4D01" stroke-width="3"></circle><circle cx="20" cy="20" r="13.6" fill="none" stroke="#FE4D01" stroke-width="1.1"></circle><text x="20" y="26.6" text-anchor="middle" font-family="Jua, sans-serif" font-size="18" fill="#FE4D01">光</text></g></svg></sc-if><sc-if value="{{ d.f1 }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 40 40" style="display:block; overflow: visible"><defs><filter id="ink1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"></feDisplacementMap><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.9" result="m"></feColorMatrix><feComposite in="d" in2="m" operator="in"></feComposite></filter></defs><g transform="rotate(-18 20 20)" opacity="1" filter="url(#ink1)"><circle cx="20" cy="20" r="17" fill="none" stroke="#FE4D01" stroke-width="3"></circle><circle cx="20" cy="20" r="13.6" fill="none" stroke="#FE4D01" stroke-width="1.1"></circle><text x="20" y="26.6" text-anchor="middle" font-family="Jua, sans-serif" font-size="18" fill="#FE4D01">光</text></g></svg></sc-if><sc-if value="{{ d.f2 }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 40 40" style="display:block; overflow: visible"><defs><filter id="ink2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"></feDisplacementMap><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.9" result="m"></feColorMatrix><feComposite in="d" in2="m" operator="in"></feComposite></filter></defs><g transform="rotate(-18 20 20)" opacity="1" filter="url(#ink2)"><circle cx="20" cy="20" r="17" fill="none" stroke="#FE4D01" stroke-width="3"></circle><circle cx="20" cy="20" r="13.6" fill="none" stroke="#FE4D01" stroke-width="1.1"></circle><path d="M20 30.5c-6.2-4.3-9.6-7.6-9.6-11.4 0-2.6 2-4.6 4.5-4.6 2.1 0 3.8 1.2 5.1 3.1 1.3-1.9 3-3.1 5.1-3.1 2.5 0 4.5 2 4.5 4.6 0 3.8-3.4 7.1-9.6 11.4z" fill="#FE4D01"></path><ellipse cx="15.3" cy="18" rx="1.4" ry="1.9" fill="#FFFFFF" opacity="0.85"></ellipse></g></svg></sc-if></span></button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 14px; justify-content: center; font-size: 12px; padding-top: 8px; border-top: 1px dashed #E3E8E4">
+<span style="display: flex; align-items: center; gap: 4px"><span style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 40 40" style="display:block; overflow: visible"><defs><filter id="ink0" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"></feDisplacementMap><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.1" result="m"></feColorMatrix><feComposite in="d" in2="m" operator="in"></feComposite></filter></defs><g transform="rotate(-18 20 20)" opacity="0.6" filter="url(#ink0)"><circle cx="20" cy="20" r="17" fill="none" stroke="#FE4D01" stroke-width="3"></circle><circle cx="20" cy="20" r="13.6" fill="none" stroke="#FE4D01" stroke-width="1.1"></circle><text x="20" y="26.6" text-anchor="middle" font-family="Jua, sans-serif" font-size="18" fill="#FE4D01">光</text></g></svg></span>덜 풀림</span>
+<span style="display: flex; align-items: center; gap: 4px"><span style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 40 40" style="display:block; overflow: visible"><defs><filter id="ink1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"></feDisplacementMap><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.9" result="m"></feColorMatrix><feComposite in="d" in2="m" operator="in"></feComposite></filter></defs><g transform="rotate(-18 20 20)" opacity="1" filter="url(#ink1)"><circle cx="20" cy="20" r="17" fill="none" stroke="#FE4D01" stroke-width="3"></circle><circle cx="20" cy="20" r="13.6" fill="none" stroke="#FE4D01" stroke-width="1.1"></circle><text x="20" y="26.6" text-anchor="middle" font-family="Jua, sans-serif" font-size="18" fill="#FE4D01">光</text></g></svg></span>개운함</span>
+<span style="display: flex; align-items: center; gap: 4px"><span style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 40 40" style="display:block; overflow: visible"><defs><filter id="ink2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"></feDisplacementMap><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.9" result="m"></feColorMatrix><feComposite in="d" in2="m" operator="in"></feComposite></filter></defs><g transform="rotate(-18 20 20)" opacity="1" filter="url(#ink2)"><circle cx="20" cy="20" r="17" fill="none" stroke="#FE4D01" stroke-width="3"></circle><circle cx="20" cy="20" r="13.6" fill="none" stroke="#FE4D01" stroke-width="1.1"></circle><path d="M20 30.5c-6.2-4.3-9.6-7.6-9.6-11.4 0-2.6 2-4.6 4.5-4.6 2.1 0 3.8 1.2 5.1 3.1 1.3-1.9 3-3.1 5.1-3.1 2.5 0 4.5 2 4.5 4.6 0 3.8-3.4 7.1-9.6 11.4z" fill="#FE4D01"></path><ellipse cx="15.3" cy="18" rx="1.4" ry="1.9" fill="#FFFFFF" opacity="0.85"></ellipse></g></svg></span>최고 개운</span>
+</div>
+</section>
+
+<section aria-label="선택한 날" style="background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">{{ selDate }}</h2>
+<span style="{{ selBadge }}">{{ selFaceLabel }}</span>
+</div>
+<sc-if value="{{ justSavedSel }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; background: #FFF0E6; color: #C2410C; border-radius: 10px; padding: 7px 10px; font-size: 12.5px; font-weight: 700"><span aria-hidden="true" style="font-family: 'Jua', sans-serif">光</span>방금 찍은 도장이에요 · 저장 완료</div></sc-if>
+<sc-if value="{{ selHas }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#026135" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ selLog.place }}<span style="color: #5C665F; font-weight: 400">{{ selLog.beforeLine }}</span></p>
+<sc-if value="{{ selLog.hasMemo }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<span style="{{ selRing }}"><sc-if value="{{ selFace.f0 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-0-deol-pullim.svg" alt="" style="width: 28px; height: 28px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ selFace.f1 }}" hint-placeholder-val="{{ true }}"><img src="assets/face-1-gaeun.svg" alt="" style="width: 28px; height: 28px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ selFace.f2 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-2-choego-gaeun.svg" alt="" style="width: 28px; height: 28px; display: block; image-rendering: pixelated"></sc-if></span>
+<p style="margin: 0; flex: 1; font-size: 14px; line-height: 1.55; background: #FFF6E0; border-radius: 4px 14px 14px 14px; padding: 10px 12px">{{ selLog.memo }}</p>
+</div>
+</sc-if>
+<sc-if value="{{ selLog.hasTags }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ selLog.tagList }}" as="tg" hint-placeholder-count="2"><span style="font-size: 12px; background: #EAF9F1; color: #026135; border-radius: 999px; padding: 4px 9px">{{ tg }}</span></sc-for>
+</div>
+</sc-if>
+<button onClick="{{ openDetail }}" style="height: 44px; border-radius: 12px; border: 1.5px solid #026135; background: #FFFFFF; color: #026135; font-weight: 700; font-size: 14px">기록 자세히 보기</button>
+</div>
+</sc-if>
+<sc-if value="{{ selEmpty }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13.5px; color: #5C665F; line-height: 1.5">이날은 아직 광 찍은 기록이 없어요.</p>
+</sc-if>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<section aria-label="{{ monthName }} 기록 목록" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px"><h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 19px">{{ monthName }}의 광일기</h2><span style="font-size: 12px; color: #5C665F">최신순</span></div>
+<sc-for list="{{ listItems }}" as="li" hint-placeholder-count="4">
+<button onClick="{{ li.open }}" style="display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 12px 14px; text-align: left; color: #2D3731; width: 100%">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; width: 44px"><span style="{{ li.ring }}"><sc-if value="{{ li.f0 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-0-deol-pullim.svg" alt="" style="width: 34px; height: 34px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ li.f1 }}" hint-placeholder-val="{{ true }}"><img src="assets/face-1-gaeun.svg" alt="" style="width: 34px; height: 34px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ li.f2 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-2-choego-gaeun.svg" alt="" style="width: 34px; height: 34px; display: block; image-rendering: pixelated"></sc-if></span><span style="font-family: 'Fredoka', sans-serif; font-size: 12px; color: #5C665F">{{ li.date }}</span></span>
+<span style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0">
+<span style="display: flex; justify-content: space-between; gap: 6px"><span style="font-size: 15px; font-weight: 700">{{ li.place }}</span><span style="{{ li.badge }}">{{ li.label }}</span></span>
+<span style="font-size: 12px; color: #5C665F">{{ li.sub }}</span>
+<span style="{{ li.memoStyle }}">{{ li.memo }}</span>
+</span>
+</button>
+</sc-for>
+<sc-if value="{{ listEmpty }}"><p style="margin: 8px 4px; font-size: 14px; color: #5C665F; line-height: 1.6">이 달엔 아직 광 찍은 기록이 없어요.<br>사우나에 다녀온 날 아래 버튼으로 광을 찍어 보세요.</p></sc-if>
+</section>
+</sc-if>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 82px">
+<button onClick="{{ ctaAction }}" style="{{ ctaStyle }}"><span style="font-family: 'Jua', sans-serif; font-size: 20px">光</span>{{ ctaLabel }}</button>
+</div>
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<button aria-label="닫기" onClick="{{ closeSheet }}" style="position: absolute; left: 0; right: 0; top: 0; bottom: 68px; border: none; background: rgba(20,30,24,0.38); padding: 0"></button>
+<section role="dialog" aria-label="이날의 광일기" style="position: absolute; left: 0; right: 0; bottom: 68px; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 20px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -6px 20px rgba(0,0,0,0.12)">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #CBD3CD"></span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="{{ sheetRing }}"><sc-if value="{{ selFace.f0 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-0-deol-pullim.svg" alt="" style="width: 52px; height: 52px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ selFace.f1 }}" hint-placeholder-val="{{ true }}"><img src="assets/face-1-gaeun.svg" alt="" style="width: 52px; height: 52px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ selFace.f2 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-2-choego-gaeun.svg" alt="" style="width: 52px; height: 52px; display: block; image-rendering: pixelated"></sc-if></span>
+<div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0">
+<span style="font-size: 12.5px; color: #5C665F">{{ selDate }}</span>
+<span style="font-family: 'Jua', sans-serif; font-size: 21px">{{ selLog.place }}</span>
+<span style="font-size: 12.5px; color: #5C665F">{{ selLog.after }}{{ selLog.beforeLine2 }}</span>
+</div>
+<button aria-label="닫기" onClick="{{ closeSheet }}" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F0F2F0; color: #2D3731; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{ selLog.hasMemo }}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; line-height: 1.55; background: #FFF6E0; border-radius: 4px 14px 14px 14px; padding: 10px 12px">{{ selLog.memo }}</p></sc-if>
+<button onClick="{{ openDetail }}" style="height: 52px; border-radius: 14px; border: none; background: #026135; color: #FAFAF7; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px">기록 자세히 보기 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+</section>
+</sc-if>
+<sc-if value="{{ emptySheetOpen }}" hint-placeholder-val="{{ false }}">
+<button aria-label="닫기" onClick="{{ closeSheet }}" style="position: absolute; left: 0; right: 0; top: 0; bottom: 68px; border: none; background: rgba(20,30,24,0.38); padding: 0"></button>
+<section role="dialog" aria-label="이날의 광일기" style="position: absolute; left: 0; right: 0; bottom: 68px; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 20px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -6px 20px rgba(0,0,0,0.12)">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 999px; background: #CBD3CD"></span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12.5px; color: #5C665F">{{ selDate }}</span><span style="font-family: 'Jua', sans-serif; font-size: 20px">기록이 없는 날이에요</span></div>
+<button aria-label="닫기" onClick="{{ closeSheet }}" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F0F2F0; color: #2D3731; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{ canWriteSel }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13.5px; color: #5C665F; line-height: 1.5">깜빡하고 못 남겼다면 지금 이날로 기록할 수 있어요.</p>
+<button onClick="{{ writeSel }}" style="height: 52px; border-radius: 14px; border: none; background: #FE4D01; color: #FFFFFF; font-size: 16px; font-weight: 700; box-shadow: 0 5px 0 #B53600">이날 광 찍기</button>
+</div>
+</sc-if>
+<sc-if value="{{ futureSel }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13.5px; color: #5C665F">아직 오지 않은 날이에요. 다녀온 뒤에 기록해 주세요.</p></sc-if>
+</section>
+</sc-if>
+<nav aria-label="하단 탭" style="position: absolute; left: 0; right: 0; bottom: 0; height: 68px; background: #FFFFFF; border-top: 1px solid #E3E8E4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 11px">
+<a href="/map/" target="_top" style="color: #5C665F">광맵</a><a href="/magazine/" target="_top" style="color: #5C665F">광매거진</a><a href="/shop/" target="_top" style="color: #5C665F">광템샵</a><a href="/talk/" target="_top" style="color: #5C665F">광톡</a><a href="/my/" target="_top" aria-current="page" style="color: #026135; font-weight: 700">마이광</a>
+</nav>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.write }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 844px">
+<header style="display: flex; align-items: center; gap: 4px; padding: 12px 12px 6px; flex-shrink: 0"><button aria-label="뒤로" onClick="{{ goHome }}" style="width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-family: 'Jua', sans-serif; font-size: 19px">광 찍기</span></header>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 110px; display: flex; flex-direction: column; gap: 22px">
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px">언제 다녀왔어요?</h2>
+<div class="scroll" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+<sc-for list="{{ writeDayChips }}" as="wd" hint-placeholder-count="7"><button aria-pressed="{{ wd.on }}" aria-description="{{ wd.aria }}" onClick="{{ wd.pick }}" style="{{ wd.style }}">{{ wd.label }}</button></sc-for>
+</div>
+<span style="font-size: 11.5px; color: #5C665F">흐린 날짜는 이미 기록한 날이에요 · 더 이전 날짜는 달력에서 눌러 기록해요</span>
+<sc-if value="{{ writeDayHas }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; color: #C2410C; font-weight: 700">이날은 이미 기록이 있어요. 저장하면 새 기록으로 바뀌어요.</span></sc-if>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px">어디서 광냈어요?</h2>
+<label style="display: flex; align-items: center; gap: 10px; background: #EAF9F1; border-radius: 14px; padding: 0 14px; height: 46px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#026135" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">사우나 검색</span><input id="saunaSearch" type="search" value="{{ q }}" onChange="{{ onQ }}" placeholder="사우나 이름, 동네로 검색" style="flex: 1; border: none; background: none; font: inherit; font-size: 14.5px; color: #2D3731; outline: none"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ saunas }}" as="x" hint-placeholder-count="4">
+<button aria-pressed="{{ x.on }}" onClick="{{ x.pick }}" style="{{ x.style }}"><span style="font-size: 14px; font-weight: 700">{{ x.name }}</span><span style="font-size: 11.5px; color: #5C665F">{{ x.area }}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{ noResult }}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFF6E0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 10px; align-items: center">
+<img src="assets/friend-lockey.png" alt="락키" style="width: 48px; height: 48px; image-rendering: pixelated; flex-shrink: 0">
+<span style="font-size: 13.5px; line-height: 1.5">"광맵에 아직 없는 사우나네! 이름 그대로 기록해 둘게."</span>
+</div>
+<button onClick="{{ pickCustom }}" aria-pressed="{{ customOn }}" style="{{ customStyle }}"><span style="{{ customCheck }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>{{ customLabel }}</button>
+<button role="switch" aria-checked="{{ reqAdd }}" onClick="{{ toggleReq }}" style="display: flex; align-items: center; gap: 10px; border: none; background: none; padding: 0; text-align: left; color: #2D3731">
+<span style="{{ reqBox }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span style="font-size: 13px; line-height: 1.45">광맵에 이 사우나 등록 요청도 보내기<br><span style="color: #5C665F; font-size: 12px">때광 팀이 확인한 뒤 광맵에 올려요</span></span>
+</button>
+</div>
+</sc-if>
+<sc-if value="{{ hasResult }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 11.5px; color: #5C665F">{{ sauHint }}</span>
+</sc-if>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px">가기 전엔 어땠어요? <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12.5px; color: #5C665F">선택</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ befores }}" as="b" hint-placeholder-count="5"><button aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.label }}</button></sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px">다녀오니 어때요?</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ faceOpts }}" as="o" hint-placeholder-count="3">
+<button aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="{{ o.style }}"><span style="{{ o.ring }}"><sc-if value="{{ o.f0 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-0-deol-pullim.svg" alt="" style="width: 44px; height: 44px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ o.f1 }}" hint-placeholder-val="{{ true }}"><img src="assets/face-1-gaeun.svg" alt="" style="width: 44px; height: 44px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ o.f2 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-2-choego-gaeun.svg" alt="" style="width: 44px; height: 44px; display: block; image-rendering: pixelated"></sc-if></span><span style="font-size: 14px; font-weight: 700">{{ o.label }}</span></button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<label for="memo" style="font-family: 'Jua', sans-serif; font-size: 21px">한 줄 메모 <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12.5px; color: #5C665F">선택</span></label>
+<input id="memo" value="{{ memo }}" onChange="{{ onMemo }}" placeholder="예) 3세트 하고 나오니 몸이 가볍다" style="height: 50px; border: 1.5px solid #CBD3CD; border-radius: 14px; padding: 0 14px; font: inherit; font-size: 15px; background: #FFFFFF; color: #2D3731; box-sizing: border-box">
+<span style="font-size: 11.5px; color: #5C665F; text-align: right; font-family: 'Fredoka', sans-serif">{{ memoLen }}/60</span>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px">함께한 것 <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12.5px; color: #5C665F">선택 · 여러 개</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ extraOpts }}" as="e" hint-placeholder-count="6"><button aria-pressed="{{ e.on }}" onClick="{{ e.pick }}" style="{{ e.style }}">{{ e.label }}</button></sc-for>
+</div>
+</section>
+
+
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 22px; background: #FAFAF7; border-top: 1px solid #E3E8E4">
+<button onClick="{{ save }}" style="{{ saveStyle }}">{{ saveLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}">
+<div style="height: 844px; display: flex; flex-direction: column; background: #026135">
+<div style="height: 12px; background: repeating-linear-gradient(135deg, #16A746 0 7px, #26B355 7px 14px); flex-shrink: 0"></div>
+<div style="padding: 22px 24px 22px; display: flex; flex-direction: column; gap: 14px; color: #FAFAF7; flex-shrink: 0">
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: #FAFAF7; color: #026135; border-radius: 999px; padding: 6px 14px 6px 6px; font-size: 14px; font-weight: 700"><span style="width: 24px; height: 24px; border-radius: 50%; background: #026135; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>광일기에 저장됐어요</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<span style="width: 88px; height: 88px; border-radius: 22px; background: #FAFAF7; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><sc-if value="{{ doneFace.f0 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-0-deol-pullim.svg" alt="" style="width: 72px; height: 72px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ doneFace.f1 }}" hint-placeholder-val="{{ true }}"><img src="assets/face-1-gaeun.svg" alt="" style="width: 72px; height: 72px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ doneFace.f2 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-2-choego-gaeun.svg" alt="" style="width: 72px; height: 72px; display: block; image-rendering: pixelated"></sc-if></span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.25">오늘도 광 찍었다!</h1>
+<span style="font-size: 13px; color: #CFF5E2">{{ doneLine }}</span>
+<span style="align-self: flex-start; font-family: 'Jua', sans-serif; font-size: 14px; color: #4DDFA4; background: #01452A; border: 1.5px solid #4DDFA4; border-radius: 8px; padding: 2px 9px">HP +10</span>
+</div>
+</div>
+</div>
+<div class="scroll" style="flex: 1; overflow-y: auto; background: #FAFAF7; border-radius: 26px 26px 0 0; padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 20px">더 남기고 싶다면</h2><span style="font-size: 12.5px; color: #5C665F">언제든 달력에서 다시 추가할 수 있어요</span></div>
+<sc-for list="{{ moreCards }}" as="m" hint-placeholder-count="3">
+<button onClick="{{ m.open }}" style="{{ m.style }}">
+<span style="{{ m.iconStyle }}"><sc-if value="{{ m.i0 }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="display:block"><rect x="5" y="2.5" width="14" height="2.5" rx="1" fill="#9C6340"></rect><rect x="5" y="19" width="14" height="2.5" rx="1" fill="#9C6340"></rect><path d="M7 5h10c0 4.5-4 5.5-4 7s4 2.5 4 7H7c0-4.5 4-5.5 4-7S7 9.5 7 5z" fill="#EAF6FB" stroke="#5A3A22" stroke-width="1.2"></path><path d="M8.6 7h6.8c-.6 2-3.4 3-3.4 5-0-2-2.8-3-3.4-5z" fill="#FEBF04"></path><path d="M9 18.6c.6-2 3-2.6 3-4 0 1.4 2.4 2 3 4z" fill="#FE4D01"></path></svg></sc-if><sc-if value="{{ m.i1 }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="display:block"><rect x="9.5" y="2.5" width="5" height="14" rx="2.5" fill="#FFFFFF" stroke="#5A3A22" stroke-width="1.2"></rect><rect x="11" y="8" width="2" height="9" fill="#FE4D01"></rect><circle cx="12" cy="18" r="3.8" fill="#FE4D01" stroke="#5A3A22" stroke-width="1.2"></circle><path d="M15.5 5.5h2M15.5 8.5h2M15.5 11.5h2" stroke="#5A3A22" stroke-width="1.2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{ m.i2 }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" style="display:block"><circle cx="12" cy="12" r="10" fill="none" stroke="#FE4D01" stroke-width="2.2"></circle><circle cx="12" cy="12" r="7.6" fill="none" stroke="#FE4D01" stroke-width="1"></circle><text x="12" y="16.4" text-anchor="middle" font-family="Jua, sans-serif" font-size="12" fill="#FE4D01">光</text></svg></sc-if></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; text-align: left"><span style="font-size: 15px; font-weight: 700">{{ m.title }}</span><span style="font-size: 12px; color: #5C665F">{{ m.sub }}</span></span>
+<span style="{{ m.actStyle }}">{{ m.act }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ reqSent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 10px; align-items: center; background: #EAF9F1; border-radius: 16px; padding: 10px 12px">
+<img src="assets/friend-lockey.png" alt="락키" style="width: 44px; height: 44px; image-rendering: pixelated">
+<span style="font-size: 13px; line-height: 1.5">"새로운 회복 스팟 발견! 광맵 등록 요청 보냈어."</span>
+</div>
+</sc-if>
+<sc-if value="{{ hasTags }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 10px; align-items: center; background: #FFF6E0; border-radius: 16px; padding: 10px 12px">
+<img src="assets/friend-banau.png" alt="바나우" style="width: 44px; height: 44px; image-rendering: pixelated">
+<span style="font-size: 13px; line-height: 1.5">"고른 한 줄 평, 후기에 그대로 넣어 줄게!"</span>
+</div>
+</sc-if>
+</div>
+<div style="background: #FAFAF7; padding: 10px 20px 22px; flex-shrink: 0; border-top: 1px solid #E3E8E4">
+<button onClick="{{ finish }}" style="width: 100%; height: 56px; border-radius: 16px; border: none; background: #026135; color: #FAFAF7; font-size: 17px; font-weight: 700">완료</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.review }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 844px">
+<header style="display: flex; align-items: center; gap: 4px; padding: 12px 12px 6px; flex-shrink: 0"><button aria-label="뒤로" onClick="{{ backDone }}" style="width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-family: 'Jua', sans-serif; font-size: 19px">후기 쓰기</span></header>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 110px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 18px; padding: 12px 14px">
+<span style="{{ rvRing }}"><sc-if value="{{ dFaceT.f0 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-0-deol-pullim.svg" alt="" style="width: 40px; height: 40px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ dFaceT.f1 }}" hint-placeholder-val="{{ true }}"><img src="assets/face-1-gaeun.svg" alt="" style="width: 40px; height: 40px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ dFaceT.f2 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-2-choego-gaeun.svg" alt="" style="width: 40px; height: 40px; display: block; image-rendering: pixelated"></sc-if></span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-family: 'Jua', sans-serif; font-size: 20px">{{ placeName }}</span><span style="font-size: 12.5px; color: #5C665F">{{ rvSub }}</span></div>
+</div>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px">이 사우나, 몇 점이에요?</h2>
+<div role="radiogroup" aria-label="별점" style="display: flex; gap: 6px">
+<sc-for list="{{ stars }}" as="sr" hint-placeholder-count="5"><button role="radio" aria-checked="{{ sr.on }}" aria-label="{{ sr.label }}" onClick="{{ sr.pick }}" style="width: 48px; height: 48px; border: none; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z" fill="{{ sr.fill }}" stroke="#C99600" stroke-width="1.2" stroke-linejoin="round"></path></svg></button></sc-for>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 21px">한 줄 평 <span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12.5px; color: #5C665F">기록에서 고른 건 미리 체크돼 있어요</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tagOpts }}" as="t" hint-placeholder-count="8"><button aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<label for="rvText" style="font-family: 'Jua', sans-serif; font-size: 21px">후기</label>
+<input id="rvText" value="{{ rvText }}" onChange="{{ onRvText }}" placeholder="다른 사람에게 알려 주고 싶은 점을 써 주세요" style="height: 50px; border: 1.5px solid #CBD3CD; border-radius: 14px; padding: 0 14px; font: inherit; font-size: 15px; background: #FFFFFF; color: #2D3731; box-sizing: border-box">
+<span style="font-size: 12px; color: #5C665F">광일기 메모를 미리 넣어 두었어요. 고쳐서 올려도 돼요.</span>
+</section>
+<div style="display: flex; gap: 10px; align-items: center; background: #FFF6E0; border-radius: 16px; padding: 10px 12px">
+<img src="assets/friend-banau.png" alt="바나우" style="width: 44px; height: 44px; image-rendering: pixelated">
+<span style="font-size: 13px; line-height: 1.5">"광맵 {{ placeName }} 후기에 닉네임으로 공개돼. 광일기는 계속 나만 봐!"</span>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 22px; background: #FAFAF7; border-top: 1px solid #E3E8E4">
+<button onClick="{{ postReview }}" style="{{ rvBtnStyle }}">{{ rvBtnLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.course }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 844px">
+<header style="display: flex; align-items: center; gap: 4px; padding: 12px 12px 6px; flex-shrink: 0"><button aria-label="뒤로" onClick="{{ backDone }}" style="width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-family: 'Jua', sans-serif; font-size: 19px">{{ subTitle }}</span></header>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 110px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 24px">어떻게 광냈어요?</h1>
+<div style="background: #EAF9F1; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #026135; font-weight: 700">{{ recTitle }}</span>
+<span style="font-size: 13.5px">{{ recLine }}</span>
+<button onClick="{{ fillRec }}" style="align-self: flex-start; height: 40px; border-radius: 999px; border: 1.5px solid #026135; background: #FFFFFF; color: #026135; font-size: 13.5px; font-weight: 700; padding: 0 14px">추천대로 채우기</button>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 4px 14px">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F0F2F0">
+<span style="display: flex; flex-direction: column; flex: 1"><span style="font-size: 15px; font-weight: 700">{{ r.label }}</span><span style="font-size: 12px; color: #5C665F">{{ r.hint }}</span></span>
+<button aria-label="{{ r.minusLabel }}" onClick="{{ r.minus }}" style="width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid #CBD3CD; background: #FFFFFF; font-size: 18px; color: #2D3731">−</button>
+<span style="width: 56px; text-align: center; font-family: 'Fredoka', sans-serif; font-size: 18px; font-weight: 600">{{ r.val }}<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 500; color: #5C665F">{{ r.unit }}</span></span>
+<button aria-label="{{ r.plusLabel }}" onClick="{{ r.plus }}" style="width: 40px; height: 40px; border-radius: 12px; border: none; background: #026135; font-size: 18px; color: #FAFAF7">+</button>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5C665F; text-align: center">총 <span style="font-family: 'Fredoka', sans-serif; font-weight: 600; color: #026135">{{ totalMin }}</span>분 · 안 한 건 0으로 두면 돼요</p>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 22px; background: #FAFAF7; border-top: 1px solid #E3E8E4"><button onClick="{{ subSave }}" style="width: 100%; height: 54px; border-radius: 16px; border: none; background: #026135; color: #FAFAF7; font-size: 16px; font-weight: 700">저장</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.tags }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 844px">
+<header style="display: flex; align-items: center; gap: 4px; padding: 12px 12px 6px; flex-shrink: 0"><button aria-label="뒤로" onClick="{{ backDone }}" style="width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-family: 'Jua', sans-serif; font-size: 19px">{{ subTitle }}</span></header>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 110px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 24px">이 사우나 어땠어요?</h1>
+<p style="margin: 0; font-size: 13.5px; color: #5C665F">해당하는 걸 모두 골라요 · {{ placeName }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tagOpts }}" as="t" hint-placeholder-count="8"><button aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; color: #5C665F; line-height: 1.5">고른 한 줄 평은 후기로 올릴 때 미리 채워지고, 광맵 사우나 정보에 모여요.</p>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 22px; background: #FAFAF7; border-top: 1px solid #E3E8E4"><button onClick="{{ subSave }}" style="width: 100%; height: 54px; border-radius: 16px; border: none; background: #026135; color: #FAFAF7; font-size: 16px; font-weight: 700">저장</button></div>
+</div>
+</sc-if>
+
+
+
+<sc-if value="{{ s.guide }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 844px">
+<header style="display: flex; align-items: center; gap: 4px; padding: 12px 12px 6px; flex-shrink: 0"><button aria-label="뒤로" onClick="{{ goHome }}" style="width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><span style="font-family: 'Jua', sans-serif; font-size: 19px">광코스 추천</span></header>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 110px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<h1 style="margin: 0; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 25px; line-height: 1.3; flex: 1">오늘 컨디션<br>어때요?</h1>
+<img src="assets/friend-ppodeugi.png" alt="뽀득이" style="width: 60px; height: 60px; image-rendering: pixelated">
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ befores }}" as="b" hint-placeholder-count="5"><button aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" style="{{ b.style }}">{{ b.label }}</button></sc-for>
+</div>
+<section aria-label="추천 광코스" style="background: #026135; color: #FAFAF7; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'Jua', sans-serif; font-size: 18px">오늘의 광코스 · {{ rec.title }}</span>
+<span style="font-size: 12px; font-weight: 700; background: #FEBF04; color: #2D3731; border-radius: 999px; padding: 4px 10px; white-space: nowrap">× {{ rec.sets }}세트</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ rec.steps }}" as="st" hint-placeholder-count="3">
+<div style="background: #FAFAF7; color: #2D3731; border-radius: 14px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Fredoka', sans-serif; font-size: 12px; color: #5C665F">{{ st.no }}</span><span style="font-size: 14.5px; font-weight: 700">{{ st.name }}</span><span style="font-size: 13px; font-weight: 700; color: #C2410C">{{ st.time }}</span></div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; color: #CFF5E2">추천일 뿐이에요. 컨디션이 안 좋으면 무리하지 말고 쉬어요</p>
+</section>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 22px; background: #FAFAF7; border-top: 1px solid #E3E8E4">
+<button onClick="{{ goHome }}" style="width: 100%; height: 54px; border-radius: 16px; border: none; background: #026135; color: #FAFAF7; font-size: 16px; font-weight: 700">이 코스로 다녀올게요</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.detail }}" hint-placeholder-val="{{ false }}">
+<div style="height: 844px; display: flex; flex-direction: column">
+<div style="background-color: #DCEFF7; background-image: linear-gradient(#FFFFFF 2px, transparent 2px), linear-gradient(90deg, #FFFFFF 2px, transparent 2px); background-size: 28px 28px; padding: 12px 12px 18px; flex-shrink: 0">
+<div style="display: flex; align-items: center; gap: 4px">
+<button aria-label="뒤로" onClick="{{ goHome }}" style="width: 44px; height: 44px; border: none; background: none; color: #2D3731; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<span style="font-family: 'Jua', sans-serif; font-size: 19px">광일기</span>
+<button onClick="{{ editSel }}" style="margin-left: auto; height: 36px; border-radius: 999px; border: none; background: #FFFFFF; padding: 0 14px; font-size: 13px; color: #2D3731">수정</button>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 10px 0">
+<span style="{{ dRing }}"><sc-if value="{{ dFace.f0 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-0-deol-pullim.svg" alt="" style="width: 50px; height: 50px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ dFace.f1 }}" hint-placeholder-val="{{ true }}"><img src="assets/face-1-gaeun.svg" alt="" style="width: 50px; height: 50px; display: block; image-rendering: pixelated"></sc-if><sc-if value="{{ dFace.f2 }}" hint-placeholder-val="{{ false }}"><img src="assets/face-2-choego-gaeun.svg" alt="" style="width: 50px; height: 50px; display: block; image-rendering: pixelated"></sc-if></span>
+<div style="display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.92); border-radius: 12px; padding: 8px 12px">
+<span style="font-size: 12.5px; color: #5C665F">{{ selDate }}</span>
+<span style="font-family: 'Jua', sans-serif; font-size: 22px">{{ selLog.place }}</span>
+</div>
+</div>
+</div>
+<div class="scroll" style="flex: 1; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 12px"><span style="font-size: 12px; color: #5C665F">가기 전</span><p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">{{ selLog.before }}</p></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 12px"><span style="font-size: 12px; color: #5C665F">다녀온 뒤</span><p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">{{ selLog.after }}</p></div>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 15px; font-weight: 700">코스</span><span style="font-size: 13px; color: #5C665F">{{ selLog.totalLine }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ selLog.chips }}" as="ch" hint-placeholder-count="4"><span style="font-size: 13px; background: #EAF9F1; color: #026135; border-radius: 999px; padding: 6px 11px">{{ ch }}</span></sc-for>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700">사우나 한 줄 평</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ selLog.tags }}" as="tg" hint-placeholder-count="3"><span style="font-size: 13px; background: #FFF6E0; color: #9A3412; border-radius: 999px; padding: 6px 11px">{{ tg }}</span></sc-for>
+</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E3E8E4; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; font-weight: 700">한 줄 메모</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.6">{{ selLog.memoShow }}</p>
+</section>
+<button onClick="{{ detailReview }}" style="height: 52px; border-radius: 16px; border: none; background: #026135; color: #FAFAF7; font-size: 15px; font-weight: 700">{{ detailRvLabel }}</button>
+<p style="margin: 0; font-size: 12px; color: #5C665F; text-align: center">후기로 올리면 광맵에서 다른 사람도 볼 수 있어요</p>
+</div>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script>
+
+/* ===== 아주 작은 화면 렌더러: <template id="screen"> 의 {{ }} · sc-if · sc-for · onClick 을 그려 줘요 ===== */
+(function () {
+  var STORE_KEY = 'ttaegwang.gwangilgi.logs.v1';
+  var app = document.getElementById('app');
+  var tpl = document.getElementById('screen');
+  var comp = null, queued = false, vals = null;
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  DCLogic.prototype.setState = function (patch) {
+    Object.assign(this.state, typeof patch === 'function' ? patch(this.state) : patch);
+    schedule();
+  };
+  DCLogic.prototype.forceUpdate = function () { schedule(); };
+
+  function schedule() { if (!queued) { queued = true; queueMicrotask(render); } }
+
+  function lookup(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'), v = scope;
+    for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  function interp(str, scope) {
+    var whole = /^\s*\{\{([^}]*)\}\}\s*$/.exec(str);
+    if (whole) return lookup(whole[1], scope);
+    return str.replace(/\{\{([^}]*)\}\}/g, function (_, p) { var v = lookup(p, scope); return v == null ? '' : String(v); });
+  }
+  function build(node, scope, parent) {
+    if (node.nodeType === 3) { parent.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-if') {
+      if (lookup(node.getAttribute('value').replace(/[{}]/g, ''), scope)) kids(node, scope, parent);
+      return;
+    }
+    if (tag === 'sc-for') {
+      var list = lookup(node.getAttribute('list').replace(/[{}]/g, ''), scope) || [];
+      var as = node.getAttribute('as') || 'item';
+      list.forEach(function (item, i) { var s = Object.create(scope); s[as] = item; s.$index = i; kids(node, s, parent); });
+      return;
+    }
+    var el = document.createElementNS(node.namespaceURI, tag);
+    var value;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name;
+      if (name.indexOf('hint-') === 0) continue;
+      var v = interp(at.value, scope);
+      if (name.indexOf('on') === 0 && name.length > 2) {
+        if (typeof v === 'function') el.addEventListener(name === 'onchange' ? 'input' : name.slice(2), v);
+        continue;
+      }
+      if (name === 'value') value = v;
+      el.setAttribute(name, v === true ? 'true' : v === false ? 'false' : v == null ? '' : String(v));
+    }
+    kids(node, scope, el);
+    if (value !== undefined && 'value' in el) el.value = value == null ? '' : String(value);
+    parent.appendChild(el);
+  }
+  function kids(node, scope, parent) {
+    var c = node.content ? node.content.childNodes : node.childNodes;
+    for (var i = 0; i < c.length; i++) build(c[i], scope, parent);
+  }
+
+  var lastScreen = null;
+  function render() {
+    queued = false;
+    var active = document.activeElement, focusId = active && active.id, caret = null;
+    try { caret = active && active.selectionStart; } catch (e) {}
+    var scrolls = Array.prototype.map.call(app.querySelectorAll('.scroll'), function (e) { return e.scrollTop; });
+    vals = comp.renderVals();
+    var frag = document.createDocumentFragment();
+    kids(tpl, vals, frag);
+    app.replaceChildren(frag);
+    if (lastScreen === comp.state.screen) {
+      Array.prototype.forEach.call(app.querySelectorAll('.scroll'), function (e, i) { if (scrolls[i]) e.scrollTop = scrolls[i]; });
+      if (focusId) { var f = document.getElementById(focusId); if (f) { f.focus(); try { if (caret != null) f.setSelectionRange(caret, caret); } catch (e) {} } }
+    }
+    lastScreen = comp.state.screen;
+    if (window.tgSyncLogs) window.tgSyncLogs(comp.state.logs);
+  }
+
+  window.tgBoot = function (props) { comp = new Component(props); window.tgComp = comp; render(); };
+})();
+
+</script>
+<script>
+/* ===== 광일기 화면 로직 — 시안(v9)과 같은 화면, 실제 날짜 · 광맵 사우나 · 회원 저장으로 바꾼 버전 ===== */
+const TG = window.TTG || { api: '/wp-json/tgd/v1/', tgb: '/wp-json/tgb/v1/', nonce: '', app: '/wp-content/plugins/ttaegwang-app/app/', ajax: '/wp-admin/admin-ajax.php' };
+const kstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const pad = (n) => (n < 10 ? '0' : '') + n;
+const ymd = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+const partsOf = (ds) => ds.split('-').map(Number);
+const dowOf = (ds) => { const p = partsOf(ds); return new Date(p[0], p[1] - 1, p[2]).getDay(); };
+const addDays = (ds, k) => { const p = partsOf(ds); const d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + k)); return d.toISOString().slice(0, 10); };
+const STG = [[0, '날계란', 'img/hd/stage1.png'], [1, '미지근란', 'img/hd/stage2.png'], [3, '노릇란', 'img/hd/stage3.png'], [6, '맥반석란', 'img/hd/gwangran.png'], [10, '반질광란', 'img/hd/stage5.png']];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const today = kstToday();
+    this.state = {
+      screen: 'home', view: 'cal', ym: today.slice(0, 7), sel: today, sheet: false,
+      justSaved: false, q: '', sauna: '', customName: '', reqAdd: true,
+      before: -1, face: -1,
+      course: { dry: 8, wet: 0, cool: 1, rest: 10, sets: 2 }, tagSel: {}, rvText: '', rating: 0, extraSel: {}, memo: '',
+      logs: (props && props.logs) || {}, me: (props && props.me) || null, rows: [], rvBusy: false, rvErr: ''
+    };
+  }
+  renderVals() {
+    const S = this.state, set = (p) => this.setState(p);
+    const today = kstToday();
+    const D = S.writeDay || today;
+    const FACES = [
+      { label: '덜 풀림', bg: '#9C9883', fg: '#2D2B20', badgeFg: '#FFFFFF', badgeBg: '#6B6852' },
+      { label: '개운함', bg: '#74D3B4', fg: '#0F4A39', badgeFg: '#FFFFFF', badgeBg: '#24795F' },
+      { label: '최고 개운', bg: '#3CCDF0', fg: '#0B4F66', badgeFg: '#FFFFFF', badgeBg: '#0E7AA0' }
+    ];
+    /* 광맵 사우나: 검색 전엔 최근 간 곳 · 찜한 곳, 검색하면 이름 · 동네 · 주소로 찾아요 */
+    const rows = S.rows, byId = (id) => rows.find((r) => r.id === id);
+    const recentIds = Object.keys(S.logs).sort().reverse().map((k) => S.logs[k].place_id).filter(Boolean);
+    const savedIds = (S.me && S.me.saved) || [];
+    const pickIds = [...new Set(recentIds.concat(savedIds))].slice(0, 6);
+    const toItem = (r) => ({ id: r.id, name: r.n, area: r.gu + ' · ' + r.ty + (recentIds.indexOf(r.id) >= 0 ? ' · 최근 간 곳' : savedIds.indexOf(r.id) >= 0 ? ' · 찜한 곳' : '') });
+    const norm = (s) => String(s || '').replace(/\s+/g, '').toLowerCase();
+    const BEFORES = [
+      { label: '피곤해요', title: '피곤 모드', sets: 2, steps: [['건식', '8분'], ['쿨다운', '짧게'], ['휴식', '10분']], c: { dry: 8, wet: 0, cool: 1, rest: 10, sets: 2 } },
+      { label: '몸이 뭉쳤어요', title: '뭉침 모드', sets: 2, steps: [['습식', '10분'], ['휴식', '10분'], ['건식', '6분']], c: { dry: 6, wet: 10, cool: 0, rest: 10, sets: 2 } },
+      { label: '머리가 복잡해요', title: '비우기 모드', sets: 3, steps: [['건식', '8분'], ['쿨다운', '짧게'], ['휴식', '15분']], c: { dry: 8, wet: 0, cool: 1, rest: 15, sets: 3 } },
+      { label: '잠을 설쳤어요', title: '느긋 모드', sets: 1, steps: [['습식', '8분'], ['휴식', '15분'], ['마무리', '물 한 잔']], c: { dry: 0, wet: 8, cool: 0, rest: 15, sets: 1 } },
+      { label: '그냥 개운하고 싶어요', title: '기본 모드', sets: 3, steps: [['건식', '8분'], ['쿨다운', '짧게'], ['휴식', '10분']], c: { dry: 8, wet: 0, cool: 1, rest: 10, sets: 3 } }
+    ];
+    const TAGS = ['물 깨끗해요', '한산해요', '사우나 뜨거워요', '쿨다운 시원해요', '휴게 공간 좋아요', '수건 넉넉해요', '가성비 좋아요', '다시 갈래요'];
+    const EXTRAS = ['세신', '식혜', '바나나 우유', '맥반석 계란', '마사지', '수면실'];
+    const ROWS = [
+      { k: 'dry', label: '건식 사우나', hint: '1세트 기준', unit: '분', step: 1 },
+      { k: 'wet', label: '습식 사우나', hint: '1세트 기준', unit: '분', step: 1 },
+      { k: 'cool', label: '쿨다운', hint: '찬물 샤워 등', unit: '회', step: 1 },
+      { k: 'rest', label: '휴식', hint: '1세트 기준', unit: '분', step: 5 },
+      { k: 'sets', label: '세트', hint: '위 코스 반복', unit: '번', step: 1 }
+    ];
+    const names = ['일', '월', '화', '수', '목', '금', '토'];
+    const md = (ds) => { const p = partsOf(ds); return p[1] + '월 ' + p[2] + '일'; };
+    const dayLabel = (ds) => md(ds) + ' (' + names[dowOf(ds)] + ')' + (ds === today ? ' · 오늘' : '');
+    const sc = S.screen, go = (screen) => set({ screen });
+    const fl = (f) => ({ f0: f === 0, f1: f === 1, f2: f === 2 });
+    const ringOf = (f, size) => 'width: ' + size + 'px; height: ' + size + 'px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; ';
+    const chipStyle = (on) => 'height: 42px; padding: 0 15px; border-radius: 999px; font-size: 14px; ' + (on ? 'border: 1.5px solid #026135; background: #026135; color: #FAFAF7; font-weight: 700;' : 'border: 1.5px solid #CBD3CD; background: #FFFFFF; color: #2D3731;');
+    const fmtCourse = (c) => { if (!c) return []; const o = []; if (c.dry) o.push('건식 ' + c.dry + '분'); if (c.wet) o.push('습식 ' + c.wet + '분'); if (c.cool) o.push('쿨다운 ' + c.cool + '회'); if (c.rest) o.push('휴식 ' + c.rest + '분'); o.push('× ' + c.sets + '세트'); return o; };
+    const total = (c) => (c.dry + c.wet + c.rest) * c.sets;
+
+    /* 달력: 보고 있는 달(S.ym) */
+    const [Y, M] = S.ym.split('-').map(Number);
+    const first = new Date(Y, M - 1, 1).getDay(), last = new Date(Y, M, 0).getDate();
+    const cellBase = 'height: 56px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; border-radius: 12px; color: #2D3731;';
+    const days = [];
+    for (let i = 0; i < first; i++) days.push(Object.assign({ n: '', aria: '빈 칸', cellStyle: cellBase + 'visibility: hidden;', numStyle: '', ring: 'width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;', pick: () => {} }, fl(-1)));
+    for (let n = 1; n <= last; n++) {
+      const ds = ymd(Y, M, n), L = S.logs[ds], isSel = ds === S.sel, isToday = ds === today, dow = dowOf(ds), f = L ? L.face : -1;
+      days.push(Object.assign({
+        n: String(n), aria: M + '월 ' + n + '일' + (L ? ', ' + FACES[f].label : '') + (isToday ? ', 오늘' : ''),
+        cellStyle: cellBase + (ds === D && S.justSaved && L ? 'background: #FFF0E6; outline: 2px solid #FE4D01; outline-offset: -2px;' : isSel ? 'background: #EAF9F1; outline: 2px solid #026135; outline-offset: -2px;' : ''),
+        numStyle: 'font-size: 12px; padding-top: 3px;' + (dow === 0 ? 'color: #C2410C;' : '') + (ds > today ? 'opacity: 0.4;' : '') + (isToday ? 'font-weight: 700; text-decoration: underline; text-underline-offset: 3px;' : ''),
+        ring: 'width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;', pick: () => set({ sel: ds, justSaved: S.justSaved && ds === D, sheet: true })
+      }, fl(f)));
+    }
+    const curYM = today.slice(0, 7);
+    const shiftYM = (k) => { const d = new Date(Y, M - 1 + k, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+
+    const L = S.logs[S.sel];
+    /* 광란이 단계: 마이광과 같은 기준(후기 · 광톡 · 광일기 수) */
+    const n = ((S.me && S.me.base) || 0) + Object.keys(S.logs).length;
+    let k = 0; STG.forEach((s, i) => { if (n >= s[0]) k = i; });
+    const nx = STG[k + 1];
+    const hpPct = nx ? Math.round((n - STG[k][0]) / (nx[0] - STG[k][0]) * 100) : 100;
+    const monthCount = Object.keys(S.logs).filter((d) => d.slice(0, 7) === curYM).length;
+    const viewKeys = Object.keys(S.logs).filter((d) => d.slice(0, 7) === S.ym);
+    const badge = 'font-size: 12px; font-weight: 700; border-radius: 999px; padding: 5px 10px; white-space: nowrap;';
+    const selLog = L ? {
+      place: L.place,
+      beforeLine: L.before >= 0 ? ' · ' + BEFORES[L.before].label + ' → ' + FACES[L.face].label : '',
+      beforeLine2: L.before >= 0 ? ' · 가기 전엔 ' + BEFORES[L.before].label : '',
+      hasMemo: !!L.memo, memo: L.memo, memoShow: L.memo || '메모 없이 찍었어요.',
+      before: L.before >= 0 ? BEFORES[L.before].label : '안 골랐어요', after: FACES[L.face].label,
+      chips: L.course ? fmtCourse(L.course).concat(L.extras) : (L.extras.length ? L.extras : ['코스 기록 없음']),
+      totalLine: L.course ? '총 ' + total(L.course) + '분' : '',
+      tags: L.tags.length ? L.tags : ['아직 없음'], hasTags: L.tags.length > 0, tagList: L.tags
+    } : { place: '', beforeLine: '', beforeLine2: '', hasMemo: false, memo: '', memoShow: '', before: '', after: '', chips: [], totalLine: '', tags: [], hasTags: false, tagList: [] };
+
+    const q = S.q.trim();
+    const found = q ? rows.filter((r) => norm(r.n + r.gu + r.ad).indexOf(norm(q)) >= 0).slice(0, 8) : pickIds.map(byId).filter(Boolean);
+    const saunas = found.map(toItem).map((x) => {
+      const on = S.sauna === x.id;
+      return { name: x.name, area: x.area, on: on ? 'true' : 'false', pick: () => set({ sauna: x.id }),
+        style: 'min-height: 62px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 12px; border-radius: 14px; background: #FFFFFF; color: #2D3731; text-align: left; ' + (on ? 'border: 2px solid #026135; background: #EAF9F1;' : 'border: 1px solid #E3E8E4;') };
+    });
+    const noResult = !!q && rows.length > 0 && saunas.length === 0;
+    const isCustom = S.sauna === 'custom';
+    const picked = isCustom ? null : byId(S.sauna);
+    const placeNow = isCustom ? S.customName : (picked ? picked.n : '');
+    const befores = BEFORES.map((b, i) => ({ label: b.label, on: S.before === i ? 'true' : 'false', style: chipStyle(S.before === i), pick: () => set({ before: S.before === i && sc === 'write' ? -1 : i }) }));
+    const faceOpts = FACES.map((F, i) => Object.assign({
+      label: F.label, on: S.face === i ? 'true' : 'false', pick: () => set({ face: i }), ring: ringOf(i, 54),
+      style: 'height: 112px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #2D3731; ' + (S.face === i ? 'border: 2.5px solid #026135; background: #EAF9F1;' : 'border: 1.5px solid #CBD3CD; background: #FFFFFF;')
+    }, fl(i)));
+
+    const canSave = !!placeNow && S.face >= 0;
+    const save = () => {
+      if (!canSave) return;
+      const logs = Object.assign({}, S.logs);
+      const old = S.editing && logs[D] ? logs[D] : null;
+      const samePlace = old && old.place === placeNow;
+      logs[D] = { place: placeNow, place_id: picked ? picked.id : '', place_custom: isCustom, map_request: isCustom && S.reqAdd, before: S.before, face: S.face, course: old ? old.course : null, tags: samePlace ? old.tags : [], extras: EXTRAS.filter((e, i) => S.extraSel[i]), memo: S.memo.trim(), reviewed: samePlace ? !!old.reviewed : false, rating: samePlace ? old.rating : 0, rvText: samePlace ? old.rvText : '' };
+      set({ logs, sel: D, ym: D.slice(0, 7), screen: 'done', tagSel: {}, editing: false });
+    };
+    const T = S.logs[D];
+    const upd = (patch) => { const logs = Object.assign({}, S.logs); logs[D] = Object.assign({}, logs[D], patch); return logs; };
+    const subSave = () => {
+      if (!T) return go('done');
+      if (sc === 'course') set({ logs: upd({ course: Object.assign({}, S.course) }), screen: 'done' });
+      else if (sc === 'tags') set({ logs: upd({ tags: TAGS.filter((t, i) => S.tagSel[i]) }), screen: 'done' });
+    };
+    const recB = BEFORES[(T && T.before >= 0) ? T.before : (S.before >= 0 ? S.before : 4)];
+    const iconBase = 'width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: \'Jua\', sans-serif; font-size: 18px; flex-shrink: 0;';
+    const addBtn = 'display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 16px; color: #2D3731; ';
+    const mk = (icon, title, emptySub, filledSub, filled, open, bg, fg) => ({
+      icon, title, open, sub: filled ? filledSub : emptySub,
+      style: addBtn + (filled ? 'background: #FFFFFF; border: 1px solid #E3E8E4;' : 'background: #FFFFFF; border: 1.5px dashed #B9C7BE;'),
+      iconStyle: iconBase + 'background: ' + bg + '; color: ' + fg + ';',
+      act: filled ? '수정' : '+ 추가',
+      actStyle: 'flex-shrink: 0; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 6px 12px; ' + (filled ? 'background: #F0F2F0; color: #5C665F;' : 'background: #EAF9F1; color: #026135;')
+    });
+    const canReview = !!(T && T.place_id);
+    const moreCards = [
+      mk('코', '코스', '세트·시간 · 추천대로 채우기 가능', T && T.course ? fmtCourse(T.course).join(' ') : '', !!(T && T.course), () => set({ screen: 'course', course: (T && T.course) ? Object.assign({}, T.course) : Object.assign({}, recB.c) }), '#FFF6E0', '#C2410C'),
+      mk('평', '사우나 한 줄 평', '물 깨끗해요, 한산해요…', T && T.tags.length ? T.tags.join(' · ') : '', !!(T && T.tags.length), () => { const ts = {}; if (T) TAGS.forEach((x, i) => { if (T.tags.indexOf(x) >= 0) ts[i] = true; }); set({ screen: 'tags', tagSel: ts }); }, '#FFF0E6', '#C2410C'),
+      mk('光', '후기로도 올리기', canReview ? '별점과 한 줄 평 · 광맵에 공개' : '광맵에 있는 사우나만 후기를 올릴 수 있어요', T && T.reviewed ? '광맵에 올렸어요 · 별 ' + T.rating + '개' : '', !!(T && T.reviewed), () => { if (!canReview || (T && T.reviewed)) return; const ts = {}; if (T) TAGS.forEach((x, i) => { if (T.tags.indexOf(x) >= 0) ts[i] = true; }); set({ screen: 'review', tagSel: ts, rvText: (T && (T.rvText || T.memo)) || '', rating: (T && T.rating) || 0, rvErr: '' }); }, '#FFF0E6', '#FE4D01')
+    ].map((m, i) => Object.assign(m, { i0: i === 0, i1: i === 1, i2: i === 2 }));
+    const crow = ROWS.map((r) => {
+      const v = S.course[r.k], min = r.k === 'sets' ? 1 : 0;
+      const ch = (d) => { const c = Object.assign({}, S.course); c[r.k] = Math.max(min, Math.min(r.k === 'sets' ? 9 : 60, c[r.k] + d)); set({ course: c }); };
+      return { label: r.label, hint: r.hint, unit: r.unit, val: String(v), minus: () => ch(-r.step), plus: () => ch(r.step), minusLabel: r.label + ' 줄이기', plusLabel: r.label + ' 늘리기' };
+    });
+    const toggle = (key, i) => () => { const x = Object.assign({}, S[key]); x[i] = !x[i]; set({ [key]: x }); };
+    const doneFace = T ? T.face : 2;
+    const subTitles = { course: '코스 남기기', tags: '사우나 한 줄 평' };
+    const recG = BEFORES[S.before >= 0 ? S.before : 4];
+    const newWrite = (day) => ({ screen: 'write', writeDay: day, face: -1, before: -1, q: '', memo: '', sauna: pickIds[0] || '', customName: '', extraSel: {}, sheet: false, editing: false });
+    const editWrite = (day) => { const G = S.logs[day]; if (!G) return newWrite(day); const ex = {}; EXTRAS.forEach((e, i) => { if (G.extras.indexOf(e) >= 0) ex[i] = true; }); return { screen: 'write', writeDay: day, face: G.face, before: G.before, q: G.place_id ? '' : G.place, memo: G.memo || '', sauna: G.place_id || (G.place_custom ? 'custom' : ''), customName: G.place_custom ? G.place : '', reqAdd: !!G.map_request, extraSel: ex, sheet: false, editing: true }; };
+    const reviewOpen = (day) => { const G = S.logs[day]; if (!G || !G.place_id || G.reviewed) return; const ts = {}; TAGS.forEach((x, i) => { if (G.tags.indexOf(x) >= 0) ts[i] = true; }); set({ writeDay: day, screen: 'review', tagSel: ts, rvText: G.rvText || G.memo || '', rating: G.rating || 0, rvErr: '' }); };
+    const rvLen = (S.rvText || '').trim().length;
+    const rvReady = S.rating > 0 && rvLen >= 10 && !S.rvBusy;
+    const postReview = () => {
+      if (!rvReady || !T || !T.place_id) return;
+      const tags = TAGS.filter((x, i) => S.tagSel[i]);
+      set({ rvBusy: true, rvErr: '' });
+      fetch(TG.tgb + 'reviews', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'X-WP-Nonce': TG.nonce }, body: JSON.stringify({ id: T.place_id, stars: S.rating, text: S.rvText.trim(), fac: [], tags, nick: (S.me && S.me.nick) || '' }) })
+        .then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+        .then(({ ok, d }) => { if (!ok) throw new Error(d.error || '올리지 못했어요'); set({ rvBusy: false, logs: upd({ reviewed: true, rating: S.rating, rvText: S.rvText.trim(), tags }), me: Object.assign({}, S.me, { base: ((S.me && S.me.base) || 0) + 1 }), screen: 'done' }); try { window.parent.tgdDirty && window.parent.tgdDirty(); } catch (e) {} })
+        .catch((e) => set({ rvBusy: false, rvErr: e.message || '올리지 못했어요. 잠시 뒤 다시 시도해 주세요' }));
+    };
+
+    return {
+      H: '844',
+      s: { review: sc === 'review', home: sc === 'home', write: sc === 'write', done: sc === 'done', course: sc === 'course', tags: sc === 'tags', guide: sc === 'guide', detail: sc === 'detail' },
+      days, monthCount: String(monthCount), hpPct: String(hpPct),
+      hpBar: 'height: 100%; width: ' + hpPct + '%; background: #4DDFA4; border-radius: 999px;',
+      lvLabel: 'Lv.' + (k + 1) + ' ' + STG[k][1], charImg: TG.app + STG[k][2], charAlt: STG[k][1] + ' 광란이',
+      curMonth: Number(curYM.slice(5)) + '월', nextLabel: nx ? nx[1] + '까지' : '최고 단계',
+      monthTitle: Y + '년 ' + M + '월', monthName: M + '월',
+      prevMonth: () => set({ ym: shiftYM(-1), sheet: false }), nextMonth: () => { if (S.ym < curYM) set({ ym: shiftYM(1), sheet: false }); },
+      selDate: dayLabel(S.sel),
+      selHas: !!L, selEmpty: !L, selLog,
+      selFaceLabel: L ? FACES[L.face].label : '기록 없음',
+      selBadge: badge + (L ? 'background: ' + FACES[L.face].badgeBg + '; color: ' + FACES[L.face].badgeFg + ';' : 'background: #F0F2F0; color: #5C665F;'),
+      openDetail: () => set({ screen: 'detail', sheet: false }),
+      sheetOpen: sc === 'home' && !!S.sheet && !!L,
+      emptySheetOpen: sc === 'home' && !!S.sheet && !L, canWriteSel: S.sel <= today, futureSel: S.sel > today,
+      writeSel: () => set(newWrite(S.sel)),
+      writeDayChips: [0, 1, 2, 3, 4, 5, 6].map((i) => { const ds = addDays(today, -i), on = ds === D, has = !!S.logs[ds] && ds !== D; const p = partsOf(ds); return { label: (ds === today ? '오늘' : p[2] + '일') + ' (' + names[dowOf(ds)] + ')', on: on ? 'true' : 'false', pick: () => set({ writeDay: ds }), style: 'flex-shrink: 0; height: 40px; padding: 0 13px; border-radius: 999px; font-size: 13.5px; ' + (on ? 'border: 1.5px solid #026135; background: #026135; color: #FAFAF7; font-weight: 700;' : 'border: 1.5px solid #CBD3CD; background: #FFFFFF; color: #2D3731;') + (has ? 'opacity: 0.45;' : ''), aria: has ? '이미 기록한 날' : '' }; }),
+      writeDayLabel: dayLabel(D),
+      writeDayHas: !!S.logs[D] && sc === 'write', closeSheet: () => set({ sheet: false }), sheetRing: ringOf(L ? L.face : -1, 60),
+      ctaLabel: S.logs[today] ? '오늘 기록 보기' : '오늘 광 찍기',
+      ctaAction: S.logs[today] ? () => set({ sel: today, writeDay: today, ym: curYM, screen: 'detail', sheet: false }) : () => set(newWrite(today)),
+      ctaStyle: 'width: 100%; height: 56px; border-radius: 16px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; ' + (S.logs[today] ? 'border: 2px solid #026135; background: #FFFFFF; color: #026135;' : 'border: none; background: #FE4D01; color: #FFFFFF; box-shadow: 0 6px 0 #B53600;'), openGuide: () => go('guide'),
+      startWrite: () => set(newWrite(today)),
+      goHome: () => set({ screen: 'home', justSaved: false }), backDone: () => go('done'),
+      finish: () => set({ screen: 'home', view: 'cal', sel: D, ym: D.slice(0, 7), justSaved: true, sheet: false }),
+      justSavedSel: !!S.justSaved && S.sel === D && !!S.logs[D],
+      q: S.q, onQ: (e) => set({ q: e.target.value }), saunas, befores, faceOpts,
+      sauHint: rows.length ? (q ? '이름 · 동네로 찾은 광맵 사우나예요' : (pickIds.length ? '최근 간 곳 · 찜한 곳이에요 · 다른 곳은 이름으로 검색해 보세요' : '사우나 이름이나 동네를 검색해 보세요')) : '광맵 사우나 목록을 불러오는 중이에요…',
+      save, saveLabel: canSave ? '광 찍기' : (!placeNow ? '어디서 광냈는지 골라 주세요' : '다녀온 느낌을 골라 주세요'),
+      saveStyle: 'width: 100%; height: 56px; border-radius: 16px; border: none; font-size: 16px; font-weight: 700; ' + (canSave ? 'background: #FE4D01; color: #FFFFFF; box-shadow: 0 5px 0 #B53600;' : 'background: #E3E8E4; color: #5C665F;'),
+      doneFace: fl(doneFace),
+      doneLine: (T ? T.place : '') + ' · ' + FACES[doneFace].label + ' · ' + Number(D.slice(5, 7)) + '월 ' + Object.keys(S.logs).filter((d) => d.slice(0, 7) === D.slice(0, 7)).length + '번째',
+      moreCards, hasTags: !!(T && T.tags.length),
+      subTitle: subTitles[sc] || '', subSave,
+      recTitle: '추천 광코스 · ' + recB.title + (T && T.before >= 0 ? ' (가기 전: ' + BEFORES[T.before].label + ')' : ''),
+      recLine: recB.steps.map((s) => s[0] + ' ' + s[1]).join(' → ') + ' × ' + recB.sets + '세트',
+      fillRec: () => set({ course: Object.assign({}, recB.c) }),
+      rows: crow, totalMin: String(total(S.course)),
+      placeName: T ? T.place : '',
+      tagOpts: TAGS.map((t, i) => ({ label: t, on: S.tagSel[i] ? 'true' : 'false', style: chipStyle(!!S.tagSel[i]), pick: toggle('tagSel', i) })),
+      extraOpts: EXTRAS.map((t, i) => ({ label: t, on: S.extraSel[i] ? 'true' : 'false', style: chipStyle(!!S.extraSel[i]), pick: toggle('extraSel', i) })),
+      memo: S.memo, memoLen: String(S.memo.length), onMemo: (e) => set({ memo: e.target.value.slice(0, 60) }),
+      rec: { title: recG.title, sets: String(recG.sets), steps: recG.steps.map((s, i) => ({ no: String(i + 1), name: s[0], time: s[1] })) },
+      dFaceT: fl(T ? T.face : -1), rvRing: ringOf(T ? T.face : -1, 48),
+      rvSub: T ? md(D) + ' · ' + FACES[T.face].label + (T.extras.length ? ' · ' + T.extras.join(', ') : '') : '',
+      stars: [1, 2, 3, 4, 5].map((s) => ({ label: '별 ' + s + '개', on: (S.rating || 0) === s ? 'true' : 'false', fill: s <= (S.rating || 0) ? '#FEBF04' : '#FFFFFF', pick: () => set({ rating: s }) })),
+      rvText: S.rvText || '', onRvText: (e) => set({ rvText: e.target.value.slice(0, 200) }),
+      postReview,
+      rvBtnLabel: S.rvBusy ? '올리는 중…' : S.rvErr ? S.rvErr : !(S.rating > 0) ? '별점을 골라 주세요' : rvLen < 10 ? '후기를 10자 이상 써 주세요 (' + rvLen + '/10)' : '광맵에 후기 올리기',
+      rvBtnStyle: 'width: 100%; height: 56px; border-radius: 16px; border: none; font-size: 16px; font-weight: 700; ' + (rvReady ? 'background: #FE4D01; color: #FFFFFF; box-shadow: 0 5px 0 #B53600;' : 'background: #E3E8E4; color: #5C665F;'),
+      dFace: fl(L ? L.face : -1), dRing: ringOf(L ? L.face : -1, 64),
+      selFace: fl(L ? L.face : -1), selRing: ringOf(L ? L.face : -1, 34),
+      noResult, hasResult: !noResult,
+      customOn: isCustom ? 'true' : 'false',
+      customLabel: isCustom ? '‘' + S.customName + '’(으)로 기록할게요' : '‘' + S.q.trim() + '’ 이름으로 기록하기',
+      customCheck: 'width: 22px; height: 22px; border-radius: 50%; display: ' + (isCustom ? 'flex' : 'none') + '; align-items: center; justify-content: center; background: #FEBF04; flex-shrink: 0;',
+      pickCustom: () => set({ sauna: 'custom', customName: S.q.trim().slice(0, 40) }),
+      customStyle: 'height: 48px; border-radius: 12px; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; ' + (isCustom ? 'border: 2px solid #026135; background: #026135; color: #FAFAF7;' : 'border: 1.5px solid #026135; background: #FFFFFF; color: #026135;'),
+      reqAdd: !!S.reqAdd, toggleReq: () => set({ reqAdd: !S.reqAdd }),
+      reqBox: 'width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: ' + (S.reqAdd ? '#026135' : '#FFFFFF') + '; border: 1.5px solid ' + (S.reqAdd ? '#026135' : '#CBD3CD') + ';',
+      reqSent: !!(T && T.map_request),
+      isCal: S.view === 'cal', isList: S.view === 'list', isCalStr: S.view === 'cal' ? 'true' : 'false', isListStr: S.view === 'list' ? 'true' : 'false',
+      showCal: () => set({ view: 'cal' }), showList: () => set({ view: 'list' }),
+      calTab: 'height: 40px; border-radius: 9px; border: none; font-size: 14px; ' + (S.view === 'cal' ? 'background: #FFFFFF; color: #026135; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.12);' : 'background: transparent; color: #5C665F;'),
+      listTab: 'height: 40px; border-radius: 9px; border: none; font-size: 14px; ' + (S.view === 'list' ? 'background: #FFFFFF; color: #026135; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.12);' : 'background: transparent; color: #5C665F;'),
+      listEmpty: viewKeys.length === 0,
+      listItems: viewKeys.sort().reverse().map((ds) => {
+        const G = S.logs[ds];
+        return Object.assign({
+          date: ds.slice(5).replace('-', '.'), place: G.place, label: FACES[G.face].label,
+          sub: (G.before >= 0 ? BEFORES[G.before].label + ' → ' + FACES[G.face].label : '다녀온 뒤 ' + FACES[G.face].label) + (G.course ? ' · ' + G.course.sets + '세트' : ''),
+          memo: G.memo || '메모 없음', memoStyle: 'font-size: 13px; line-height: 1.5; ' + (G.memo ? 'color: #2D3731; background: #FFF6E0; border-radius: 4px 12px 12px 12px; padding: 6px 10px;' : 'color: #8A948D;'),
+          badge: 'font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 8px; white-space: nowrap; background: ' + FACES[G.face].badgeBg + '; color: ' + FACES[G.face].badgeFg + ';',
+          ring: ringOf(G.face, 40), open: () => set({ sel: ds, writeDay: ds, screen: 'detail' })
+        }, fl(G.face));
+      }),
+      editSel: () => set(editWrite(S.sel)),
+      detailReview: () => reviewOpen(S.sel),
+      detailRvLabel: !L ? '' : L.reviewed ? '광맵에 후기를 올렸어요 · 별 ' + L.rating + '개' : L.place_id ? '이 기록, 후기로도 올리기' : '광맵에 없는 사우나는 후기를 올릴 수 없어요',
+      siteHome: ''
+    };
+  }
+}
+</script>
+<script>
+/* ===== 때광 블록 회원(카카오 로그인)과 연결: 기록 불러오기 · 바뀐 날짜만 저장하기 ===== */
+(function () {
+  const H = () => ({ 'content-type': 'application/json', 'X-WP-Nonce': TG.nonce });
+  const call = (url, opt) => fetch(url, Object.assign({ credentials: 'same-origin', cache: 'no-store' }, opt || {})).then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok, status: r.status, d })));
+  let synced = {}, queue = Promise.resolve();
+  const tell = () => { try { if (window.parent !== window && window.parent.tgdCount && window.tgComp) window.parent.tgdCount(Object.keys(window.tgComp.state.logs).length); } catch (e) {} };
+  window.tgSyncLogs = function (logs) {
+    const dates = new Set(Object.keys(logs).concat(Object.keys(synced)));
+    dates.forEach((ds) => {
+      const now = logs[ds] ? JSON.stringify(logs[ds]) : null;
+      if (now === (synced[ds] || null)) return;
+      if (now === null) delete synced[ds]; else synced[ds] = now;
+      queue = queue.then(() => now === null
+        ? call(TG.api + 'logs?date=' + ds, { method: 'DELETE', headers: H() })
+        : call(TG.api + 'logs', { method: 'POST', headers: H(), body: JSON.stringify({ date: ds, log: logs[ds] }) }))
+        .then(({ ok, status }) => { if (ok) tell(); else if (status === 401 || status === 403) gate(''); })
+        .catch(() => {});
+    });
+  };
+  function gate(login) {
+    const app = document.getElementById('app');
+    app.innerHTML = '<div style="width:390px;max-width:100%;height:520px;box-sizing:border-box;padding:56px 28px;background:#FAFAF7;font-family:\'Noto Sans KR\',sans-serif;color:#2D3731;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px">'
+      + '<img src="' + TG.app + 'img/hd/stage1.png" alt="" style="width:96px;image-rendering:pixelated">'
+      + '<h2 style="font-family:Jua,sans-serif;font-weight:400;font-size:24px;margin:0">로그인하고 광일기를 써 보세요</h2>'
+      + '<p style="margin:0;font-size:14px;line-height:1.6;color:#5C665F">광일기는 내 계정에만 저장돼요.<br>나만 볼 수 있어요.</p>'
+      + (login ? '<a href="' + login.replace(/"/g, '&quot;') + '" target="_top" style="display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px;border-radius:14px;background:#FEE500;color:rgba(0,0,0,.85);font-weight:700">카카오로 시작하기</a>' : '<a href="/my/" target="_top" style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:16px;background:#FE4D01;color:#fff;font-weight:700">마이광에서 로그인하기</a>')
+      + '</div>';
+  }
+  call(TG.ajax + '?action=tgb_me&back=' + encodeURIComponent('/my/')).then(({ d: me }) => {
+    if (!me || !me.logged) { gate(me && me.login); return; }
+    if (me.nonce) TG.nonce = me.nonce;
+    return Promise.all([
+      call(TG.api + 'logs', { headers: H() }),
+      call(TG.tgb + 'mine', { headers: H() }),
+      fetch(TG.app + 'saunas.json').then((r) => r.json()).catch(() => [])
+    ]).then(([lg, mine, raw]) => {
+      if (!lg.ok) { gate(me.login); return; }
+      const logs = (lg.d && lg.d.logs) || {};
+      Object.keys(logs).forEach((k) => { synced[k] = JSON.stringify(logs[k]); });
+      const m = mine.ok ? mine.d : {};
+      const base = ((m.talk || []).length) + ((m.reviews || []).length);
+      window.tgBoot({ logs: JSON.parse(JSON.stringify(logs)), me: { nick: m.name || '', saved: me.wish || [], base } });
+      const rows = (raw || []).map((r) => ({ id: r[0], n: r[1], ty: /호텔/.test(r[1]) ? '호텔 사우나' : r[2] === '대중 사우나 + 찜질' ? '대중 사우나' : r[2], gu: r[3], ad: r[4] }));
+      window.tgComp.setState({ rows });
+      tell();
+    });
+  }).catch(() => gate(''));
+})();
+</script>
+
+</body>
+</html>
