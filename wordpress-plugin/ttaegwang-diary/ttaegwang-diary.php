@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 때광 광일기
  * Description: 마이광에 '광일기' 탭을 더해요. 조원 시안(v9) 화면 그대로, 기록은 카카오로 로그인한 회원 계정에 저장돼요. '때광 블록'(로그인 · 후기)과 '때빼고 광내고 (출시 전 버전)'(사우나 목록 · 광란이 그림)이 켜져 있어야 해요. 관리: 도구 > 광일기 관리
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: 때광 팀
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TGD_VER', '1.0.0' );
+define( 'TGD_VER', '1.1.0' );
 define( 'TGD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TGD_URL', plugin_dir_url( __FILE__ ) );
 
@@ -50,7 +50,9 @@ add_action( 'template_redirect', function () {
 		define( 'DONOTCACHEPAGE', true ); // 회원마다 다른 화면이라 캐시하지 않아요
 	}
 	nocache_headers();
-	$h   = file_get_contents( TGD_DIR . 'app/index.html' );
+	$emb = isset( $_GET['embed'] ) ? sanitize_key( wp_unslash( $_GET['embed'] ) ) : '';
+	$pc  = isset( $_GET['pc'] ) || 'pc' === $emb; // 넓은 화면(PC)용 광일기
+	$h   = file_get_contents( TGD_DIR . ( $pc ? 'app/pc.html' : 'app/index.html' ) );
 	$cfg = array(
 		'api'   => rest_url( 'tgd/v1/' ),
 		'tgb'   => rest_url( 'tgb/v1/' ),
@@ -59,8 +61,17 @@ add_action( 'template_redirect', function () {
 		'ajax'  => admin_url( 'admin-ajax.php' ),
 	);
 	$add = '<script>window.TTG=' . wp_json_encode( $cfg ) . ';</script>';
-	if ( isset( $_GET['embed'] ) ) {
+	if ( $pc && '' !== $emb ) {
+		// 마이광 오른쪽 칸 안: 조원 PC 화면에서 위 메뉴 · 왼쪽 마이광 메뉴 · 제목은 마이광 것을 쓰고, 칸 너비에 맞춰요
+		$add .= '<style>html,body{background:transparent!important;margin:0}#app{width:100%!important;margin:0!important}#app>div{width:100%!important;background:transparent!important}#app>div>header{display:none!important}#app aside[aria-label="마이광 메뉴"]{display:none!important}#app>div>div:has(>aside){padding:0!important}#app main>div:first-child>div:first-child{display:none!important}#app main>div:first-child{justify-content:flex-end!important}</style>';
+	} elseif ( '' !== $emb ) {
 		$add .= '<style>html,body{background:transparent!important}#app{margin:0 auto!important;box-shadow:none!important;border-radius:0!important}</style>';
+	} elseif ( $pc ) {
+		// 따로 열었을 때: 좁은 화면이면 모바일 광일기로
+		$add .= '<script>if(1024>innerWidth)location.replace(location.pathname);</script>';
+	} else {
+		// 따로 열었을 때: 넓은 화면이면 PC 광일기로
+		$add .= '<script>if(innerWidth>=1024)location.replace(location.pathname+"?pc=1");</script>';
 	}
 	$h = preg_replace( '#</head>#i', $add . '</head>', $h, 1 );
 	$h = str_replace( 'src="assets/', 'src="' . esc_url( TGD_URL . 'app/assets/' ), $h );
