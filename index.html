@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 때광 최신본 · 2026-12-10 · 실제 사이트(ttaegwang26.mycafe24.com)와 같음 · 고치기 전에 README를 읽어 주세요 -->
 <html lang="ko">
 <head>
 <!-- Google Analytics 4 (때빼고 광내고) -->
@@ -3240,7 +3241,7 @@ body:has(.page[data-page="home"].on) footer{margin-top:0}
     <div class="map-wrap">
       <aside class="fpanel" id="fpanel">
         <div class="fp-head"><b>필터</b><button id="fReset">초기화</button><button class="fp-x" id="fClose" aria-label="필터 닫기">×</button></div>
-        <div class="fp-sec"><b>사우나 유형</b><div class="fp-chips" data-fk="type"><button data-v="대중 사우나">대중 사우나</button><button data-v="프라이빗 사우나">프라이빗 사우나</button><button data-v="호텔 사우나">호텔 사우나</button><button data-v="찜질방">찜질방</button><button data-v="한증막">한증막</button><button data-v="기타">기타</button></div></div>
+        <div class="fp-sec"><b>사우나 유형</b><div class="fp-chips" data-fk="type"><button data-v="대중 사우나">대중 사우나</button><button data-v="프라이빗 사우나">프라이빗 사우나</button><button data-v="호텔 사우나">호텔 사우나</button><button data-v="찜질방">찜질방</button><button data-v="한증막">한증막</button><button data-v="기타">기타</button><button data-v="여성 전용">여성 전용</button></div><small class="fp-note">여성 전용은 사우나 이름에 '여성'이 들어간 곳을 보여 드려요.</small></div>
         <div class="fp-sec" hidden><b>가격 <small>(1회 이용 기준)</small></b>
           <input type="range" id="fMax" min="10000" max="60000" step="5000" value="60000" aria-label="최대 가격">
           <div class="fp-range"><span>0원</span><b id="fMaxTxt">전체</b></div>
@@ -4023,7 +4024,7 @@ const tempLine=x=>Object.entries(x.tmp).slice(0,3).map(([k,v])=>`${TK[k][1].repl
 function hourly(i){const x=saunas[i],now=Math.min(23,Math.max(6,new Date().getHours()));const out=[];for(let h=6;h<=24;h++){let v=18+60*Math.exp(-Math.pow((h-20.5)/3,2))+18*Math.exp(-Math.pow((h-13)/2,2))+((i*7+h*13)%11)-5;if(x.t==='jjim'&&h>=22)v+=15;if(x.t==='hotel')v-=12;v=Math.max(6,Math.min(96,v));out.push(Math.round(v))}const target=[28,58,86][x.cr];const k=now-6;const d=target-out[k];for(let n=0;n<out.length;n++)out[n]=Math.max(6,Math.min(96,Math.round(out[n]+d*Math.exp(-Math.abs(n-k)/2.5))));return{out,now}}
 let sel=0,sortK='d';
 const F={calm:false,type:new Set(),price:new Set(),rate:0,spot:false,open:true,h24:false,late:false,dist:10,fac:new Set(),who:new Set(),max:60000};
-function match(x){if(F.type.size&&!F.type.has(x.t))return false;
+function match(x){const tn=F.type.size-(F.type.has('여성 전용')?1:0);if(tn&&!F.type.has(x.t))return false;
  if(x.pn>F.max)return false;
  if(F.price.size&&![...F.price].some(r=>{const[a,b]=r.split('-').map(Number);return x.pn>a-1&&x.pn<=b}))return false;
  if(x.s<F.rate)return false;if(F.spot&&!x.good)return false;if(F.open&&x.closed)return false;if(F.h24&&!x.h24)return false;if(F.late&&!x.late)return false;if(F.calm&&(x.closed||x.cr!==0))return false;
@@ -4992,7 +4993,8 @@ function rlSortF(){const P=window.TG_POP||{};const av=id=>{const s=rvOf(id);retu
   if(sortK==='rv')return (a,b)=>rvOf(b.id).n-rvOf(a.id).n||a.d-b.d;
   if(sortK==='rate')return (a,b)=>av(b.id)-av(a.id)||rvOf(b.id).n-rvOf(a.id).n||a.d-b.d;
   return (a,b)=>a.d-b.d}
-function rlMatch(x){if(F.type.size&&!F.type.has(x.ty))return false;
+const WOMEN='여성 전용',isWomen=n=>/여성|여자|우먼|레이디/.test(n||'');
+function rlMatch(x){const wo=F.type.has(WOMEN),tn=F.type.size-(wo?1:0);if(tn&&!F.type.has(x.ty))return false;if(wo&&!isWomen(x.n))return false;
   if(RL.q)return normQ(x.n+x.ad+x.gu).includes(normQ(RL.q));
   return x.d<=F.dist}
 const rlLinks=x=>{const n=encodeURIComponent(x.n);return `${x.tel?`<a href="tel:${escH(x.tel.replace(/[^0-9]/g,''))}">${escH(x.tel)}</a>`:''}<a href="https://map.kakao.com/link/search/${encodeURIComponent(x.gu+' '+x.n)}" target="_blank" rel="noopener">카카오맵에서 보기</a><a class="go" href="#s-${encodeURIComponent(x.id)}">상세 정보 보기</a>`};
@@ -5212,9 +5214,11 @@ function initKakao(){
     let meOv=null;
     /* 지도 크기가 바뀌어도(페이지 전환·창 크기 변경) 중심이 밀리지 않게:
        사용자가 지도를 직접 움직이기 전까지는 want(서울 중심 또는 내 위치)를 계속 중심으로 유지 */
-    let want=SEOUL;
-    const recenter=()=>{if(!mb.clientWidth)return;const c=want||map.getCenter();map.relayout();map.setCenter(c)};
-    K.event.addListener(map,'dragstart',()=>{want=null});
+    let want=SEOUL,fitList=null;
+    const applyFit=()=>{const b=new K.LatLngBounds();fitList.slice(0,60).forEach(x=>b.extend(LL_(x.lat,x.lng)));map.setBounds(b,40,40,40,40)};
+    const recenter=()=>{if(!mb.clientWidth)return;map.relayout();if(fitList){applyFit();return}const c=want||map.getCenter();map.setCenter(c)};
+    RS.refresh=()=>{recenter();setTimeout(recenter,250)};
+    K.event.addListener(map,'dragstart',()=>{want=null;fitList=null});
     K.event.addListener(map,'zoom_changed',()=>{want=null});
     new ResizeObserver(recenter).observe(mb);
     const locBtn=document.createElement('button');locBtn.className='map-loc';locBtn.type='button';locBtn.setAttribute('aria-label','내 위치로 이동');
@@ -5231,7 +5235,7 @@ function initKakao(){
         meOv=new K.CustomOverlay({map,position:here,content:d,xAnchor:.5,yAnchor:.5,zIndex:5});
         if(inSeoul(a,b)){map.setLevel(5);if(window.setRealRef)setRealRef(a,b,'내 위치',true)}
         else{map.setLevel(7);if(ask)toast('지금은 서울 사우나만 보여드려요')}
-        want=here;recenter();
+        want=here;fitList=null;recenter();
       },()=>{locBtn.classList.remove('busy');if(ask)toast('위치 권한을 허용하면 내 주변 사우나를 보여드려요');map.setLevel(9);want=SEOUL;recenter()},
       {enableHighAccuracy:false,timeout:8000,maximumAge:300000});
     };
@@ -5258,8 +5262,8 @@ function initKakao(){
       if(src)src.textContent=`카카오맵 · 서울 사우나 ${rows.length}곳 (서울시 목욕장업 인허가 정보)`;
       /* 목록 · 검색에서 쓰는 지도 조작 함수 */
       const byId={};rows.forEach((r,k)=>{byId[r[0]]={r,m:markers[k]}});
-      RS.focus=id=>{const o=byId[id];if(!o)return;want=null;map.setLevel(Math.min(map.getLevel(),4));map.panTo(o.m.getPosition());showCard(o.r)};
-      RS.fit=list=>{if(!list.length)return;want=null;if(list.length===1)return RS.focus(list[0].id);const b=new K.LatLngBounds();list.slice(0,60).forEach(x=>b.extend(LL_(x.lat,x.lng)));map.setBounds(b,40,40,40,40)};
+      RS.focus=id=>{const o=byId[id];if(!o)return;want=null;fitList=null;map.setLevel(Math.min(map.getLevel(),4));map.panTo(o.m.getPosition());showCard(o.r)};
+      RS.fit=list=>{if(!list.length)return;want=null;if(list.length===1)return RS.focus(list[0].id);fitList=list;map.relayout();applyFit();setTimeout(recenter,120);setTimeout(recenter,500)};
     }).catch(e=>console.warn('saunas.json을 불러오지 못했어요',e));
     const zb=mb.querySelectorAll('.map-zoom button');
     if(zb[0])zb[0].onclick=()=>map.setLevel(map.getLevel()-1,{animate:true});
@@ -5761,7 +5765,7 @@ function initKakao(){
 <script>
 (function(){
   const sec=document.getElementById('map');if(!sec)return;
-  const on=()=>{if(sec.classList.contains('mx-on'))return;sec.classList.add('mx-on');scrollTo(0,0);setTimeout(()=>{try{RS.map&&RS.map.relayout()}catch(_){}},60)};
+  const on=()=>{if(sec.classList.contains('mx-on'))return;sec.classList.add('mx-on');scrollTo(0,0);setTimeout(()=>{try{RS.refresh?RS.refresh():RS.map&&RS.map.relayout()}catch(_){}},60)};
   const off=()=>{sec.classList.remove('mx-on');scrollTo(0,0)};
   window.mxShow=on;
   const f=document.getElementById('mxSearch');
@@ -5867,7 +5871,7 @@ body.mx-start footer{margin-top:0}
   const back=document.getElementById('mxBack');if(back){back.textContent='‹';back.setAttribute('aria-label','처음 검색 화면으로');row.appendChild(back)}
   const form=document.getElementById('rlSearch');if(form)row.appendChild(form);
   top.appendChild(row);
-  const TY=['대중 사우나','프라이빗 사우나','호텔 사우나','찜질방','한증막','기타'];
+  const TY=['대중 사우나','프라이빗 사우나','호텔 사우나','찜질방','한증막','기타','여성 전용'];
   const chips=document.createElement('div');chips.className='mxr-chips';
   chips.innerHTML=`<button type="button" class="mxr-f" aria-label="필터 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>필터<b></b></button>`+TY.map(t=>`<button type="button" data-ty="${t}">${t.replace(' 사우나','')}</button>`).join('');
   top.appendChild(chips);
@@ -5911,7 +5915,7 @@ body.mx-start footer{margin-top:0}
   const _f=window.rlFocus;if(typeof _f==='function')window.rlFocus=rlFocus=function(id){if(innerWidth<=760)set(0);_f(id)};
   /* 헤더 높이 */
   const meas=()=>{const hd=document.querySelector('header')||document.querySelector('.nav');const tb=document.querySelector('.tabbar');if(hd)document.documentElement.style.setProperty('--mxTop',Math.round(hd.getBoundingClientRect().bottom+scrollY)+'px');if(tb)document.documentElement.style.setProperty('--mxBot',(getComputedStyle(tb).display==='none'?0:tb.offsetHeight)+'px')};
-  const sync=()=>{const on=sec.classList.contains('mx-on')&&location.hash==='#map';document.body.classList.toggle('mx-res',on);document.body.classList.toggle('mx-start',location.hash==='#map'&&!sec.classList.contains('mx-on'));if(on){meas();set(0);paintChips();try{if(innerWidth<=760)fillCards()}catch(_){};setTimeout(()=>{try{RS.map&&RS.map.relayout()}catch(_){}},80)}};
+  const sync=()=>{const on=sec.classList.contains('mx-on')&&location.hash==='#map';document.body.classList.toggle('mx-res',on);document.body.classList.toggle('mx-start',location.hash==='#map'&&!sec.classList.contains('mx-on'));if(on){meas();set(0);paintChips();try{if(innerWidth<=760)fillCards()}catch(_){};setTimeout(()=>{try{RS.refresh?RS.refresh():RS.map&&RS.map.relayout()}catch(_){}},80)}};
   new MutationObserver(sync).observe(sec,{attributes:true,attributeFilter:['class']});addEventListener('hashchange',sync);addEventListener('resize',()=>{if(document.body.classList.contains('mx-res'))meas()});
   sync();
 })();
