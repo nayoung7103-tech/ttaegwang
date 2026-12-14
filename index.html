@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 때광 최신본 · 2026-12-10 · 실제 사이트(ttaegwang26.mycafe24.com)와 같음 · 고치기 전에 README를 읽어 주세요 -->
+<!-- 때광 최신본 · 2026-12-14 · 실제 사이트(ttaegwang26.mycafe24.com)와 같음 · 고치기 전에 README를 읽어 주세요 -->
 <html lang="ko">
 <head>
 <!-- Google Analytics 4 (때빼고 광내고) -->
@@ -3228,7 +3228,7 @@ body:has(.page[data-page="home"].on) footer{margin-top:0}
 <script>
 (function(){
   const go=q=>{const i=document.querySelector('#rlSearch input');if(i)i.value=q;if(typeof rlSearch==='function')rlSearch(q);const m=document.getElementById('map');if(m)setTimeout(()=>scrollTo({top:m.getBoundingClientRect().top+scrollY-70,behavior:'smooth'}),60);try{gtag('event','map_search',{q,from:'map_hero'})}catch(_){}};
-  const f=document.getElementById('mxSearch');if(f)f.onsubmit=e=>{e.preventDefault();const q=f.querySelector('input').value.trim();if(q)go(q)};
+  const f=document.getElementById('mxSearch');if(f)f.onsubmit=e=>{e.preventDefault();const q=f.querySelector('input').value.trim();go(q)};
   
   const me=document.getElementById('mxMe');if(me)me.onclick=()=>{const b=document.getElementById('rlMe');if(b)b.click()};
 })();
@@ -3237,7 +3237,7 @@ body:has(.page[data-page="home"].on) footer{margin-top:0}
   <div class="wrap">
     <a class="course-link" href="#my-course" hidden><img class="px" src="img/hd/ppodeuk.png" alt=""><span><b>어디 갈지 고민돼요?</b> 오늘 내 상태로 광코스 추천받기</span><i>›</i></a>
     <button class="mx-back" type="button" id="mxBack">‹ 처음 검색 화면으로</button>
-    <div class="loc"><svg><use href="#i-pin"/></svg><span>기준 위치</span><b id="rlRef">서울 강남구 역삼동</b><button type="button" id="rlMe">내 위치로</button></div>
+    <div class="loc"><svg><use href="#i-pin"/></svg><span>기준 위치</span><b id="rlRef">기본 위치 · 역삼역</b><button type="button" id="rlMe">내 위치로</button></div>
     <div class="map-wrap">
       <aside class="fpanel" id="fpanel">
         <div class="fp-head"><b>필터</b><button id="fReset">초기화</button><button class="fp-x" id="fClose" aria-label="필터 닫기">×</button></div>
@@ -4984,7 +4984,7 @@ const RIC={'호텔 사우나':'lounge','프라이빗 사우나':'dry','대중 �
 /* 유형별 일러스트 — 이전 시안 사우나 사진(img/sauna)과 같은 짝: 대중=라커, 찜질 스파=습식, 찜질방=휴게실, 한증막=건식 */
 const RPH={'호텔 사우나':'lounge','프라이빗 사우나':'private','대중 사우나':'locker','대중 사우나 + 찜질':'wet','찜질방':'lounge','한증막':'dry','기타':'cold'};
 const rph=x=>`img/sauna/${RPH[x.ty]||'cold'}.svg`;
-const RL={ref:{lat:ME[0],lng:ME[1],label:'서울 강남구 역삼동',mine:false},rows:[],q:'',limit:20};
+const RL={ref:{lat:ME[0],lng:ME[1],label:'기본 위치 · 역삼역',mine:false},rows:[],q:'',limit:20};
 const normQ=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
 function rlDist(){RL.rows.forEach(x=>{x.d=Math.round(kmTo([RL.ref.lat,RL.ref.lng],[x.lat,x.lng])*10)/10})}
 function rlSortF(){const P=window.TG_POP||{};const av=id=>{const s=rvOf(id);return s.n?s.sum/s.n:0};
@@ -5236,7 +5236,7 @@ function initKakao(){
         if(inSeoul(a,b)){map.setLevel(5);if(window.setRealRef)setRealRef(a,b,'내 위치',true)}
         else{map.setLevel(7);if(ask)toast('지금은 서울 사우나만 보여드려요')}
         want=here;fitList=null;recenter();
-      },()=>{locBtn.classList.remove('busy');if(ask)toast('위치 권한을 허용하면 내 주변 사우나를 보여드려요');map.setLevel(9);want=SEOUL;recenter()},
+      },()=>{locBtn.classList.remove('busy');if(ask)toast('위치 권한이 꺼져 있어요. 주소창 왼쪽 아이콘 → 위치 → 허용으로 바꾼 뒤 다시 눌러 주세요');map.setLevel(9);want=SEOUL;recenter()},
       {enableHighAccuracy:false,timeout:8000,maximumAge:300000});
     };
     locBtn.onclick=()=>goMe(true);
@@ -5769,7 +5769,7 @@ function initKakao(){
   const off=()=>{sec.classList.remove('mx-on');scrollTo(0,0)};
   window.mxShow=on;
   const f=document.getElementById('mxSearch');
-  if(f)f.addEventListener('submit',()=>{if(f.querySelector('input').value.trim())on()});
+  if(f)f.addEventListener('submit',()=>{on()});
   const me=document.getElementById('mxMe');if(me)me.addEventListener('click',on);
   const b=document.getElementById('mxBack');if(b)b.onclick=off;
   /* 광맵으로 '바로 지도'가 필요한 링크(홈 지도 · 광맵 전체 보기 · 배너 검색)는 결과 화면으로 */
@@ -6209,5 +6209,47 @@ document.querySelectorAll('[data-hg]').forEach(b=>b.onclick=()=>{const g=documen
 <script>/* 고정 바(때광 스토리 목차 등)를 헤더 바로 아래에 붙이기 */
 (function(){const set=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdB',h.offsetHeight+'px')};set();addEventListener('resize',set);addEventListener('load',set)})();</script>
 <style>.sx-nav{top:var(--hdB,73px)!important}@media (min-width:1360px){.sx-nav{top:50%!important}}</style>
+<!-- 2026-12-14: 기본 위치 안내 · 광맵 첫 화면 필터 버튼 -->
+<style>
+.loc-note{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#FFF7E0;border:1px solid #F5DC8A;font-size:13.5px;line-height:1.5;color:var(--char,#2D3731)}
+.loc-note[hidden]{display:none}
+.loc-note b{color:var(--deep,#026135)}
+.loc-note button{all:unset;cursor:pointer;flex:none;font-weight:700;color:#fff;background:var(--deep,#026135);padding:7px 14px;border-radius:999px;font-size:13px}
+.mx-fwrap{text-align:center;position:relative;z-index:4}
+.mx-fbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:9px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--deep,#026135);color:var(--deep,#026135);font-weight:700;font-size:14px}
+.mx-fbtn:hover{background:var(--deep,#026135);color:#fff}
+.mx-fbtn svg{width:16px;height:16px}
+</style>
+<script>
+(function(){
+  const DEF='기본 위치 · 역삼역';
+  const isDef=()=>typeof RL!=='undefined'&&!RL.ref.mine&&RL.ref.label===DEF;
+  const askMe=()=>{const b=document.getElementById('rlMe');if(b)b.click()};
+  /* 홈: 제목 + 기본 위치 안내 */
+  const paintHome=()=>{
+    if(typeof RL==='undefined')return;
+    const h=document.querySelector('.hx-head h2');
+    if(h)h.textContent=RL.ref.mine?'지금 내 주변 사우나':(String(RL.ref.label).split(' · ').pop()+' 주변 사우나');
+    const grid=document.querySelector('.hm-grid');if(!grid)return;
+    let n=document.getElementById('hmLocNote');
+    if(!n){n=document.createElement('div');n.id='hmLocNote';n.className='loc-note';
+      n.innerHTML='<span>지금은 <b>역삼역(기본 위치)</b> 기준이에요. 위치를 허용하면 내 주변 사우나를 보여드려요.</span><button type="button">내 위치로 보기</button>';
+      n.querySelector('button').onclick=e=>{e.preventDefault();e.stopPropagation();askMe()};
+      grid.parentNode.insertBefore(n,grid)}
+    n.hidden=!isDef();
+  };
+  const list=document.getElementById('hmList');
+  if(list)new MutationObserver(paintHome).observe(list,{childList:true});
+  paintHome();
+  /* 광맵 첫 화면: 필터 버튼 */
+  const sw=document.querySelector('#map .mx-sw');
+  if(sw&&!document.getElementById('mxFilter')){
+    const w=document.createElement('div');w.className='mx-fwrap';
+    w.innerHTML='<button type="button" class="mx-fbtn" id="mxFilter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>필터로 찾기</button>';
+    sw.after(w);
+    w.querySelector('button').onclick=()=>{if(window.mxShow)window.mxShow();setTimeout(()=>{const o=document.getElementById('fOpenBtn');if(o)o.click()},150)};
+  }
+})();
+</script>
 </body>
 </html>
